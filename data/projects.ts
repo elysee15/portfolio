@@ -153,6 +153,18 @@ export const projects: readonly ProjectEntry[] = [
     href: "https://www.iddataweb.com/",
   },
   {
+    slug: "ovation",
+    name: "Ovation",
+    kind: "personnel",
+    year: "2026",
+    stack: [],
+    desc: {
+      fr: "Billetterie de concerts, spectacles et conférences en Afrique de l’Ouest.",
+      en: "Ticketing for concerts, shows and conferences across West Africa.",
+    },
+    href: "https://ovation-jade.vercel.app/",
+  },
+  {
     slug: "lapige",
     name: "La Pige",
     kind: "personnel",
