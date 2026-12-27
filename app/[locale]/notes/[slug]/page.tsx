@@ -2,13 +2,13 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getLocale, getTranslations } from "next-intl/server";
 
-import { Article } from "@/components/content/article";
-import { MdxContent } from "@/components/mdx/mdx-content";
-import { JsonLd } from "@/components/seo/json-ld";
-import { getEntry, getSlugs } from "@/src/lib/content/loader";
-import { buildArticle, buildBreadcrumbs, buildGraph } from "@/src/lib/seo/json-ld";
-import { buildPageMetadata } from "@/src/lib/seo/metadata";
-import { ogImage } from "@/src/lib/seo/og-url";
+import { Article } from "@/features/content/components/article";
+import { MdxContent } from "@/features/content/components/mdx-content";
+import { JsonLd } from "@/features/seo/components/json-ld";
+import { getEntry, getSlugs } from "@/server/content-loader";
+import { buildArticle, buildBreadcrumbs, buildGraph } from "@/features/seo/models/json-ld";
+import { buildPageMetadata } from "@/features/seo/models/metadata";
+import { ogImage } from "@/features/seo/models/og-url";
 
 export async function generateStaticParams() {
   const slugs = await getSlugs("notes");
@@ -31,9 +31,7 @@ export async function generateMetadata({
     type: "article",
     publishedTime: entry.meta.date,
     tags: entry.meta.tags,
-    images: [
-      ogImage({ locale, collection: "notes", slug, alt: entry.meta.title }),
-    ],
+    images: [ogImage({ locale, collection: "notes", slug, alt: entry.meta.title })],
   });
 }
 

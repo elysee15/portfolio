@@ -1,12 +1,8 @@
 import { describe, expect, it } from "vitest";
 
-import type { ProjectEntry } from "@/src/data/projects";
-import { projects } from "@/src/data/projects";
-import {
-  buildProjectGroups,
-  countProjects,
-  metaOf,
-} from "@/src/lib/projects/groups";
+import type { ProjectEntry } from "@/data/projects";
+import { projects } from "@/data/projects";
+import { buildProjectGroups, countProjects, metaOf } from "@/features/projects/models/groups";
 import { projectWords } from "./intl";
 
 const SAMPLE: readonly ProjectEntry[] = [

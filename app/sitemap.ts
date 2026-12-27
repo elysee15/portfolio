@@ -1,15 +1,15 @@
 import type { MetadataRoute } from "next";
 
-import { routing } from "@/src/i18n/routing";
-import { getEntries } from "@/src/lib/content/loader";
-import { absoluteUrl } from "@/src/lib/seo/site";
+import { routing } from "@/i18n/routing";
+import { getEntries } from "@/server/content-loader";
+import { absoluteUrl } from "@/features/seo/models/site";
 
 /**
  * `/sitemap.xml`.
  *
  * One entry per URL, not per language: `localePrefix: "never"` means `/blog`
  * is a single address serving whichever language the cookie asks for, so there
- * is nothing to list under `alternates` (see `src/i18n/routing.ts`). Dates come
+ * is nothing to list under `alternates` (see `i18n/routing.ts`). Dates come
  * from the default locale, the one translation guaranteed to be complete.
  *
  * Only pages a visitor can reach are listed. `/cv` is here because it is a
@@ -57,14 +57,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     priority,
   }));
 
-  const entries: MetadataRoute.Sitemap = [...projets, ...blog, ...notes].map(
-    (meta) => ({
-      url: absoluteUrl(`/${meta.collection}/${meta.slug}`),
-      lastModified: meta.date,
-      changeFrequency: "yearly",
-      priority: meta.collection === "projets" ? 0.8 : 0.6,
-    }),
-  );
+  const entries: MetadataRoute.Sitemap = [...projets, ...blog, ...notes].map((meta) => ({
+    url: absoluteUrl(`/${meta.collection}/${meta.slug}`),
+    lastModified: meta.date,
+    changeFrequency: "yearly",
+    priority: meta.collection === "projets" ? 0.8 : 0.6,
+  }));
 
   return [...pages, ...entries];
 }

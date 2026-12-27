@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { directionFromKey, directionFromSwipe } from "@/src/lib/snake/input";
+import { directionFromKey, directionFromSwipe } from "@/features/activity/models/snake-input";
 
 describe("directionFromKey", () => {
   it("reads the arrows, WASD and ZQSD, whatever the case", () => {

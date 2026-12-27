@@ -1,0 +1,44 @@
+import { getLocale, getTranslations } from "next-intl/server";
+import { Suspense } from "react";
+
+import { ProjectBoard } from "./project-board";
+import type { Locale } from "@/i18n/routing";
+import { projects, projectsLink, projectsTodo } from "@/data/projects";
+import { getSlugs } from "@/server/content-loader";
+import { buildProjectGroups, countProjects, type ProjectsDictionary } from "../models/groups";
+import { getProjectsWithPreview } from "../server/preview";
+
+export async function AllProjects() {
+  const t = await getTranslations("Projects");
+  const locale = (await getLocale()) as Locale;
+
+  // Resolved here so the island gets plain strings — it never looks a label up.
+  const words: ProjectsDictionary = {
+    allProjects: t("allProjects"),
+    company: t("company"),
+    personal: t("personal"),
+    filterLabel: t("filterLabel"),
+    labLink: t("labLink"),
+  };
+
+  const groups = buildProjectGroups(projects, {
+    locale,
+    words,
+    caseStudies: await getSlugs("projets"),
+  });
+
+  return (
+    <section id="projets" aria-labelledby="h-proj">
+      <Suspense fallback={null}>
+        <ProjectBoard
+          groups={groups}
+          total={countProjects(groups)}
+          withPreview={getProjectsWithPreview(projects)}
+          words={words}
+          link={{ href: projectsLink.href, label: words.labLink }}
+          todo={projectsTodo[locale]}
+        />
+      </Suspense>
+    </section>
+  );
+}

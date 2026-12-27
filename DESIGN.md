@@ -110,13 +110,13 @@ Per interaction:
 ## Routes
 
 No route carries a locale: `/projets` serves French or English depending on the
-`NEXT_LOCALE` cookie (`localePrefix: "never"`, `src/i18n/routing.ts`). The proxy rewrites it
+`NEXT_LOCALE` cookie (`localePrefix: "never"`, `i18n/routing.ts`). The proxy rewrites it
 onto `app/[locale]/`, where both languages are prerendered. The cost of that choice is that
 alternate links are impossible — one URL cannot be two languages for a crawler — so only the
 default locale is indexable; `localePrefix: "as-needed"` is the one-line escape hatch.
 
 Every route is listed in `/sitemap.xml` under its public path, and every page declares a
-canonical URL and a social card built by `src/lib/seo/` — see README § SEO.
+canonical URL and a social card built by `features/seo/` — see README § SEO.
 
 | Route          | Content                                                    |
 |----------------|------------------------------------------------------------|
@@ -179,7 +179,7 @@ Rules for all games:
     focus leaves the section (not for its own controls), and any direction resumes. A lost
     board is held 700ms before a direction may restart it, so the score can be read.
   - Sound is three synthesised blips (Web Audio, no asset), on by default, and the toggle
-    sits in the header. Rules in `src/lib/snake/engine.ts`, tones in `src/utils/sound.ts`.
+    sits in the header. Rules in `features/activity/models/snake-engine.ts`, tones in `lib/sound.ts`.
 
 ## Components
 
@@ -189,15 +189,15 @@ Client islands: `BioTabs`, `ActivityBoard` (`ContributionGrid` + `SnakeBoard`), 
 
 ## Content
 
-- Editorial content in MDX (`src/content/<locale>/<collection>/<slug>.mdx`, one flat file per
-  entry, filename = slug), structured data in TypeScript (`src/data/`).
+- Editorial content in MDX (`content/<locale>/<collection>/<slug>.mdx`, one flat file per
+  entry, filename = slug), structured data in TypeScript (`data/`).
 - A slug does not have to exist in both languages. When a translation is missing the default
   locale's file is served, `meta.fallbackFrom` records it, and `TranslationNotice` says so —
   nothing disappears from the site because it has not been translated yet.
-- Prose in `src/data/` is `Localized` (`src/i18n/localized.ts`); short UI labels are keys in
-  `src/i18n/messages/<locale>.json`. The author edits the first, the developer the second.
+- Prose in `data/` is `Localized` (`i18n/localized.ts`); short UI labels are keys in
+  `i18n/messages/<locale>.json`. The author edits the first, the developer the second.
 - Three collections: `blog`, `notes`, `projets`. Frontmatter is validated with zod
-  (`src/lib/content/schemas.ts`) at build time; a bad field fails the build with the file path.
+  (`models/content/schemas.ts`) at build time; a bad field fails the build with the file path.
 - Rendered with `next-mdx-remote/rsc`. `@next/mdx` is not an option: Turbopack passes plugin
   options to Rust, and the autolink `content` node and the pretty-code theme object don't survive.
 - Each collection must hold at least one non-draft file — `cacheComponents` rejects an empty
@@ -215,4 +215,4 @@ Closed list; any addition is justified in the README.
   rehype-autolink-headings, zod, reading-time, yaml
 - UI: @base-ui/react, class-variance-authority, lucide-react, cn, tw-animate-css
 - Build: typescript, tailwindcss v4, @tailwindcss/turbopack
-- Quality: eslint, eslint-config-next, prettier, prettier-plugin-tailwindcss, vitest, @testing-library/react, @testing-library/user-event, jsdom
+- Quality: oxlint, oxfmt, @commitlint/cli, @commitlint/config-conventional, vitest, @testing-library/react, @testing-library/user-event, jsdom

@@ -1,13 +1,13 @@
 import type { Metadata } from "next";
 import { getLocale, getTranslations } from "next-intl/server";
 
-import { PrintButton } from "@/components/content/print-button";
-import { contact } from "@/src/data/contact";
-import { cvRole, education, stackGroups } from "@/src/data/cv";
-import { experience } from "@/src/data/experience";
-import { profile } from "@/src/data/profile";
-import { formatPeriod } from "@/src/lib/experience/timeline";
-import { buildPageMetadata } from "@/src/lib/seo/metadata";
+import { PrintButton } from "@/features/cv/components/print-button";
+import { contact } from "@/data/contact";
+import { cvRole, education, stackGroups } from "@/data/cv";
+import { experience } from "@/data/experience";
+import { profile } from "@/data/profile";
+import { formatPeriod } from "@/features/experience/models/timeline";
+import { buildPageMetadata } from "@/features/seo/models/metadata";
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("Cv");
@@ -36,11 +36,7 @@ export default async function CvPage() {
       {/* Same reading column as every other route — the CV has no aside, but it
           still starts where the nav does. */}
       <div className="layout-reading pt-10 pb-24 sm:pt-18">
-        <main
-          id="contenu"
-          tabIndex={-1}
-          className="flex flex-col gap-10 outline-none"
-        >
+        <main id="contenu" tabIndex={-1} className="flex flex-col gap-10 outline-none">
           <div
             data-noprint
             className="text-meta text-muted-foreground flex items-baseline justify-end gap-5"
@@ -65,14 +61,10 @@ export default async function CvPage() {
             <SectionTitle>{t("experience")}</SectionTitle>
 
             {experience.map((entry) => (
-              <div
-                key={entry.id}
-                className="flex flex-col gap-1.5 break-inside-avoid"
-              >
+              <div key={entry.id} className="flex flex-col gap-1.5 break-inside-avoid">
                 <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-0.5">
                   <span>
-                    <span className="font-medium">{entry.company}</span> ·{" "}
-                    {entry.role[locale]}
+                    <span className="font-medium">{entry.company}</span> · {entry.role[locale]}
                   </span>
                   <span className="text-meta text-muted-foreground tabular-nums">
                     {formatPeriod(entry, periodOptions)}
@@ -96,8 +88,7 @@ export default async function CvPage() {
                 className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-0.5"
               >
                 <span>
-                  <span className="font-medium">{degree.school}</span> ·{" "}
-                  {degree.title[locale]}
+                  <span className="font-medium">{degree.school}</span> · {degree.title[locale]}
                 </span>
                 <span className="text-muted-foreground font-mono text-xs">
                   {degree.years ?? "TODO"}
@@ -112,9 +103,7 @@ export default async function CvPage() {
             <dl className="grid grid-cols-[minmax(0,170px)_minmax(0,1fr)] gap-x-5 gap-y-2">
               {stackGroups.map((group) => (
                 <div key={group.items} className="contents">
-                  <dt className="text-meta text-muted-foreground pt-0.5">
-                    {group.label[locale]}
-                  </dt>
+                  <dt className="text-meta text-muted-foreground pt-0.5">{group.label[locale]}</dt>
                   <dd className="m-0">{group.items}</dd>
                 </div>
               ))}
@@ -127,7 +116,5 @@ export default async function CvPage() {
 }
 
 function SectionTitle({ children }: { children: React.ReactNode }) {
-  return (
-    <h2 className="text-h2 border-border-token border-b pb-1.5">{children}</h2>
-  );
+  return <h2 className="text-h2 border-border-token border-b pb-1.5">{children}</h2>;
 }

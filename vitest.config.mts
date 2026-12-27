@@ -11,7 +11,11 @@ import { defineConfig } from "vitest/config";
 export default defineConfig({
   plugins: [react()],
   resolve: {
-    alias: { "@": resolve(import.meta.dirname, ".") },
+    alias: {
+      "@": resolve(import.meta.dirname, "."),
+      // Next resolves this marker itself; Vitest gets the same empty module.
+      "server-only": "next/dist/compiled/server-only/empty.js",
+    },
   },
   test: {
     environment: "jsdom",

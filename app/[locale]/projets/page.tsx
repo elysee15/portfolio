@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
 import { getLocale, getTranslations } from "next-intl/server";
 
-import { IllustrationSlot } from "@/components/layout/illustration-slot";
-import { PostList } from "@/components/content/post-list";
-import { getEntries } from "@/src/lib/content/loader";
-import { buildPageMetadata } from "@/src/lib/seo/metadata";
+import { IllustrationSlot } from "@/features/shell/components/illustration-slot";
+import { PostList } from "@/features/content/components/post-list";
+import { getEntries } from "@/server/content-loader";
+import { buildPageMetadata } from "@/features/seo/models/metadata";
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("Projets");
@@ -25,11 +25,7 @@ export default async function ProjetsIndexPage() {
   return (
     <div className="container-page">
       <div className="layout-reading pt-10 pb-24 sm:pt-18">
-        <main
-          id="contenu"
-          tabIndex={-1}
-          className="flex flex-col gap-8 outline-none"
-        >
+        <main id="contenu" tabIndex={-1} className="flex flex-col gap-8 outline-none">
           <h1 className="text-display">{t("title")}</h1>
           <PostList posts={entries} basePath="/projets" />
         </main>

@@ -1,6 +1,6 @@
 import type { MetadataRoute } from "next";
 
-import { absoluteUrl, siteUrl } from "@/src/lib/seo/site";
+import { absoluteUrl, siteUrl } from "@/features/seo/models/site";
 
 /**
  * `/robots.txt`.

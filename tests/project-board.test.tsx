@@ -2,9 +2,9 @@ import { screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
-import { ProjectBoard } from "@/components/home/project-board";
-import { buildProjectGroups } from "@/src/lib/projects/groups";
-import type { ProjectEntry } from "@/src/data/projects";
+import { ProjectBoard } from "@/features/projects/components/project-board";
+import { buildProjectGroups } from "@/features/projects/models/groups";
+import type { ProjectEntry } from "@/data/projects";
 import { projectWords, renderIntl } from "./intl";
 
 /** The board writes the filter straight to the history entry, never through
@@ -90,9 +90,7 @@ describe("ProjectBoard", () => {
     const [company, personal] = tabs();
     expect(company).toHaveTextContent("Entreprise2");
     expect(personal).toHaveTextContent("Personnel1");
-    expect(
-      screen.getByRole("heading", { name: /Tous les projets/ }),
-    ).toHaveTextContent("3");
+    expect(screen.getByRole("heading", { name: /Tous les projets/ })).toHaveTextContent("3");
   });
 
   it("opens on the company tab and shows only its rows", () => {
@@ -107,9 +105,7 @@ describe("ProjectBoard", () => {
   it("names the tablist for the screen reader", () => {
     renderBoard();
 
-    expect(screen.getByRole("tablist")).toHaveAccessibleName(
-      words.filterLabel,
-    );
+    expect(screen.getByRole("tablist")).toHaveAccessibleName(words.filterLabel);
   });
 
   it("keeps the panel labelled by the selected tab", () => {
@@ -180,20 +176,14 @@ describe("ProjectBoard", () => {
   it("gives the keyboard one stop for the whole tablist", () => {
     renderBoard();
 
-    expect(tabs().map((tab) => tab.getAttribute("tabindex"))).toEqual([
-      "0",
-      "-1",
-    ]);
+    expect(tabs().map((tab) => tab.getAttribute("tabindex"))).toEqual(["0", "-1"]);
   });
 
   it("links a row to its case study, to the live product, or nowhere", () => {
     search = new URLSearchParams("filtre=personnel");
     const { unmount } = renderBoard();
 
-    expect(screen.getByRole("link", { name: /Trois/ })).toHaveAttribute(
-      "href",
-      "/projets/trois",
-    );
+    expect(screen.getByRole("link", { name: /Trois/ })).toHaveAttribute("href", "/projets/trois");
     unmount();
 
     search = new URLSearchParams();

@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { buildLevelColumns, type GridWeek } from "@/src/lib/github/grid";
+import { buildLevelColumns, type GridWeek } from "@/features/activity/models/grid";
 
 /** A week whose days start at `offset`, as the first week of a year does. */
 function week(id: string, offset: number, count: number): GridWeek {
@@ -17,11 +17,7 @@ function week(id: string, offset: number, count: number): GridWeek {
 
 describe("buildLevelColumns", () => {
   it("pads the partial weeks at both ends into full columns", () => {
-    const columns = buildLevelColumns([
-      week("a", 3, 4),
-      week("b", 0, 7),
-      week("c", 0, 2),
-    ]);
+    const columns = buildLevelColumns([week("a", 3, 4), week("b", 0, 7), week("c", 0, 2)]);
 
     expect(columns).toHaveLength(3);
     expect(columns.every((column) => column.length === 7)).toBe(true);

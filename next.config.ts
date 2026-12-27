@@ -13,9 +13,9 @@ const nextConfig: NextConfig = {
   // because the locale sits above the collection and a page may fall back to
   // another locale's file.
   outputFileTracingIncludes: {
-    "/[locale]/blog/[slug]": ["./src/content/**/*.mdx"],
-    "/[locale]/notes/[slug]": ["./src/content/**/*.mdx"],
-    "/[locale]/projets/[slug]": ["./src/content/**/*.mdx"],
+    "/[locale]/blog/[slug]": ["./content/**/*.mdx"],
+    "/[locale]/notes/[slug]": ["./content/**/*.mdx"],
+    "/[locale]/projets/[slug]": ["./content/**/*.mdx"],
   },
   partialPrefetching: true,
   // Defense-in-depth for a static site: clickjacking, MIME sniffing, referrer
@@ -47,6 +47,6 @@ const nextConfig: NextConfig = {
   },
 };
 
-const withNextIntl = createNextIntlPlugin("./src/i18n/request.ts");
+const withNextIntl = createNextIntlPlugin("./i18n/request.ts");
 
 export default withNextIntl(nextConfig);

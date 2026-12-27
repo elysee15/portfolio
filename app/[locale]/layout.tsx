@@ -4,24 +4,24 @@ import { getTranslations } from "next-intl/server";
 import { notFound } from "next/navigation";
 
 import "../globals.css";
-import { MotionProvider } from "@/components/layout/motion-provider";
-import { SiteFooter } from "@/components/layout/site-footer";
-import { SiteHeader } from "@/components/layout/site-header";
-import { ThemeProvider } from "@/components/layout/theme-provider";
-import { JsonLd } from "@/components/seo/json-ld";
-import { profile } from "@/src/data/profile";
-import { isLocale, routing } from "@/src/i18n/routing";
-import { getEntries } from "@/src/lib/content/loader";
-import { fontVariables } from "@/src/lib/fonts";
-import { buildPaletteEntries } from "@/src/lib/palette/entries";
-import { buildGraph, buildPerson, buildWebSite } from "@/src/lib/seo/json-ld";
-import { ogImage } from "@/src/lib/seo/og-url";
-import { absoluteUrl, siteOrigin, siteUrl } from "@/src/lib/seo/site";
+import { MotionProvider } from "@/features/shell/components/motion-provider";
+import { SiteFooter } from "@/features/shell/components/site-footer";
+import { SiteHeader } from "@/features/shell/components/site-header";
+import { ThemeProvider } from "@/features/shell/components/theme-provider";
+import { JsonLd } from "@/features/seo/components/json-ld";
+import { profile } from "@/data/profile";
+import { isLocale, routing } from "@/i18n/routing";
+import { getEntries } from "@/server/content-loader";
+import { fontVariables } from "@/lib/fonts";
+import { buildPaletteEntries } from "@/features/shell/models/palette-entries";
+import { buildGraph, buildPerson, buildWebSite } from "@/features/seo/models/json-ld";
+import { ogImage } from "@/features/seo/models/og-url";
+import { absoluteUrl, siteOrigin, siteUrl } from "@/features/seo/models/site";
 
 /**
  * Both locales are prerendered even though neither shows up in a URL: the proxy
  * rewrites `/projets` onto one of them, so the page it lands on has to exist
- * ahead of time (see `src/i18n/routing.ts`).
+ * ahead of time (see `i18n/routing.ts`).
  */
 export function generateStaticParams() {
   return routing.locales.map((locale) => ({ locale }));
@@ -35,9 +35,7 @@ export function generateStaticParams() {
  * crawler follows. `title.template` means a page only ever states its own
  * title; the suffix is appended here, and `/` opts out with `title.default`.
  */
-export async function generateMetadata({
-  params,
-}: LayoutProps<"/[locale]">): Promise<Metadata> {
+export async function generateMetadata({ params }: LayoutProps<"/[locale]">): Promise<Metadata> {
   const { locale: requested } = await params;
   const locale = isLocale(requested) ? requested : routing.defaultLocale;
   const t = await getTranslations("Site");
@@ -83,10 +81,7 @@ export async function generateMetadata({
   };
 }
 
-export default async function RootLayout({
-  children,
-  params,
-}: LayoutProps<"/[locale]">) {
+export default async function RootLayout({ children, params }: LayoutProps<"/[locale]">) {
   const { locale } = await params;
   // `[locale]` catches every unknown top-level path, so an invalid value is a
   // 404 rather than a silent fallback.
@@ -134,19 +129,12 @@ export default async function RootLayout({
   );
 
   return (
-    <html
-      lang={locale}
-      suppressHydrationWarning
-      className={`${fontVariables} h-full antialiased`}
-    >
+    <html lang={locale} suppressHydrationWarning className={`${fontVariables} h-full antialiased`}>
       <body className="min-h-full flex flex-col">
         {/* Declared once for the whole site: every article's JSON-LD points
             back at these two nodes by `@id` instead of restating them. */}
         <JsonLd
-          data={buildGraph([
-            buildPerson(locale),
-            buildWebSite(locale, site("description")),
-          ])}
+          data={buildGraph([buildPerson(locale), buildWebSite(locale, site("description"))])}
         />
         <NextIntlClientProvider>
           <ThemeProvider>
