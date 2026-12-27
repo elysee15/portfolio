@@ -64,9 +64,6 @@
     "playlist": "Playlist ({count})",
     "nowPlaying": "Lecture : {title}, {artist}"
   },
-  "Illustration": {
-    "caption": "Lagune Ébrié, Abidjan"
-  },
   "Content": {
     "empty": "Rien de publié pour l’instant.",
     "readingTime": "{minutes} min de lecture",

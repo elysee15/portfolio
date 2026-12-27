@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { getLocale, getTranslations } from "next-intl/server";
 
-import { IllustrationSlot } from "@/features/shell/components/illustration-slot";
 import { TextLink } from "@/components/ui/text-link";
 import type { Locale } from "@/i18n/routing";
 import { labGroups, labIntro, labPersonal } from "@/data/lab";
@@ -63,7 +62,7 @@ export default async function LabPage() {
 
   return (
     <div className="container-page">
-      <div className="layout-reading pt-10 pb-24 sm:pt-18">
+      <div className="pt-10 pb-24 sm:pt-18">
         <main id="contenu" tabIndex={-1} className="flex flex-col gap-14 outline-none">
           <header className="flex flex-col gap-3">
             <h1 className="text-display">{t("title")}</h1>
@@ -141,10 +140,6 @@ export default async function LabPage() {
             </section>
           ))}
         </main>
-
-        <aside className="hidden lg:block">
-          <IllustrationSlot />
-        </aside>
       </div>
     </div>
   );

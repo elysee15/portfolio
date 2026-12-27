@@ -22,7 +22,7 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 /**
- * The printable CV: one reading column, no aside, no footer on paper. The
+ * The printable CV: one reading column, no footer on paper. The
  * `@media print` rules in `globals.css` hide everything marked `data-noprint`.
  */
 export default async function CvPage() {
@@ -33,9 +33,7 @@ export default async function CvPage() {
 
   return (
     <div className="container-page">
-      {/* Same reading column as every other route — the CV has no aside, but it
-          still starts where the nav does. */}
-      <div className="layout-reading pt-10 pb-24 sm:pt-18">
+      <div className="pt-10 pb-24 sm:pt-18">
         <main id="contenu" tabIndex={-1} className="flex flex-col gap-10 outline-none">
           <div
             data-noprint

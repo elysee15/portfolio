@@ -68,14 +68,12 @@ export default async function ProjetPage({ params }: PageProps<"/[locale]/projet
           ]),
         ])}
       />
-      <div className="layout-reading pt-10 pb-24 sm:pt-18">
+      <div className="pt-10 pb-24 sm:pt-18">
         <main id="contenu" tabIndex={-1} className="outline-none">
           <CaseStudy meta={entry.meta}>
             <MdxContent source={entry.body} />
           </CaseStudy>
         </main>
-
-        <aside className="hidden lg:block" />
       </div>
     </div>
   );

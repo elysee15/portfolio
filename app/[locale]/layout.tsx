@@ -145,9 +145,13 @@ export default async function RootLayout({ children, params }: LayoutProps<"/[lo
             >
               {nav("skipLink")}
             </a>
-            <SiteHeader />
-            <MotionProvider>{children}</MotionProvider>
-            <SiteFooter paletteEntries={paletteEntries} />
+            <div className="layout-shell">
+              <SiteHeader />
+              <div>
+                <MotionProvider>{children}</MotionProvider>
+                <SiteFooter paletteEntries={paletteEntries} />
+              </div>
+            </div>
           </ThemeProvider>
         </NextIntlClientProvider>
       </body>
