@@ -6,10 +6,9 @@
  * Nothing here is a `Date` or a class: the section renders inside a `use cache`
  * tree and cached values must stay serializable.
  *
- * `TODO` is a real value, not a placeholder to clean up later: it marks the
- * copy that has not been written yet — the English translations, the stacks of
- * the older projects — so the gap stays visible on the page rather than in a
- * backlog. Nothing here is invented to fill a field.
+ * `TODO` marks a translation that is not written yet: the row shows the French
+ * description instead (`buildProjectGroups`), never the marker. Nothing here is
+ * invented to fill a field.
  */
 
 import type { Localized } from "@/i18n/localized";
@@ -168,6 +167,7 @@ export const projects: readonly ProjectEntry[] = [
     slug: "lapige",
     name: "La Pige",
     kind: "personnel",
+    year: "2026",
     stack: [],
     desc: {
       fr: "Annuaire de travailleurs indépendants, avec son parcours de candidature.",
@@ -179,6 +179,7 @@ export const projects: readonly ProjectEntry[] = [
     slug: "art-gallery",
     name: "Art Gallery",
     kind: "personnel",
+    year: "2026",
     stack: [],
     desc: {
       fr: "Galerie d’œuvres, une page par pièce.",
@@ -187,20 +188,10 @@ export const projects: readonly ProjectEntry[] = [
     href: "https://art-gallery-nu-eight.vercel.app/",
   },
   {
-    slug: "pomodoro-timer",
-    name: "Pomodoro Timer",
-    kind: "personnel",
-    stack: [],
-    desc: {
-      fr: "Minuteur Pomodoro : cycles de travail et de pause.",
-      en: "TODO",
-    },
-    href: "https://v0-preview-one-phi.vercel.app/",
-  },
-  {
     slug: "babi-music",
     name: "BabiMusic",
     kind: "personnel",
+    year: "2026",
     stack: [],
     desc: {
       fr: "Vitrine de clips, freestyles et collaborations d’artistes.",
@@ -212,6 +203,7 @@ export const projects: readonly ProjectEntry[] = [
     slug: "spotify-clone",
     name: "Spotify Clone",
     kind: "personnel",
+    year: "2022",
     stack: [],
     desc: {
       fr: "Clone de Spotify : lecture, playlists et bibliothèque.",
@@ -224,8 +216,4 @@ export const projects: readonly ProjectEntry[] = [
 /** Below the list — the rest of the work lives on `/lab` (DESIGN.md § Routes). */
 export const projectsLink = { href: "/lab" };
 
-/** Still to write — kept visible so the gap stays on the page, not in a backlog. */
-export const projectsTodo: Localized = {
-  fr: "TODO : les années et les stacks des projets personnels, les missions freelance et les formations.",
-  en: "TODO: the years and stacks of the personal projects, the freelance work and the courses.",
-};
+// TODO: the stacks of the personal projects, the freelance work and the courses.

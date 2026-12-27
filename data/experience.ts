@@ -58,12 +58,15 @@ export const experience: readonly ExperienceEntry[] = [
   {
     id: "veone",
     company: "VEONE",
-    role: { fr: "Lead Frontend", en: "Frontend Lead" },
+    role: {
+      fr: "Développeur Frontend senior",
+      en: "Senior Frontend Developer",
+    },
     start: "2023-06",
     end: "2026-02",
     summary: {
-      fr: "Mener : lead frontend sur GMS Adtrack, RTIPlay, Docshield et CNPS Census.",
-      en: "Leading: frontend lead on GMS Adtrack, RTIPlay, Docshield and CNPS Census.",
+      fr: "Livrer : le frontend de GMS Adtrack, RTIPlay, Docshield et CNPS Census.",
+      en: "Delivering: the frontend of GMS Adtrack, RTIPlay, Docshield and CNPS Census.",
     },
     details: {
       fr: [
@@ -107,8 +110,4 @@ export const experience: readonly ExperienceEntry[] = [
   },
 ];
 
-/** Still to write — kept visible so the gap stays on the page, not in a backlog. */
-export const experienceTodo: Localized = {
-  fr: "TODO : chiffrer l’impact de chaque poste.",
-  en: "TODO: put numbers on the impact of each role.",
-};
+// TODO: put numbers on the impact of each role.

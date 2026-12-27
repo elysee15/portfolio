@@ -64,11 +64,11 @@ export const bioVariants: readonly BioVariant[] = [
     label: { fr: "Court", en: "Short" },
     paragraphs: {
       fr: [
-        "Je suis développeur Frontend senior, basé à Abidjan. J’ai commencé en 2020 par écrire des composants chez AKIL Technologies, puis j’ai été lead frontend chez VEONE sur GMS Adtrack, RTIPlay, Docshield et CNPS Census — avec une mission de consultant chez Orange CI.",
+        "Je suis développeur Frontend senior, basé à Abidjan. J’ai commencé en 2020 par écrire des composants chez AKIL Technologies, puis j’ai été développeur Frontend senior chez VEONE sur GMS Adtrack, RTIPlay, Docshield et CNPS Census — avec une mission de consultant chez Orange CI.",
         "Depuis février 2026, chez PAYNAH, je travaille à l’échelle de l’équipe : architecture frontend, conventions de code, tests et workflows IA avec Claude et Cursor. Mes outils principaux sont React, Next.js, Angular et TypeScript.",
       ],
       en: [
-        "I am a senior Frontend developer based in Abidjan. I started in 2020 writing components at AKIL Technologies, then was frontend lead at VEONE on GMS Adtrack, RTIPlay, Docshield and CNPS Census — including a consulting engagement at Orange CI.",
+        "I am a senior Frontend developer based in Abidjan. I started in 2020 writing components at AKIL Technologies, then was a senior Frontend developer at VEONE on GMS Adtrack, RTIPlay, Docshield and CNPS Census — including a consulting engagement at Orange CI.",
         "Since February 2026, at PAYNAH, I work at the scale of the team: frontend architecture, coding conventions, tests and AI workflows with Claude and Cursor. My main tools are React, Next.js, Angular and TypeScript.",
       ],
     },
@@ -91,8 +91,4 @@ export const bioVariants: readonly BioVariant[] = [
   },
 ];
 
-/** Still to write — kept visible so the gap stays on the page, not in a backlog. */
-export const bioTodo: Localized = {
-  fr: "TODO : ce qui m’intéresse en dehors du code.",
-  en: "TODO: what interests me outside of code.",
-};
+// TODO: what interests me outside of code.

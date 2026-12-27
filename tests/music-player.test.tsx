@@ -138,7 +138,7 @@ describe("MusicPlayer", () => {
     renderIntl(<MusicPlayer />);
 
     const trigger = screen.getByRole("button", {
-      name: `Playlist (${tracks.length})`,
+      name: "Playlist",
     });
     expect(trigger).toHaveAttribute("aria-expanded", "false");
 

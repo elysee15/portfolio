@@ -153,11 +153,11 @@ export function MusicPlayer() {
         </button>
 
         <span
-          title={`${track.title} — ${track.artist} · ${track.license} · ${track.source}`}
+          title={`${track.title} — ${track.artist}, ${track.license}, ${track.source}`}
           className="text-foreground min-w-0 overflow-hidden text-ellipsis whitespace-nowrap"
         >
           {track.title}
-          <span className="text-muted-foreground"> · {track.artist}</span>
+          <span className="text-muted-foreground ml-2">{track.artist}</span>
         </span>
 
         <button
@@ -167,7 +167,7 @@ export function MusicPlayer() {
           aria-controls="playlist"
           className={`${CONTROL} ${HIT} ml-auto`}
         >
-          {t("playlist", { count: tracks.length })}
+          {t("playlist")}
         </button>
       </div>
 
@@ -201,12 +201,11 @@ export function MusicPlayer() {
                   type="button"
                   onClick={() => select(key)}
                   aria-current={key === index}
-                  className={`${CONTROL} flex w-full justify-between gap-3 py-1.5 ${
+                  className={`${CONTROL} w-full py-1.5 text-left ${
                     key === index ? "text-foreground" : ""
                   }`}
                 >
-                  <span>{entry.title}</span>
-                  <span className="tabular-nums">{String(key + 1).padStart(2, "0")}</span>
+                  {entry.title}
                 </button>
               </li>
             ))}

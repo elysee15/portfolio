@@ -9,7 +9,6 @@ interface ExperienceBoardProps {
   entries: readonly ExperienceRow[];
   /** Chronological, the reverse of `entries`. */
   segments: readonly ExperienceSegment[];
-  todo: string;
 }
 
 /**
@@ -18,7 +17,7 @@ interface ExperienceBoardProps {
  * state and the ARIA wiring; every animation is a CSS transition on the
  * DESIGN.md tokens, so § Motion keeps this off Motion.
  */
-export function ExperienceBoard({ entries, segments, todo }: ExperienceBoardProps) {
+export function ExperienceBoard({ entries, segments }: ExperienceBoardProps) {
   const [activeId, setActiveId] = useState<string | null>(null);
 
   return (
@@ -84,8 +83,7 @@ export function ExperienceBoard({ entries, segments, todo }: ExperienceBoardProp
                 {entry.details.map((detail) => (
                   <p key={detail.slice(0, 32)}>{detail}</p>
                 ))}
-                <p className="text-meta text-muted-foreground">{entry.stack.join(" · ")}</p>
-                <p className="text-meta text-muted-foreground">{todo}</p>
+                <p className="text-meta text-muted-foreground">{entry.stack.join(", ")}</p>
               </div>
             </Accordion.Panel>
           </Accordion.Item>

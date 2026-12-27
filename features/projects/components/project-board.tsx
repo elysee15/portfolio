@@ -6,19 +6,17 @@ import { useTranslations } from "next-intl";
 import { AnimatePresence, motion, useReducedMotion, useSpring } from "motion/react";
 import { useEffect, useMemo, useState, useSyncExternalStore } from "react";
 
+import { UNDERLINE } from "@/components/ui/text-link";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import type { ProjectsDictionary } from "../models/groups";
 import type { ProjectGroup, ProjectRowData } from "../models/groups";
 
 interface ProjectBoardProps {
   groups: readonly ProjectGroup[];
-  /** Rows across every tab, counted on the server (`countProjects`). */
-  total: number;
   /** Slugs whose live site publishes an og:image — resolved on the server. */
   withPreview: readonly string[];
   words: ProjectsDictionary;
   link: { href: string; label: string };
-  todo: string;
 }
 
 /** The tab is in the URL, so a filtered list can be linked and reloaded. */
@@ -29,12 +27,15 @@ function previewSrc(slug: string): string {
   return `/api/preview/${slug}`;
 }
 
+/** Rows shown before « Afficher plus ». */
+const SHOWN = 6;
+
 /** The preview card trails the cursor — DESIGN.md § Motion, spring, not easing. */
 const FOLLOW = { visualDuration: 0.25, bounce: 0 } as const;
 /** Enough to clear the pointer without the card covering the row it describes. */
 const OFFSET_Y = 28;
 
-export function ProjectBoard({ groups, total, withPreview, words, link, todo }: ProjectBoardProps) {
+export function ProjectBoard({ groups, withPreview, words, link }: ProjectBoardProps) {
   const pathname = usePathname();
   const params = useSearchParams();
 
@@ -47,6 +48,8 @@ export function ProjectBoard({ groups, total, withPreview, words, link, todo }: 
   const requested = clicked ?? params.get(PARAM);
   const value = groups.find((group) => group.id === requested)?.id ?? groups[0]?.id;
 
+  const t = useTranslations("Projects");
+  const [expanded, setExpanded] = useState(false);
   const [preview, setPreview] = useState<ProjectRowData | null>(null);
   const finePointer = useFinePointer();
 
@@ -87,15 +90,8 @@ export function ProjectBoard({ groups, total, withPreview, words, link, todo }: 
   return (
     <Tabs value={value} onValueChange={(next) => select(String(next))}>
       <div className="border-border-token flex flex-wrap items-end justify-between gap-x-6 gap-y-2 border-b">
-        {/* Same `text-h2` as every other home section title; the total is the
-            tabs' own `text-meta` count, so the three figures on this bar read
-            as one scale rather than as a heading with a badge. */}
-        <h2
-          id="h-proj"
-          className="font-normal font-sans text-muted text-sm flex items-baseline gap-2 pb-1.5"
-        >
+        <h2 id="h-proj" className="text-h2 pb-1.5">
           {words.allProjects}
-          <span className="text-muted text-xs tabular-nums">{total}</span>
         </h2>
 
         <TabsList variant="bare" activateOnFocus aria-label={words.filterLabel}>
@@ -111,7 +107,7 @@ export function ProjectBoard({ groups, total, withPreview, words, link, todo }: 
       {groups.map((group) => (
         <TabsContent key={group.id} value={group.id}>
           <ol className="divide-border-token border-border-token divide-y border-b [&>li]:duration-base [&>li]:ease-out [&:has(:focus-visible)>li:not(:has(:focus-visible))]:opacity-50 [&>li]:transition-opacity pointer-fine:[&:has(:hover)>li:not(:hover)]:opacity-50">
-            {group.entries.map((entry) => (
+            {(expanded ? group.entries : group.entries.slice(0, SHOWN)).map((entry) => (
               <li key={entry.slug}>
                 <ProjectRow
                   entry={entry}
@@ -126,7 +122,16 @@ export function ProjectBoard({ groups, total, withPreview, words, link, todo }: 
             ))}
           </ol>
 
-          <p className="text-meta text-muted-foreground">{todo}</p>
+          {group.entries.length > SHOWN ? (
+            <button
+              type="button"
+              aria-expanded={expanded}
+              onClick={() => setExpanded(!expanded)}
+              className={`${UNDERLINE} text-meta -my-2.5 self-start py-2.5`}
+            >
+              {t(expanded ? "showLess" : "showMore")}
+            </button>
+          ) : null}
         </TabsContent>
       ))}
 
@@ -154,11 +159,9 @@ export function ProjectBoard({ groups, total, withPreview, words, link, todo }: 
             style={{ x, y }}
             className="pointer-events-none fixed top-0 left-0 z-50"
           >
-            {/* The hatch is the backdrop, never a state of its own: the image
-                fades in on top of it, so a cold cache reads as a card loading
-                rather than as two cards swapping. */}
-            <div className="border-border-token bg-bg text-meta text-muted-foreground relative flex aspect-[16/10] w-72 -translate-x-1/2 items-center justify-center overflow-hidden rounded-lg border bg-[repeating-linear-gradient(135deg,var(--border-token)_0px,var(--border-token)_1px,transparent_1px,transparent_7px)] p-4 text-center font-mono outline outline-black/10 dark:outline-white/10">
-              aperçu·{preview.name}
+            {/* The name is the backdrop: the image fades in on top of it. */}
+            <div className="border-border-token bg-hover text-meta text-muted-foreground relative flex aspect-[16/10] w-72 -translate-x-1/2 items-center justify-center overflow-hidden rounded-lg border p-4 text-center outline outline-black/10 dark:outline-white/10">
+              {preview.name}
               {previewable.has(preview.slug) ? (
                 // The bytes come from `/api/preview/<slug>`, already proxied and
                 // cached for a week; `next/image` would only add a second
@@ -209,12 +212,14 @@ function ProjectRow({ entry, onEnter, onMove, onLeave }: ProjectRowProps) {
             // In the margin, so the meta column stays flush with or without it.
             <span
               aria-hidden
-              className="icon-[arrow-right] duration-base ease-out pointer-coarse:hidden absolute left-full ml-1 size-4 -translate-x-1 opacity-0 transition-[translate,opacity] group-hover:translate-x-0 group-hover:opacity-100 group-focus-visible:translate-x-0 group-focus-visible:opacity-100"
+              className="icon-[arrow-right] duration-base ease-out group-hover:text-foreground group-focus-visible:text-foreground absolute left-full ml-1 size-4 transition-colors"
             />
           ) : null}
         </span>
       </span>
-      <span className="text-muted-foreground">{entry.desc}</span>
+      <span lang={entry.descLang} className="text-muted-foreground">
+        {entry.desc}
+      </span>
     </>
   );
 

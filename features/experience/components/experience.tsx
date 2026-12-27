@@ -2,7 +2,7 @@ import { getLocale, getTranslations } from "next-intl/server";
 import { cacheLife } from "next/cache";
 
 import { ExperienceBoard } from "./experience-board";
-import { experience, experienceTodo } from "@/data/experience";
+import { experience } from "@/data/experience";
 import { buildRows, buildSegments } from "../models/timeline";
 import { currentMonth } from "@/lib/date";
 
@@ -28,7 +28,6 @@ export async function Experience() {
       <ExperienceBoard
         entries={buildRows(experience, periodOptions)}
         segments={buildSegments(experience, currentMonth())}
-        todo={experienceTodo[locale]}
       />
     </section>
   );

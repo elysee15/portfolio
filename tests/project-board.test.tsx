@@ -53,8 +53,8 @@ const words = projectWords("fr");
  * render again — or every assertion after the first click would read a URL
  * that never changed.
  */
-function renderBoard() {
-  const groups = buildProjectGroups(ENTRIES, {
+function renderBoard(entries = ENTRIES) {
+  const groups = buildProjectGroups(entries, {
     locale: "fr",
     words,
     caseStudies: ["trois"],
@@ -63,11 +63,9 @@ function renderBoard() {
   const board = () => (
     <ProjectBoard
       groups={groups}
-      total={ENTRIES.length}
       withPreview={["un"]}
       words={words}
       link={{ href: "/lab", label: words.labLink }}
-      todo="TODO : le reste."
     />
   );
 
@@ -84,13 +82,12 @@ beforeEach(() => {
 });
 
 describe("ProjectBoard", () => {
-  it("counts the rows of each tab and of the whole section", () => {
+  it("counts the rows of each tab", () => {
     renderBoard();
 
     const [company, personal] = tabs();
     expect(company).toHaveTextContent("Entreprise2");
     expect(personal).toHaveTextContent("Personnel1");
-    expect(screen.getByRole("heading", { name: /Tous les projets/ })).toHaveTextContent("3");
   });
 
   it("opens on the company tab and shows only its rows", () => {
@@ -100,6 +97,15 @@ describe("ProjectBoard", () => {
     expect(company).toHaveAttribute("aria-selected", "true");
     expect(screen.getAllByRole("listitem")).toHaveLength(2);
     expect(screen.queryByText("Trois")).not.toBeInTheDocument();
+  });
+
+  it("caps a long tab until the reader asks for the rest", async () => {
+    const user = userEvent.setup();
+    renderBoard(Array.from({ length: 8 }, (_, i) => ({ ...ENTRIES[1], slug: `p${i}` })));
+    expect(screen.getAllByRole("listitem")).toHaveLength(6);
+
+    await user.click(screen.getByRole("button", { name: "Afficher plus" }));
+    expect(screen.getAllByRole("listitem")).toHaveLength(8);
   });
 
   it("names the tablist for the screen reader", () => {
@@ -200,6 +206,6 @@ describe("ProjectBoard", () => {
 
     await user.hover(screen.getByRole("link", { name: /Un/ }));
 
-    expect(screen.queryByText(/aperçu/)).not.toBeInTheDocument();
+    expect(screen.getAllByText("Un")).toHaveLength(1);
   });
 });

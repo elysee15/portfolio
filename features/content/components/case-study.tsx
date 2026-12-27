@@ -54,7 +54,7 @@ export async function CaseStudy({ meta, children }: CaseStudyProps) {
           </div>
           <div className="flex gap-4 py-2">
             <dt className="text-muted-foreground w-24 shrink-0">{t("stack")}</dt>
-            <dd>{meta.stack.join(" · ")}</dd>
+            <dd>{meta.stack.join(", ")}</dd>
           </div>
           {meta.url ? (
             <div className="flex gap-4 py-2">
