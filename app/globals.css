@@ -210,6 +210,27 @@
     border-radius: 2px;
   }
 
+  /* Touch: no double-tap wait, no label selected by a long press. */
+  a,
+  button {
+    touch-action: manipulation;
+  }
+
+  button {
+    @apply select-none;
+  }
+
+  /* The browser's gray tap flash gives way to our own press state. */
+  @media (hover: none) {
+    html {
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    :is(a, button:enabled, [role="option"]):active {
+      opacity: 0.5;
+    }
+  }
+
   /* --- MDX ------------------------------------------------------------- */
 
   /* rehype-pretty-code is configured with an object `theme`, so shiki emits

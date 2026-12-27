@@ -63,7 +63,7 @@ export function ExperienceBoard({ entries, segments, todo }: ExperienceBoardProp
                 onMouseLeave={() => setActiveId((id) => (id === entry.id ? null : id))}
                 onFocus={() => setActiveId(entry.id)}
                 onBlur={() => setActiveId((id) => (id === entry.id ? null : id))}
-                className="group duration-fast ease-out flex w-full cursor-pointer flex-col gap-1 py-3 text-left transition-opacity pointer-fine:group-has-[button:hover]/list:opacity-50 hover:opacity-100! focus-visible:relative focus-visible:z-1"
+                className="group duration-fast ease-out flex w-full cursor-pointer select-text flex-col gap-1 py-3 text-left transition-opacity pointer-fine:group-has-[button:hover]/list:opacity-50 hover:opacity-100! focus-visible:relative focus-visible:z-1"
               >
                 <span className="flex w-full flex-wrap items-baseline gap-x-3 gap-y-1">
                   <span className="text-[19px]">{entry.company}</span>

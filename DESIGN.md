@@ -62,6 +62,7 @@ Tailwind default scale (4px base), limited to: `1 2 3 4 6 8 12 16 24` (4 → 96p
 
 - Links: underline 1px in `--subtle`, offset 3px. Hover: underline `--fg`, offset 4px. 150ms ease-out.
 - Focus: `outline: 2px solid var(--fg)`, offset 3px, radius 2px, `:focus-visible` only.
+- Touch (`hover: none`): a pressed link or button drops to 50% opacity, in place of the browser's tap highlight.
 
 ## Motion
 

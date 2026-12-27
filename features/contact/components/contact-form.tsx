@@ -72,12 +72,20 @@ export function ContactForm() {
       className="flex flex-col gap-6"
       noValidate
     >
-      <Field id="c-name" label={t("name")} error={errors.name} value={name} onChange={setName} />
+      <Field
+        id="c-name"
+        label={t("name")}
+        autoComplete="name"
+        error={errors.name}
+        value={name}
+        onChange={setName}
+      />
 
       <Field
         id="c-email"
         label={t("email")}
         type="email"
+        autoComplete="email"
         error={errors.email}
         value={email}
         onChange={setEmail}
@@ -113,7 +121,7 @@ export function ContactForm() {
         >
           {t("send")}
         </button>
-        <span className="text-meta text-muted-foreground">
+        <span className="text-meta text-muted-foreground pointer-coarse:hidden">
           <kbd>⌘</kbd>
           <kbd>{t("enter")}</kbd>
         </span>
@@ -130,12 +138,13 @@ interface FieldProps {
   id: string;
   label: string;
   type?: string;
+  autoComplete: string;
   error?: string;
   value: string;
   onChange: (value: string) => void;
 }
 
-function Field({ id, label, type = "text", error, value, onChange }: FieldProps) {
+function Field({ id, label, type = "text", autoComplete, error, value, onChange }: FieldProps) {
   return (
     <div className="flex flex-col gap-1.5">
       <label htmlFor={id} className="text-meta">
@@ -144,6 +153,7 @@ function Field({ id, label, type = "text", error, value, onChange }: FieldProps)
       <input
         id={id}
         type={type}
+        autoComplete={autoComplete}
         value={value}
         onChange={(event) => onChange(event.target.value)}
         aria-invalid={error ? true : undefined}

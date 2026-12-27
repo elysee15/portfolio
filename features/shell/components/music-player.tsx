@@ -15,6 +15,9 @@ const PROGRESS_STEPS = 200;
  *  — qui n'ont pas la même largeur — ne décalent pas la ligne en basculant. */
 const CONTROL = "transition-colors duration-fast ease-out hover:text-foreground";
 
+/** Zone tactile agrandie à 40px sans décaler la ligne, comme la navigation. */
+const HIT = "-my-2.5 py-2.5";
+
 /**
  * Le lecteur de musique du footer. « Off by default » au sens littéral :
  * `preload="none"` et aucun `src` tant que le visiteur n'a pas cliqué, donc la
@@ -126,7 +129,7 @@ export function MusicPlayer() {
           type="button"
           onClick={() => step(-1)}
           aria-label={t("previous")}
-          className={CONTROL}
+          className={`${CONTROL} ${HIT}`}
         >
           {t("previousShort")}
         </button>
@@ -135,12 +138,17 @@ export function MusicPlayer() {
           type="button"
           onClick={toggle}
           aria-pressed={playing}
-          className="text-foreground min-w-11 text-left"
+          className={`${HIT} text-foreground min-w-11 text-left`}
         >
           {playing ? t("pause") : t("play")}
         </button>
 
-        <button type="button" onClick={() => step(1)} aria-label={t("next")} className={CONTROL}>
+        <button
+          type="button"
+          onClick={() => step(1)}
+          aria-label={t("next")}
+          className={`${CONTROL} ${HIT}`}
+        >
           {t("nextShort")}
         </button>
 
@@ -157,7 +165,7 @@ export function MusicPlayer() {
           onClick={() => setOpen(!open)}
           aria-expanded={open}
           aria-controls="playlist"
-          className={`${CONTROL} ml-auto`}
+          className={`${CONTROL} ${HIT} ml-auto`}
         >
           {t("playlist", { count: tracks.length })}
         </button>

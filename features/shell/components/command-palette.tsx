@@ -56,9 +56,11 @@ export function CommandPalette({ entries, open, onOpenChange }: CommandPalettePr
         <Dialog.Viewport className="fixed inset-0 flex items-start justify-center overflow-hidden px-5 pt-[12vh] pb-4">
           <Dialog.Popup
             aria-label={t("dialog")}
+            // On touch, 45svh keeps the list above the software keyboard, which
+            // `dvh` ignores.
             // 12px inner radius + 8px padding would read pinched against the
             // 8px shell, so the list keeps 4px (better-ui § 1).
-            className="border-border-token bg-background flex max-h-[min(32rem,calc(100dvh-16vh))] w-full max-w-[32rem] flex-col rounded-lg border shadow-[0_1px_2px_oklch(0_0_0/0.04),0_8px_24px_oklch(0_0_0/0.08)] transition-[opacity,scale] duration-base ease-out data-ending-style:scale-[0.98] data-ending-style:opacity-0 data-starting-style:scale-[0.98] data-starting-style:opacity-0"
+            className="border-border-token bg-background pointer-coarse:max-h-[45svh] flex max-h-[min(32rem,calc(100dvh-16vh))] w-full max-w-[32rem] flex-col rounded-lg border shadow-[0_1px_2px_oklch(0_0_0/0.04),0_8px_24px_oklch(0_0_0/0.08)] transition-[opacity,scale] duration-base ease-out data-ending-style:scale-[0.98] data-ending-style:opacity-0 data-starting-style:scale-[0.98] data-starting-style:opacity-0"
           >
             <Autocomplete.Root
               open
@@ -75,7 +77,11 @@ export function CommandPalette({ entries, open, onOpenChange }: CommandPalettePr
               <Autocomplete.Input
                 placeholder={t("placeholder")}
                 aria-label={t("search")}
-                className="text-meta border-border-token placeholder:text-muted-foreground h-12 w-full border-b bg-transparent px-4 outline-none"
+                enterKeyHint="go"
+                autoCapitalize="none"
+                autoCorrect="off"
+                // Under 16px, iOS zooms the page on focus.
+                className="text-meta pointer-coarse:text-base border-border-token placeholder:text-muted-foreground h-12 w-full shrink-0 border-b bg-transparent px-4 outline-none"
               />
 
               <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain py-2">
