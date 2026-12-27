@@ -14,6 +14,8 @@ import { cacheLife, cacheTag } from "next/cache";
 
 import { projects, type ProjectEntry } from "@/data/projects";
 
+import { fetchPublic, isProxyable, readUpTo } from "./safe-fetch";
+
 /** A landing page that answers slower than this is not worth a build stall. */
 const TIMEOUT = 5_000;
 /** og:image lives in `<head>`; reading the whole body would buy nothing. */
@@ -24,13 +26,6 @@ const USER_AGENT =
 
 /** First match wins: `og:image` is the authored one, Twitter's is the fallback. */
 const KEYS = ["og:image", "og:image:url", "twitter:image"] as const;
-
-/**
- * Never follow a preview into the network the server sits on: the URL comes
- * from a third party's HTML, not from `data/projects.ts`.
- */
-const PRIVATE_HOST =
-  /^(localhost$|127\.|10\.|192\.168\.|172\.(1[6-9]|2\d|3[01])\.|169\.254\.|\[?::1\]?$|.*\.local$)/i;
 
 /**
  * The og:image of one page, absolute, or `null` when the page has none, is
@@ -47,14 +42,14 @@ export async function getPreviewImage(pageUrl: string): Promise<string | null> {
   cacheTag(`project-preview:${pageUrl}`);
 
   try {
-    const response = await fetch(pageUrl, {
+    const response = await fetchPublic(pageUrl, {
       headers: { "user-agent": USER_AGENT, accept: "text/html" },
       signal: AbortSignal.timeout(TIMEOUT),
     });
 
     if (!response.ok) return null;
 
-    const html = (await response.text()).slice(0, HEAD_LIMIT);
+    const html = new TextDecoder().decode(await readUpTo(response, HEAD_LIMIT));
     const content = findMeta(html);
     if (!content) return null;
 
@@ -104,11 +99,6 @@ export function screenshotUrl(pageUrl: string): string {
 
 export function isExternal(href: string): boolean {
   return href.startsWith("https://");
-}
-
-/** `https` only, and never an address inside the deployment's own network. */
-export function isProxyable(url: URL): boolean {
-  return url.protocol === "https:" && !PRIVATE_HOST.test(url.hostname);
 }
 
 /**

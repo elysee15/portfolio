@@ -1,4 +1,5 @@
-import { getPreviewTargets, isProxyable } from "@/features/projects/server/preview";
+import { getPreviewTargets } from "@/features/projects/server/preview";
+import { fetchPublic, readUpTo } from "@/features/projects/server/safe-fetch";
 
 /**
  * Proxies one project's preview under a stable, same-origin URL: the site's
@@ -54,36 +55,32 @@ interface LoadedImage {
 
 /** `null` whenever the URL is not, right now, a usable image. */
 async function load(target: string): Promise<LoadedImage | null> {
-  const url = new URL(target);
-  if (!isProxyable(url)) return null;
-
-  let upstream: Response;
   try {
-    upstream = await fetch(url, {
+    const upstream = await fetchPublic(target, {
       headers: { accept: "image/*", "user-agent": BROWSER_AGENT },
       signal: AbortSignal.timeout(TIMEOUT),
     });
+    const type = upstream.headers.get("content-type") ?? "";
+
+    // An SPA answering its own `index.html` for a stale og:image path is the
+    // common case here, and it arrives as a 200.
+    if (!upstream.ok || !type.startsWith("image/")) {
+      await upstream.body?.cancel();
+      return null;
+    }
+
+    const bytes = await readUpTo(upstream, MAX_BYTES);
+    if (bytes.byteLength > MAX_BYTES) return null;
+
+    // The placeholder has to be read to be measured, so it is buffered: at
+    // ~9 KB that is cheaper than shipping it to the card as if it were the shot.
+    if (type.startsWith(PENDING_TYPE) && bytes.byteLength < PENDING_LIMIT) return null;
+
+    return { type, bytes };
   } catch {
+    // Refused, unreachable, too slow, or cut mid-body: the next target gets its turn.
     return null;
   }
-
-  const type = upstream.headers.get("content-type") ?? "";
-  const length = Number(upstream.headers.get("content-length") ?? 0);
-
-  // An SPA answering its own `index.html` for a stale og:image path is the
-  // common case here, and it arrives as a 200.
-  if (!upstream.ok || !type.startsWith("image/") || length > MAX_BYTES) {
-    return null;
-  }
-
-  // The placeholder has to be read to be measured, so it is buffered: at
-  // ~9 KB that is cheaper than shipping it to the card as if it were the shot.
-  const bytes = await upstream.arrayBuffer();
-  if (type.startsWith(PENDING_TYPE) && bytes.byteLength < PENDING_LIMIT) {
-    return null;
-  }
-
-  return { type, bytes };
 }
 
 function cache(value: string): Record<string, string> {
