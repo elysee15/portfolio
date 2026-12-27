@@ -39,7 +39,6 @@ Bun is the package manager and script runner; Next.js serves the app, never `Bun
 - Styling, typography, shadcn, content, languages: `docs/agents/conventions.md`. **Read before writing UI or copy.**
 - Server Components by default; client islands only where `DESIGN.md` lists one, fed plain serialized props.
 - Never hardcode a color, radius or duration: tokens live in `app/globals.css`. `--destructive` is the only non-gray.
-- **Always invoke the `better-ui` skill before any motion, hover/focus or interaction work**, even one `transition-*`.
 - UI labels are keys in `i18n/messages/<locale>.json`, never a string in a component. Add every key to both locales.
 - `server/content-loader.ts` is the only module touching the filesystem; every read sits in a `use cache` scope
   (except `entryExists`, called by `proxy.ts`, where it is unavailable).
