@@ -91,7 +91,10 @@ export function ProjectBoard({ groups, total, withPreview, words, link, todo }: 
         {/* Same `text-h2` as every other home section title; the total is the
             tabs' own `text-meta` count, so the three figures on this bar read
             as one scale rather than as a heading with a badge. */}
-        <h2 id="h-proj" className="font-sans text-muted text-sm flex items-baseline gap-2 pb-1.5">
+        <h2
+          id="h-proj"
+          className="font-normal font-sans text-muted text-sm flex items-baseline gap-2 pb-1.5"
+        >
           {words.allProjects}
           <span className="text-muted text-xs tabular-nums">{total}</span>
         </h2>
@@ -208,7 +211,7 @@ function ProjectRow({ entry, onEnter, onMove, onLeave }: ProjectRowProps) {
             <ArrowRight
               aria-hidden
               strokeWidth={1.5}
-              className="duration-base ease-out size-4 shrink-0 -translate-x-1 opacity-0 transition-[translate,opacity] group-hover:translate-x-0 group-hover:opacity-100 group-focus-visible:translate-x-0 group-focus-visible:opacity-100"
+              className="duration-base ease-out pointer-coarse:hidden size-4 shrink-0 -translate-x-1 opacity-0 transition-[translate,opacity] group-hover:translate-x-0 group-hover:opacity-100 group-focus-visible:translate-x-0 group-focus-visible:opacity-100"
             />
           ) : null}
         </span>

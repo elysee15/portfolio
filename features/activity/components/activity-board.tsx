@@ -161,7 +161,7 @@ export function ActivityBoard({ weeks, months, total, label, github }: ActivityB
                   {t("sound", { state: t(sound ? "soundOn" : "soundOff") })}
                 </button>
 
-                <button type="button" onClick={leave} className={UNDERLINE}>
+                <button type="button" onClick={leave} className={`${UNDERLINE} -my-2.5 py-2.5`}>
                   {t("quit")}
                 </button>
               </>
@@ -170,7 +170,7 @@ export function ActivityBoard({ weeks, months, total, label, github }: ActivityB
                 ref={playRef}
                 type="button"
                 onClick={() => setPlaying(true)}
-                className={UNDERLINE}
+                className={`${UNDERLINE} -my-2.5 py-2.5`}
               >
                 {t("play")}
               </button>

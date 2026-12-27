@@ -22,10 +22,14 @@ export function SiteFooter({ paletteEntries }: SiteFooterProps) {
         data-noprint
         className="text-meta text-muted-foreground border-border-token max-w-reading mt-24 flex flex-col gap-4.5 border-t pt-6 pb-12"
       >
-        <ul className="flex list-none flex-wrap gap-x-5 gap-y-1.5 p-0">
+        <ul className="flex list-none flex-wrap gap-x-5 gap-y-1.5 p-0 pointer-coarse:gap-y-5">
           {footerChannels.map((channel) => (
             <li key={channel.label}>
-              <TextLink href={channel.href} target={channel.external ? "_blank" : undefined}>
+              <TextLink
+                href={channel.href}
+                target={channel.external ? "_blank" : undefined}
+                className="-my-2.5 py-2.5"
+              >
                 {channel.label}
                 {channel.external ? (
                   <span aria-hidden className="ml-0.5 text-[0.85em]">

@@ -48,7 +48,7 @@ export function CopyEmail() {
         onClick={copy}
         title={contact.email}
         aria-label={t("copyAction", { email: contact.email })}
-        className="decoration-subtle hover:decoration-fg inline-grid underline decoration-1 underline-offset-[3px] transition-[text-decoration-color] duration-fast ease-out"
+        className="decoration-subtle hover:decoration-fg -my-2.5 inline-grid py-2.5 underline decoration-1 underline-offset-[3px] transition-[text-decoration-color] duration-fast ease-out"
       >
         <span
           className="col-start-1 row-start-1 transition-opacity duration-base ease-out"

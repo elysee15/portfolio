@@ -49,7 +49,7 @@ Semantic sizes — never pick a raw `text-lg` / `text-2xl`:
 | `text-display` | 30 → 36px at ≥640px, 1.15 | letter-spacing -0.01em |
 | `text-h1` | 28 / 1.25 | article titles |
 | `text-h2` | 20 / 1.4 | section titles |
-| body (no class) | 18 / 1.6, 19px at ≥768px | `text-wrap: pretty`, set on `body` |
+| body (no class) | 17 / 1.6 | `text-wrap: pretty`, set on `body` |
 | `text-meta` | 14 / 1.4, Geist | `tabular-nums`; pair with `text-muted-foreground` |
 | `text-code` | 15px mono | code in prose, optically matched to the 17px serif |
 | `<kbd>` | 12px mono | styled in the base layer, no class needed |

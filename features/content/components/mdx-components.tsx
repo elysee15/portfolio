@@ -107,7 +107,10 @@ export const mdxComponents: MdxComponentMap = {
   // The frame lives on the generated figure (globals.css), so the horizontal
   // scrollbar sits inside the border instead of under it.
   pre: (props: Props<"pre">) => (
-    <pre className="text-code overflow-x-auto py-4 font-mono" {...props} />
+    <pre
+      className="text-code overflow-x-auto py-4 font-mono [&_code]:border-0 [&_code]:bg-transparent [&_code]:p-0"
+      {...props}
+    />
   ),
 
   Callout,

@@ -7,7 +7,18 @@ const geistSans = Geist({
 
 const newsreader = Newsreader({
   variable: "--font-newsreader",
+  axes: ["opsz"],
   subsets: ["latin"],
+});
+
+// Same family name, so `italic` finds it. Apart because only a few articles use
+// it: not preloaded, the browser fetches it when a page needs it.
+const newsreaderItalic = Newsreader({
+  variable: "--font-newsreader-italic",
+  subsets: ["latin"],
+  style: "italic",
+  axes: ["opsz"],
+  preload: false,
 });
 
 const geistMono = Geist_Mono({
@@ -15,4 +26,4 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
-export const fontVariables = `${geistSans.variable} ${newsreader.variable} ${geistMono.variable}`;
+export const fontVariables = `${geistSans.variable} ${newsreader.variable} ${newsreaderItalic.variable} ${geistMono.variable}`;
