@@ -72,7 +72,7 @@ Tailwind default scale (4px base), limited to: `1 2 3 4 6 8 12 16 24` (4 → 96p
 | `--duration-slow` | 300ms                          | heights, movement        |
 | `--ease-out`      | `cubic-bezier(0.25, 1, 0.5, 1)`| default                  |
 | `--ease-in-out`   | `cubic-bezier(0.65, 0, 0.35, 1)`| page/view transitions   |
-| spring (Motion)   | `visualDuration: 0.25, bounce: 0` | tab indicator, heights |
+| spring (Motion)   | `visualDuration: 0.25, bounce: 0` | bio panel height       |
 
 Reduced motion: durations set to 0 in CSS, `<MotionConfig reducedMotion="user">`.
 
@@ -85,14 +85,14 @@ values, `layoutId` / shared-element transitions, orchestrated staggers, exit ani
 same, it wins. The list below names the path for each interaction.
 
 Per interaction:
-- Bio tabs: `layoutId` indicator + animated height (spring).
+- Bio tabs: indicator slides in CSS (base, ease-out); panel height animates (Motion spring).
 - Lists: focus via `:has(:hover)`, other rows at 50% opacity (CSS, base).
 - Cursor project preview: Motion `useSpring`, `(pointer: fine)` only.
 - Copy email: "Copier" / "Copié" crossfade, reverts after 1.5s, announced via `aria-live`.
 - ⌘K palette: opacity + scale 0.98 → 1 (base, ease-out).
-- Page enter: fade + short slide (base, ease-out).
+- Page enter: `main` fades in and slides 8px, `@starting-style` in CSS (base, ease-out).
 - Abidjan clock: no motion, `tabular-nums` only.
-- View Transitions: shared title list → detail (slow, ease-in-out); no effect if the API is missing.
+- View Transitions: shared title, project list → case study, React `<ViewTransition>` (slow, ease-in-out); no effect if the API is missing.
 - Theme switch: blocking inline script in `<head>`, transitions disabled during the swap.
 
 ## Imagery

@@ -1,4 +1,5 @@
 import { getLocale, getTranslations } from "next-intl/server";
+import { ViewTransition } from "react";
 
 import { TextLink } from "@/components/ui/text-link";
 import { getEntries } from "@/server/content-loader";
@@ -25,11 +26,17 @@ export async function Projects() {
         <p className="text-muted-foreground">{tc("empty")}</p>
       ) : (
         <>
-          <ol className="divide-border-token border-border-token divide-y border-b [&:has(:hover)>li:not(:hover)]:opacity-50 [&>li]:transition-opacity [&>li]:duration-base [&>li]:ease-out">
+          <ol className="divide-border-token border-border-token divide-y border-b pointer-fine:[&:has(:hover)>li:not(:hover)]:opacity-50 [&>li]:transition-opacity [&>li]:duration-base [&>li]:ease-out">
             {projets.slice(0, SHOWN).map((projet) => (
               <li key={projet.slug} className="flex flex-col gap-1 py-4">
                 <span className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
-                  <TextLink href={`/projets/${projet.slug}`}>{projet.title}</TextLink>
+                  <ViewTransition
+                    name={`projets-${projet.slug}`}
+                    share="title-morph"
+                    default="none"
+                  >
+                    <TextLink href={`/projets/${projet.slug}`}>{projet.title}</TextLink>
+                  </ViewTransition>
                   <span className="text-meta text-muted-foreground">{projet.role}</span>
                   <span className="text-meta text-muted-foreground ml-auto">{projet.year}</span>
                 </span>

@@ -101,7 +101,7 @@ export default async function LabPage() {
             {personal.length > 0 ? (
               /* Same affordance as the home board: the list dims around the row
                  under the pointer, in CSS only. */
-              <ul className="border-border-token list-none border-b p-0 has-[a:hover]:[&>li:not(:hover)]:opacity-45 has-[a:focus-visible]:[&>li:not(:focus-within)]:opacity-45">
+              <ul className="border-border-token list-none border-b p-0 pointer-fine:has-[a:hover]:[&>li:not(:hover)]:opacity-45 has-[a:focus-visible]:[&>li:not(:focus-within)]:opacity-45">
                 {personal.map((entry) => (
                   <li
                     key={entry.slug}

@@ -167,8 +167,11 @@ export function MusicPlayer() {
           `role="status"` plus bas. */}
       <div aria-hidden className="bg-border-token relative h-px overflow-hidden">
         <span
-          style={{ width: `${progress}%` }}
-          className="bg-foreground duration-base absolute inset-y-0 left-0 transition-[width] ease-linear"
+          // Pas de transition au retour à zéro : changer de piste ne rembobine pas.
+          style={{ transform: `scaleX(${progress / 100})` }}
+          className={`bg-foreground absolute inset-0 origin-left ${
+            progress === 0 ? "" : "duration-base transition-transform ease-linear"
+          }`}
         />
       </div>
 
