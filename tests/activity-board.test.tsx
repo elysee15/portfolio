@@ -2,8 +2,8 @@ import { fireEvent, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it } from "vitest";
 
-import { ActivityBoard } from "@/components/home/activity-board";
-import type { GridWeek } from "@/src/lib/github/grid";
+import { ActivityBoard } from "@/features/activity/components/activity-board";
+import type { GridWeek } from "@/features/activity/models/grid";
 
 import { messages, renderIntl } from "./intl";
 
@@ -40,9 +40,7 @@ describe("ActivityBoard", () => {
   it("shows the graph and its readout until the game is opened", () => {
     board();
 
-    expect(
-      screen.getByText("1 003 contributions sur les 12 derniers mois"),
-    ).toBeInTheDocument();
+    expect(screen.getByText("1 003 contributions sur les 12 derniers mois")).toBeInTheDocument();
     expect(screen.queryByText(words.snakeReady)).not.toBeInTheDocument();
   });
 
@@ -53,9 +51,7 @@ describe("ActivityBoard", () => {
     await user.click(screen.getByRole("button", { name: words.play }));
 
     expect(screen.getByText(words.snakeReady)).toBeInTheDocument();
-    expect(
-      screen.getByRole("button", { name: words.quit }),
-    ).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: words.quit })).toBeInTheDocument();
     expect(
       screen.queryByText("1 003 contributions sur les 12 derniers mois"),
     ).not.toBeInTheDocument();
@@ -115,9 +111,10 @@ describe("ActivityBoard", () => {
 
     await user.click(toggle);
 
-    expect(
-      screen.getByRole("button", { name: "Son : coupé" }),
-    ).toHaveAttribute("aria-pressed", "false");
+    expect(screen.getByRole("button", { name: "Son : coupé" })).toHaveAttribute(
+      "aria-pressed",
+      "false",
+    );
     // Focus left the board for a control that belongs to the game: pausing
     // here would park the snake behind a button the arrows can't reach.
     expect(screen.queryByText(words.snakePaused)).not.toBeInTheDocument();
@@ -140,9 +137,10 @@ describe("ActivityBoard", () => {
 
     await user.keyboard("{Escape}");
 
-    expect(
-      screen.getByRole("button", { name: words.expand }),
-    ).toHaveAttribute("aria-pressed", "false");
+    expect(screen.getByRole("button", { name: words.expand })).toHaveAttribute(
+      "aria-pressed",
+      "false",
+    );
   });
 
   it("gives the graph and the focus back on quit", async () => {
@@ -154,8 +152,6 @@ describe("ActivityBoard", () => {
 
     const play = screen.getByRole("button", { name: words.play });
     expect(play).toHaveFocus();
-    expect(
-      screen.getByText("1 003 contributions sur les 12 derniers mois"),
-    ).toBeInTheDocument();
+    expect(screen.getByText("1 003 contributions sur les 12 derniers mois")).toBeInTheDocument();
   });
 });

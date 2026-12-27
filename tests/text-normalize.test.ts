@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { normalize, matches } from "@/src/utils/text";
+import { normalize, matches } from "@/lib/text";
 
 describe("normalize", () => {
   it("strips diacritics and case", () => {

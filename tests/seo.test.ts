@@ -2,16 +2,16 @@
  * The SEO layer is pure functions over data, so it is tested as data: what a
  * crawler reads is a string, and a wrong string is invisible in a browser.
  *
- * `src/lib/seo/site.ts` resolves the origin once at module load, so every case
+ * `features/seo/models/site.ts` resolves the origin once at module load, so every case
  * that changes the environment re-imports it through `vi.resetModules()`.
  */
 
 import { afterEach, describe, expect, it, vi } from "vitest";
 
-import { buildArticle, buildBreadcrumbs, buildGraph } from "@/src/lib/seo/json-ld";
-import { buildPageMetadata } from "@/src/lib/seo/metadata";
-import { ogImage } from "@/src/lib/seo/og-url";
-import type { EntryMeta } from "@/src/lib/content/types";
+import { buildArticle, buildBreadcrumbs, buildGraph } from "@/features/seo/models/json-ld";
+import { buildPageMetadata } from "@/features/seo/models/metadata";
+import { ogImage } from "@/features/seo/models/og-url";
+import type { EntryMeta } from "@/models/content/types";
 import type { Metadata } from "next";
 
 const ORIGIN = "https://example.com";
@@ -33,7 +33,7 @@ async function importSite(env: Record<string, string | undefined>) {
     if (value === undefined) vi.stubEnv(key, "");
     else vi.stubEnv(key, value);
   }
-  return import("@/src/lib/seo/site");
+  return import("@/features/seo/models/site");
 }
 
 afterEach(() => {
@@ -104,7 +104,7 @@ const meta: EntryMeta<"blog"> = {
   slug: "mon-article",
   locale: "fr",
   fallbackFrom: null,
-  filePath: "src/content/fr/blog/mon-article.mdx",
+  filePath: "content/fr/blog/mon-article.mdx",
   title: "Mon article",
   description: "Une description.",
   date: "2026-03-14",
@@ -155,11 +155,9 @@ describe("buildPageMetadata", () => {
 describe("json-ld", () => {
   it("makes a blog entry a BlogPosting and anything else an Article", () => {
     expect(buildArticle(meta, "/blog/mon-article")["@type"]).toBe("BlogPosting");
-    expect(
-      buildArticle({ ...meta, collection: "notes" } as EntryMeta, "/notes/x")[
-        "@type"
-      ],
-    ).toBe("Article");
+    expect(buildArticle({ ...meta, collection: "notes" } as EntryMeta, "/notes/x")["@type"]).toBe(
+      "Article",
+    );
   });
 
   it("references the author by @id rather than restating it", () => {
@@ -181,8 +179,6 @@ describe("json-ld", () => {
   it("drops undefined members when serialized", () => {
     const graph = buildGraph([buildArticle({ ...meta, tags: [] }, "/blog/x")]);
     expect(JSON.stringify(graph)).not.toContain("keywords");
-    expect(JSON.parse(JSON.stringify(graph))["@context"]).toBe(
-      "https://schema.org",
-    );
+    expect(JSON.parse(JSON.stringify(graph))["@context"]).toBe("https://schema.org");
   });
 });

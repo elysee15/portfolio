@@ -1,17 +1,14 @@
 import type { Metadata } from "next";
 import { getLocale, getTranslations } from "next-intl/server";
 
-import { IllustrationSlot } from "@/components/layout/illustration-slot";
+import { IllustrationSlot } from "@/features/shell/components/illustration-slot";
 import { TextLink } from "@/components/ui/text-link";
-import type { Locale } from "@/src/i18n/routing";
-import { labGroups, labIntro, labPersonal } from "@/src/data/lab";
-import { projects, projectsTodo } from "@/src/data/projects";
-import { getSlugs } from "@/src/lib/content/loader";
-import {
-  buildProjectGroups,
-  type ProjectsDictionary,
-} from "@/src/lib/projects/groups";
-import { buildPageMetadata } from "@/src/lib/seo/metadata";
+import type { Locale } from "@/i18n/routing";
+import { labGroups, labIntro, labPersonal } from "@/data/lab";
+import { projects, projectsTodo } from "@/data/projects";
+import { getSlugs } from "@/server/content-loader";
+import { buildProjectGroups, type ProjectsDictionary } from "@/features/projects/models/groups";
+import { buildPageMetadata } from "@/features/seo/models/metadata";
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("Lab");
@@ -67,19 +64,12 @@ export default async function LabPage() {
   return (
     <div className="container-page">
       <div className="layout-reading pt-10 pb-24 sm:pt-18">
-        <main
-          id="contenu"
-          tabIndex={-1}
-          className="flex flex-col gap-14 outline-none"
-        >
+        <main id="contenu" tabIndex={-1} className="flex flex-col gap-14 outline-none">
           <header className="flex flex-col gap-3">
             <h1 className="text-display">{t("title")}</h1>
             <p>{labIntro[locale]}</p>
 
-            <nav
-              aria-label={t("toc")}
-              className="text-meta mt-1 flex flex-wrap gap-x-5 gap-y-1.5"
-            >
+            <nav aria-label={t("toc")} className="text-meta mt-1 flex flex-wrap gap-x-5 gap-y-1.5">
               {sections.map((section) => (
                 <TextLink
                   key={section.id}
@@ -171,9 +161,7 @@ function Row({
         <span>{entry.name}</span>
         <span className="text-meta text-muted-foreground">{entry.desc}</span>
       </span>
-      <span className="text-meta text-muted-foreground tabular-nums">
-        {entry.meta}
-      </span>
+      <span className="text-meta text-muted-foreground tabular-nums">{entry.meta}</span>
     </>
   );
 

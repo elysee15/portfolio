@@ -1,19 +1,16 @@
 import type { NextRequest } from "next/server";
 
-import {
-  renderEntryOgImage,
-  renderSiteOgImage,
-} from "@/components/seo/entry-og-image";
-import { isLocale, routing } from "@/src/i18n/routing";
-import { collectionNames } from "@/src/lib/content/collections";
-import type { CollectionName } from "@/src/lib/content/types";
-import { ogParams } from "@/src/lib/seo/og-url";
+import { renderEntryOgImage, renderSiteOgImage } from "@/features/seo/components/entry-og-image";
+import { isLocale, routing } from "@/i18n/routing";
+import { collectionNames } from "@/models/content/collections";
+import type { CollectionName } from "@/models/content/types";
+import { ogParams } from "@/features/seo/models/og-url";
 
 /**
  * `GET /og.png` — the social card for every page.
  *
  * Lives at the root with a dotted path so the locale proxy leaves it alone;
- * `src/lib/seo/og-url.ts` explains why the per-segment convention cannot work
+ * `features/seo/models/og-url.ts` explains why the per-segment convention cannot work
  * here. Unknown or missing parameters degrade to the site card: a crawler
  * asking for nonsense gets a valid image, never a 500.
  */

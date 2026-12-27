@@ -8,7 +8,7 @@ import {
   type Board,
   type Cell,
   type SnakeState,
-} from "@/src/lib/snake/engine";
+} from "@/features/activity/models/snake-engine";
 
 const board: Board = { columns: 10, rows: 7 };
 
@@ -100,19 +100,11 @@ describe("step", () => {
   });
 
   it("comes out the other side of a wall, Nokia style", () => {
-    const right = step(
-      game({ snake: cells([9, 3], [8, 3]), direction: "right" }),
-      board,
-      draw(0),
-    );
+    const right = step(game({ snake: cells([9, 3], [8, 3]), direction: "right" }), board, draw(0));
     expect(right.status).toBe("running");
     expect(right.snake[0]).toEqual({ x: 0, y: 3 });
 
-    const up = step(
-      game({ snake: cells([5, 0], [5, 1]), direction: "up" }),
-      board,
-      draw(0),
-    );
+    const up = step(game({ snake: cells([5, 0], [5, 1]), direction: "up" }), board, draw(0));
     expect(up.snake[0]).toEqual({ x: 5, y: 6 });
   });
 
@@ -133,11 +125,7 @@ describe("step", () => {
 
   it("grows, scores and re-places the food when it eats", () => {
     const snake = cells([5, 3], [4, 3]);
-    const state = step(
-      game({ snake, direction: "right", food: { x: 6, y: 3 } }),
-      board,
-      draw(0.5),
-    );
+    const state = step(game({ snake, direction: "right", food: { x: 6, y: 3 } }), board, draw(0.5));
 
     expect(state.snake).toEqual(cells([6, 3], [5, 3], [4, 3]));
     expect(state.score).toBe(1);

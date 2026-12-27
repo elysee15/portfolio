@@ -4,7 +4,7 @@ import {
   buildPaletteEntries,
   filterEntries,
   type PaletteEntry,
-} from "@/src/lib/palette/entries";
+} from "@/features/shell/models/palette-entries";
 import { paletteLabels } from "./intl";
 
 const CONTENT = {
@@ -38,19 +38,9 @@ describe("buildPaletteEntries", () => {
   });
 
   it("lists only the pages that exist", () => {
-    const pages = entries
-      .filter((entry) => entry.group === "pages")
-      .map((entry) => entry.href);
+    const pages = entries.filter((entry) => entry.group === "pages").map((entry) => entry.href);
 
-    expect(pages).toEqual([
-      "/",
-      "/projets",
-      "/blog",
-      "/notes",
-      "/lab",
-      "/contact",
-      "/cv",
-    ]);
+    expect(pages).toEqual(["/", "/projets", "/blog", "/notes", "/lab", "/contact", "/cv"]);
   });
 
   it("translates the group headings", () => {
@@ -71,13 +61,7 @@ describe("buildPaletteEntries", () => {
   it("stays flat and serializable — the island receives it as props", () => {
     for (const entry of entries) {
       expect(typeof entry.href).toBe("string");
-      expect(Object.keys(entry).sort()).toEqual([
-        "group",
-        "groupLabel",
-        "href",
-        "id",
-        "label",
-      ]);
+      expect(Object.keys(entry).sort()).toEqual(["group", "groupLabel", "href", "id", "label"]);
     }
   });
 });

@@ -1,8 +1,8 @@
 # Portfolio — elyseebleu
 
 Monochrome editorial portfolio. Next.js 16 App Router, React 19, Tailwind v4, shadcn on
-Base UI. [DESIGN.md](./DESIGN.md) is the normative design system; [CLAUDE.md](./CLAUDE.md)
-holds the working rules.
+Base UI. [DESIGN.md](./DESIGN.md) is the normative design system; [AGENTS.md](./AGENTS.md)
+holds the architecture and working rules.
 
 ## Getting started
 
@@ -10,8 +10,10 @@ holds the working rules.
 bun install
 bun run dev      # http://localhost:3000
 bun run build
-bun run lint
+bun run check    # format + lint + typecheck + unit tests
 ```
+
+Git hooks run through [hk](https://hk.jdx.dev): `brew install hk` before `bun install`.
 
 Bun is the package manager and script runner; the app itself is served by Next.js.
 
@@ -33,7 +35,7 @@ same cache entry holds a failed attempt, and a rate-limited afternoon would othe
 ## Project previews
 
 Hovering a row of the home « Tous les projets » section shows the live site, Vercel-style.
-No package and no API key: `src/lib/projects/preview.ts` reads the site's own `og:image`
+No package and no API key: `features/projects/server/preview.ts` reads the site's own `og:image`
 (cached a `use cache` day — the same entry holds a failure, so an unreachable site gets
 another chance tomorrow), and falls back to a rendered screenshot from WordPress' public
 mShots endpoint when there is no card, or when the card turns out to be a dead path.
@@ -43,14 +45,14 @@ visitor's browser never talks to the product's host, the id is all the client ev
 and the bytes are cached a week at the edge. mShots answers a small placeholder GIF while
 it renders — the route treats that as 404 with a one-minute cache rather than storing it.
 A client-rendered SPA can screenshot blank (RTIPlay does); drop a real image in
-`src/data/projects.ts` the day that matters.
+`data/projects.ts` the day that matters.
 
 Previews are decoded during idle time on pointer devices only, so the first hover is
 instant and a phone never downloads them.
 
 ## SEO
 
-`src/lib/seo/` owns everything a crawler reads. No page writes a `<meta>` by hand:
+`features/seo/` owns everything a crawler reads. No page writes a `<meta>` by hand:
 `buildPageMetadata` takes a title, a description and a path, and returns the canonical
 URL, the Open Graph block and the Twitter card together, so they can't drift apart. The
 site-wide defaults — `metadataBase`, the `%s — Elysée Bleu` title template, the robots
@@ -76,9 +78,9 @@ states its author by pointing at the identity rather than repeating it.
 
 ## Writing content
 
-Editorial content is MDX under `src/content/<locale>/<collection>/<slug>.mdx`, one flat file
+Editorial content is MDX under `content/<locale>/<collection>/<slug>.mdx`, one flat file
 per entry — the filename is the URL slug, the same in every language. Structured data stays
-in TypeScript under `src/data/`. There is no backoffice: edit the file, push, redeploy.
+in TypeScript under `data/`. There is no backoffice: edit the file, push, redeploy.
 
 | Collection | Route | Frontmatter |
 |---|---|---|
@@ -91,10 +93,10 @@ file path and the field name. Available in MDX bodies: `<Callout>`, `<Figure>`, 
 
 Four things worth knowing:
 
-- **A translation is optional.** `src/content/en/blog/x.mdx` is served to an English reader
+- **A translation is optional.** `content/en/blog/x.mdx` is served to an English reader
   when it exists; when it does not, the French file is, under a note saying so. Writing the
   English version later changes nothing else — same slug, same URL.
-- Each collection must contain **at least one non-draft file** under `src/content/fr/` —
+- Each collection must contain **at least one non-draft file** under `content/fr/` —
   `cacheComponents` rejects an empty `generateStaticParams`. The English directory may be
   empty.
 - `draft: true` renders normally in `dev` and 404s in production.
@@ -105,7 +107,7 @@ Four things worth knowing:
 
 The footer player is off by default: `<audio preload="none">` with no `src` until the first
 click, so a visit that never asks for music downloads nothing. Tracks live in `public/audio/`
-and are declared in `src/data/music.ts`.
+and are declared in `data/music.ts`.
 
 All ten are by **Kevin MacLeod** ([incompetech.com](https://incompetech.com/music/royalty-free/music.html)),
 licensed **[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)** — free for commercial
@@ -126,7 +128,7 @@ use, **attribution required**, which this section and the artist name in the pla
 
 Re-encoded from the 320 kb/s MP3 originals to AAC 96 kb/s (`.m4a`, ~23 MB total) — background
 music does not need a master-grade bitrate, and the repo should not carry 45 MB of it.
-Replacing a track means dropping the file in `public/audio/` and editing `src/data/music.ts`;
+Replacing a track means dropping the file in `public/audio/` and editing `data/music.ts`;
 record the new licence and source URL here at the same time.
 
 ## Dependencies
@@ -142,11 +144,13 @@ Closed list (DESIGN.md § Dependencies); every addition is justified here.
 | `zod` | Frontmatter validation — a typo fails the build, not the page. |
 | `reading-time` | Reading estimate on list and detail pages. |
 | `yaml` | Parses frontmatter for list pages without compiling every MDX body. |
+| `oxlint`, `oxfmt` | Lint and format in one fast toolchain, in place of ESLint. Architecture boundaries are lint errors (`oxlint.config.ts`). |
+| `@commitlint/cli`, `@commitlint/config-conventional` | Conventional Commits, checked by the hk `commit-msg` hook. |
 | `next-intl` | FR / EN. Chosen over a hand-rolled dictionary for three things that are not one-liners: ICU plurals, `localePrefix: "never"` (the locale lives in a cookie, never in a URL), and a `getRequestConfig` that reads `next/root-params` so pages stay statically rendered under `cacheComponents` instead of opting into dynamic rendering by touching headers. |
 
 ## Languages
 
-Two locales, `fr` (default) and `en`, declared once in [src/i18n/routing.ts](src/i18n/routing.ts).
+Two locales, `fr` (default) and `en`, declared once in [i18n/routing.ts](i18n/routing.ts).
 
 Nothing about the language appears in a URL: `/projets` is `/projets` in both. The proxy
 ([proxy.ts](proxy.ts)) reads the `NEXT_LOCALE` cookie — or the `Accept-Language` header on a
@@ -155,14 +159,14 @@ build time, so the rewrite picks a static page rather than rendering one.
 
 | Where a string lives | What goes there |
 |---|---|
-| `src/i18n/messages/<locale>.json` | UI labels, ARIA text, counts and dates phrasing — keyed, edited by the developer |
-| `src/data/*.ts` | editorial prose, typed `Localized` / `LocalizedList` |
-| `src/content/<locale>/…` | MDX entries, one file per language |
+| `i18n/messages/<locale>.json` | UI labels, ARIA text, counts and dates phrasing — keyed, edited by the developer |
+| `data/*.ts` | editorial prose, typed `Localized` / `LocalizedList` |
+| `content/<locale>/…` | MDX entries, one file per language |
 
 Two consequences worth knowing:
 
 - **No `hreflang`.** One URL cannot be two languages for a crawler, so only French is
-  indexable. Switching `localePrefix` to `"as-needed"` in `src/i18n/routing.ts` restores
+  indexable. Switching `localePrefix` to `"as-needed"` in `i18n/routing.ts` restores
   `/en/*` and alternate links; nothing else in the codebase changes.
 - **A client island never looks a locale up.** The server resolves prose to one language and
   passes plain strings down — `ExperienceRow`, `ProjectRowData`, `BioVariantRow`,

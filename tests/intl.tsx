@@ -2,11 +2,11 @@ import { render, type RenderOptions } from "@testing-library/react";
 import { NextIntlClientProvider } from "next-intl";
 import type { ReactElement } from "react";
 
-import en from "@/src/i18n/messages/en.json";
-import fr from "@/src/i18n/messages/fr.json";
-import type { Locale } from "@/src/i18n/routing";
-import type { PaletteLabels } from "@/src/lib/palette/entries";
-import type { ProjectsDictionary } from "@/src/lib/projects/groups";
+import en from "@/i18n/messages/en.json";
+import fr from "@/i18n/messages/fr.json";
+import type { Locale } from "@/i18n/routing";
+import type { PaletteLabels } from "@/features/shell/models/palette-entries";
+import type { ProjectsDictionary } from "@/features/projects/models/groups";
 
 export const messages: Record<Locale, typeof fr> = { fr, en };
 

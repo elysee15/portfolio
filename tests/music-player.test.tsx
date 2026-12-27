@@ -2,8 +2,8 @@ import { act, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
-import { MusicPlayer } from "@/components/layout/music-player";
-import { tracks } from "@/src/data/music";
+import { MusicPlayer } from "@/features/shell/components/music-player";
+import { tracks } from "@/data/music";
 import { renderIntl } from "./intl";
 
 /**
@@ -185,9 +185,7 @@ describe("MusicPlayer", () => {
     play.mockImplementationOnce(function (this: HTMLAudioElement) {
       state(this).paused = false;
       this.dispatchEvent(new Event("play"));
-      return Promise.reject(
-        Object.assign(new Error("aborted"), { name: "AbortError" }),
-      );
+      return Promise.reject(Object.assign(new Error("aborted"), { name: "AbortError" }));
     });
 
     await user.click(screen.getByRole("button", { name: "Piste suivante" }));
@@ -200,9 +198,7 @@ describe("MusicPlayer", () => {
     const user = userEvent.setup();
     renderIntl(<MusicPlayer />);
 
-    play.mockImplementationOnce(() =>
-      Promise.reject(new Error("NotAllowedError")),
-    );
+    play.mockImplementationOnce(() => Promise.reject(new Error("NotAllowedError")));
 
     await start(user);
     await act(async () => {});

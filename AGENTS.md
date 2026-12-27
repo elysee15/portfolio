@@ -1,3 +1,65 @@
+# AGENTS.md — Portfolio elyseebleu
+
+Next.js 16 (App Router, React 19, strict TS, Tailwind 4, shadcn on Base UI). Monochrome editorial portfolio, FR / EN.
+Single source of agent instructions; the why: `docs/decisions/`. **Before any UI work, read `DESIGN.md`** (normative).
+
+```
+app/                 routes only: page, layout, metadata, route handlers; they compose features
+features/<f>/        components/ models/ server/ (create a layer when needed) — one feature = one folder
+  activity/          GitHub graph and the snake game     content/   article, lists, MDX elements
+  contact/ cv/       contact form · print button         experience/ profile/ projects/   home sections
+  seo/               metadata, JSON-LD, social cards     shell/     header, footer, palette, player, providers
+components/ui/       context-free primitives (shadcn lands here)
+models/content/      content entity shared by 2+ features: types, schemas, collections, format
+server/              shared server-only code: the MDX loader
+data/                editorial data the author edits, typed `Localized`
+content/<locale>/    MDX entries: blog, notes, projets
+i18n/                locale config and message files
+lib/                 entity-free utilities (date, number, text, sound, fonts, cn)
+tests/               Vitest unit tests
+```
+
+## Commands
+
+Bun is the package manager and script runner; Next.js serves the app, never `Bun.serve()`.
+
+- `bun install` deps + git hooks (hk, `brew install hk`) · `bun run dev` port 3000 · `bun <file>` instead of `node <file>`
+- `bun run lint` / `bun run lint:fix` Oxlint, architecture boundaries included · `bun run format` oxfmt
+- `bun run typecheck` `next typegen` + `tsc --noEmit`
+- `bun run test` Vitest (jsdom). **Never `bun test`**: Bun's own runner ignores `vitest.config.mts`, so no DOM.
+- **`bun run check`** = format check + lint + typecheck + test; run before handing back. Also `bun run build` for a feature.
+- Hooks (`hk.pkl`): pre-commit formats and lints staged files, commit-msg enforces Conventional Commits,
+  pre-push runs typecheck and tests. Never bypass them with `--no-verify`.
+- Bun loads `.env` automatically: don't add `dotenv`. E2E is Playwright.
+
+## Core rules (details on demand)
+
+- A feature never imports another; nothing imports from `app/`. Relative paths inside a feature, `@/` elsewhere.
+  Layers, where code goes, new feature, promotion: `.claude/rules/file-organization.md`. **Read before creating a file.**
+- Styling, typography, shadcn, content, languages: `docs/agents/conventions.md`. **Read before writing UI or copy.**
+- Server Components by default; client islands only where `DESIGN.md` lists one, fed plain serialized props.
+- Never hardcode a color, radius or duration: tokens live in `app/globals.css`. `--destructive` is the only non-gray.
+- **Always invoke the `better-ui` skill before any motion, hover/focus or interaction work**, even one `transition-*`.
+- UI labels are keys in `i18n/messages/<locale>.json`, never a string in a component. Add every key to both locales.
+- `server/content-loader.ts` is the only module touching the filesystem; every read sits in a `use cache` scope
+  (except `entryExists`, called by `proxy.ts`, where it is unavailable).
+- Language: **English** for code, comments, commits and `docs/agents/`; **French** for `docs/decisions/`.
+
+## Security
+
+- Validate every input at its boundary (URL params, frontmatter, remote responses). Secrets stay in `server/` layers,
+  which start with `import "server-only"`.
+
+## Dependencies
+
+Closed list (`DESIGN.md` § Dependencies). Never add or remove one without an explicit human request; justify it in
+`README.md`. Prefer a token or a few lines of CSS over a package.
+
+## Definition of Done
+
+Layers respected · non-trivial logic in models/ with a test · accessible (roles, labels, keyboard, reduced motion) ·
+both locales filled · `DESIGN.md` followed · `bun run check` green · `bun run build` OK.
+
 <!-- BEGIN:nextjs-agent-rules -->
 
 ## This is NOT the Next.js you know

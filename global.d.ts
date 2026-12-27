@@ -4,8 +4,8 @@
  * typo in a `t("…")` key is a type error instead of a runtime hole.
  */
 
-import type messages from "@/src/i18n/messages/fr.json";
-import type { routing } from "@/src/i18n/routing";
+import type messages from "@/i18n/messages/fr.json";
+import type { routing } from "@/i18n/routing";
 
 declare module "next-intl" {
   interface AppConfig {
