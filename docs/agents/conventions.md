@@ -77,6 +77,8 @@ What that means in code:
 - Add components with `bunx shadcn@latest add <name>`; they land in `components/ui/`.
 - After adding, strip any color the generated component hardcodes and re-point it at the tokens.
 - Primitives come from `@base-ui/react`, not Radix.
+- Every primitive has a `<name>.stories.tsx` beside it; tokens are in `foundations.stories.tsx`.
+  Sample copy in stories is plain English, not a message key.
 
 ## Components
 

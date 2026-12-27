@@ -24,6 +24,7 @@ tests/               Vitest unit tests
 Bun is the package manager and script runner; Next.js serves the app, never `Bun.serve()`.
 
 - `bun install` deps + git hooks (hk, `brew install hk`) · `bun run dev` port 3000 · `bun <file>` instead of `node <file>`
+- `bun run storybook` UI kit on port 6006 · `bun run build-storybook` static build
 - `bun run lint` / `bun run lint:fix` Oxlint, architecture boundaries included · `bun run format` oxfmt
 - `bun run typecheck` `next typegen` + `tsc --noEmit`
 - `bun run test` Vitest (jsdom). **Never `bun test`**: Bun's own runner ignores `vitest.config.mts`, so no DOM.
