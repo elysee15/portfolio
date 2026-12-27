@@ -21,7 +21,6 @@
     "@base-ui/react": "^1.9.0",
     "class-variance-authority": "^0.7.1",
     "cn": "^0.4.0",
-    "lucide-react": "^1.55.0",
     "motion": "^14.1.0",
     "next": "16.5.3",
     "next-intl": "^4.14.9",
@@ -43,6 +42,8 @@
   "devDependencies": {
     "@commitlint/cli": "^21.3",
     "@commitlint/config-conventional": "^21.3",
+    "@iconify-json/lucide": "^1.2.169",
+    "@iconify/utils": "^3.1.8",
     "@tailwindcss/turbopack": "^4.3.3",
     "@testing-library/jest-dom": "^7.0.1",
     "@testing-library/react": "^16.3.3",

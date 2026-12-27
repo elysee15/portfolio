@@ -1,6 +1,5 @@
 "use client";
 
-import { ArrowRight } from "lucide-react";
 import Link from "next/link";
 import { usePathname, useSearchParams } from "next/navigation";
 import { useTranslations } from "next-intl";
@@ -137,10 +136,9 @@ export function ProjectBoard({ groups, total, withPreview, words, link, todo }: 
           className="decoration-subtle hover:decoration-fg duration-fast ease-out group text-meta inline-flex items-center gap-2 underline decoration-1 underline-offset-[3px] transition-[text-decoration-color,text-underline-offset] hover:underline-offset-4"
         >
           {link.label}
-          <ArrowRight
+          <span
             aria-hidden
-            strokeWidth={1.5}
-            className="duration-base ease-out size-4 shrink-0 transition-transform group-hover:translate-x-1"
+            className="icon-[arrow-right] duration-base ease-out size-4 shrink-0 transition-transform group-hover:translate-x-1"
           />
         </Link>
       </p>
@@ -205,13 +203,13 @@ function ProjectRow({ entry, onEnter, onMove, onLeave }: ProjectRowProps) {
     <>
       <span className="flex items-baseline gap-4">
         <span className="text-h2">{entry.name}</span>
-        <span className="text-meta text-muted-foreground ml-auto flex items-center gap-2 tabular-nums">
+        <span className="text-meta text-muted-foreground relative ml-auto flex items-center tabular-nums">
           {entry.meta}
           {entry.href ? (
-            <ArrowRight
+            // In the margin, so the meta column stays flush with or without it.
+            <span
               aria-hidden
-              strokeWidth={1.5}
-              className="duration-base ease-out pointer-coarse:hidden size-4 shrink-0 -translate-x-1 opacity-0 transition-[translate,opacity] group-hover:translate-x-0 group-hover:opacity-100 group-focus-visible:translate-x-0 group-focus-visible:opacity-100"
+              className="icon-[arrow-right] duration-base ease-out pointer-coarse:hidden absolute left-full ml-1 size-4 -translate-x-1 opacity-0 transition-[translate,opacity] group-hover:translate-x-0 group-hover:opacity-100 group-focus-visible:translate-x-0 group-focus-visible:opacity-100"
             />
           ) : null}
         </span>

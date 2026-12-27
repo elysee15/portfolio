@@ -1,6 +1,5 @@
 "use client";
 
-import { ArrowDown, ArrowLeft, ArrowRight, ArrowUp } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 
@@ -30,13 +29,13 @@ const RESTART_MS = 700;
 /** Laid out as a cross on a 3×2 grid, each button placed explicitly. */
 const PAD: readonly {
   direction: Direction;
-  Icon: typeof ArrowUp;
+  icon: string;
   cell: string;
 }[] = [
-  { direction: "up", Icon: ArrowUp, cell: "col-start-2 row-start-1" },
-  { direction: "left", Icon: ArrowLeft, cell: "col-start-1 row-start-2" },
-  { direction: "down", Icon: ArrowDown, cell: "col-start-2 row-start-2" },
-  { direction: "right", Icon: ArrowRight, cell: "col-start-3 row-start-2" },
+  { direction: "up", icon: "icon-[arrow-up]", cell: "col-start-2 row-start-1" },
+  { direction: "left", icon: "icon-[arrow-left]", cell: "col-start-1 row-start-2" },
+  { direction: "down", icon: "icon-[arrow-down]", cell: "col-start-2 row-start-2" },
+  { direction: "right", icon: "icon-[arrow-right]", cell: "col-start-3 row-start-2" },
 ];
 
 interface SnakeBoardProps {
@@ -284,7 +283,7 @@ export function SnakeBoard({ weeks, months, sound, boardRef, rotated = false }: 
           pointer rather than the width — a tablet is wide and still has no
           arrow keys — so a mouse never sees this row. */}
       <div className="pointer-coarse:grid mx-auto mt-6 hidden w-max grid-cols-3 grid-rows-2 gap-1.5">
-        {PAD.map(({ direction, Icon, cell }) => (
+        {PAD.map(({ direction, icon, cell }) => (
           <button
             key={direction}
             type="button"
@@ -292,7 +291,7 @@ export function SnakeBoard({ weeks, months, sound, boardRef, rotated = false }: 
             aria-label={padLabels[direction]}
             className={`${cell} border-border-token text-muted-foreground hover:text-foreground active:scale-[0.96] duration-fast ease-out flex size-11 items-center justify-center rounded-md border transition-[color,scale]`}
           >
-            <Icon aria-hidden size={16} strokeWidth={1.5} />
+            <span aria-hidden className={`${icon} size-4`} />
           </button>
         ))}
       </div>

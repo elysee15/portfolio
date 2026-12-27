@@ -64,9 +64,6 @@
     "playlist": "Playlist ({count})",
     "nowPlaying": "Playing: {title}, {artist}"
   },
-  "Illustration": {
-    "caption": "Ébrié Lagoon, Abidjan"
-  },
   "Content": {
     "empty": "Nothing published yet.",
     "readingTime": "{minutes} min read",

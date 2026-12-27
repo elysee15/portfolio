@@ -1,6 +1,7 @@
 @import "tailwindcss";
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
+@plugin "../lib/iconify.ts";
 
 @custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
 
@@ -50,13 +51,11 @@
   --radius-xl: 0.75rem;
   --radius-2xl: 1rem;
 
-  /* Widths — reading column 640px, illustration rail 280px, 96px gutter. */
+  /* Widths — reading column 640px. */
   --container-reading: 40rem;
-  --container-aside: 17.5rem;
-  --container-page: 63.5rem; /* 640 + 96 + 280 */
+  --container-rail: 10rem; /* left navigation, >= 1280px */
   --gutter-page: 1.25rem; /* 20px mobile */
   --gutter-page-sm: 1.5rem; /* 24px >= 640px */
-  --gutter-aside: 6rem; /* 96px */
 
   /* Easing utilities: `ease-out`, `ease-in-out`. */
   --ease-out: cubic-bezier(0.25, 1, 0.5, 1);
@@ -86,7 +85,7 @@
   --default-transition-timing-function: var(--ease-out);
 }
 
-/* Page shell: side margins 20px → 24px, widening once the aside rail appears. */
+/* Page shell: side margins 20px → 24px. */
 @utility container-page {
   width: 100%;
   margin-inline: auto;
@@ -97,20 +96,16 @@
     padding-inline: var(--gutter-page-sm);
     max-width: calc(var(--container-reading) + 2 * var(--gutter-page-sm));
   }
-
-  @media (width >= 64rem) {
-    max-width: calc(var(--container-page) + 2 * var(--gutter-page-sm));
-  }
 }
 
-@utility layout-reading {
-  display: grid;
-  grid-template-columns: minmax(0, var(--container-reading));
-  column-gap: var(--gutter-aside);
-
-  @media (width >= 64rem) {
-    /* The column gives way: page + margins only fit from 1064px. */
-    grid-template-columns: minmax(0, var(--container-reading)) var(--container-aside);
+/* Navigation above the page, then to its left once rail + page fit. */
+@utility layout-shell {
+  @media (width >= 80rem) {
+    display: grid;
+    grid-template-columns:
+      calc(var(--gutter-page-sm) + var(--container-rail))
+      minmax(0, calc(var(--container-reading) + 2 * var(--gutter-page-sm)));
+    justify-content: center;
   }
 }
 

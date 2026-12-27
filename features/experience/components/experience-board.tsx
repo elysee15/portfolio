@@ -1,7 +1,6 @@
 "use client";
 
 import { Accordion } from "@base-ui/react/accordion";
-import { Plus } from "lucide-react";
 import { useState } from "react";
 import type { ExperienceRow, ExperienceSegment } from "../models/timeline";
 
@@ -70,10 +69,9 @@ export function ExperienceBoard({ entries, segments, todo }: ExperienceBoardProp
                   <span className="text-meta text-muted-foreground">{entry.role}</span>
                   <span className="text-meta text-muted-foreground ml-auto flex items-center gap-2">
                     {entry.period}
-                    <Plus
+                    <span
                       aria-hidden
-                      strokeWidth={1.5}
-                      className="text-muted group-hover:text-foreground duration-base ease-out size-2.5 shrink-0 transition-[rotate,color] group-data-panel-open:rotate-45"
+                      className="icon-[plus] text-muted group-hover:text-foreground duration-base ease-out size-2.5 shrink-0 transition-[rotate,color] group-data-panel-open:rotate-45"
                     />
                   </span>
                 </span>

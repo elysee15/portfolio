@@ -19,13 +19,10 @@ Defined in [app/globals.css](../../app/globals.css). Never hardcode a color, rad
 Two custom utilities in [app/globals.css](../../app/globals.css) own the page shell. Don't
 hand-roll `max-w-*` / `px-*` on page wrappers — use these.
 
-- `container-page` — centers, side margins 20px then 24px at ≥640px, max-width 640px
-  (reading column) widening to 1016px at ≥1024px to fit the aside rail.
-- `layout-reading` — one reading column, becoming `640px 280px` with a 96px gutter at
-  ≥1024px. The aside is the second child; hide it below `lg` and make it `sticky`.
+- `container-page` — centers, side margins 20px then 24px at ≥640px, max-width 640px (reading column).
+- `layout-shell` — used once, in the root layout: puts the navigation in a 160px left rail at ≥1280px.
 
-Widths live in `@theme`: `--container-reading`, `--container-aside`, `--container-page`,
-`--gutter-page`, `--gutter-page-sm`, `--gutter-aside`.
+Widths live in `@theme`: `--container-reading`, `--container-rail`, `--gutter-page`, `--gutter-page-sm`.
 
 Rhythm, on the default 4px Tailwind scale — stick to `1 2 3 4 6 8 12 16 24`:
 
@@ -56,11 +53,6 @@ Semantic sizes — never pick a raw `text-lg` / `text-2xl`:
 
 ## Animation
 
-**Always invoke the `better-ui` skill (`/better-ui`) before any motion, interaction or
-animation work** — new animations, hover/focus states, transitions, enter/exit, staggers,
-micro-interactions, or reviewing existing ones. No exceptions, even for a one-line
-`transition-*`. It owns the polish bar; this section owns the mechanics.
-
 CSS first, JS when earned. DESIGN.md § Motion decides which path an interaction takes —
 read it before animating anything. The short form: Tailwind / plain CSS on the motion
 tokens by default, [motion.dev](https://motion.dev) (`motion/react`) only for springs,
@@ -78,7 +70,10 @@ What that means in code:
 ## shadcn
 
 - Config: [components.json](../../components.json) — style `base-nova`, base color `neutral`,
-  CSS variables on, RSC on, icons from `lucide-react`.
+  CSS variables on, RSC on, icon set Lucide.
+- Icons are Iconify classes compiled to CSS masks, no JS: `<span aria-hidden className="icon-[plus] size-4" />`.
+  Write the full class name (Tailwind scans the source). The stroke (1.5) is set in `lib/iconify.ts`. shadcn generates
+  `lucide-react` imports: replace them.
 - Add components with `bunx shadcn@latest add <name>`; they land in `components/ui/`.
 - After adding, strip any color the generated component hardcodes and re-point it at the tokens.
 - Primitives come from `@base-ui/react`, not Radix.

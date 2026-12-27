@@ -13,12 +13,6 @@ export interface ImageAsset {
   height: number;
 }
 
-export interface ThemedImageAsset {
-  light: ImageAsset;
-  dark: ImageAsset;
-  caption: Localized;
-}
-
 export interface Profile {
   name: string;
   role: Localized;
@@ -28,8 +22,6 @@ export interface Profile {
   tagline: LocalizedList;
   /** Portrait is grayscale at rest, full color on hover. `null` until shot. */
   portrait: ImageAsset | null;
-  /** Lagoon illustration for the sticky aside rail. `null` until drawn. */
-  illustration: ThemedImageAsset | null;
 }
 
 export interface BioVariant {
@@ -64,7 +56,6 @@ export const profile: Profile = {
     width: 800,
     height: 800,
   },
-  illustration: null,
 };
 
 export const bioVariants: readonly BioVariant[] = [

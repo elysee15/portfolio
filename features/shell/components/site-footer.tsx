@@ -20,7 +20,7 @@ export function SiteFooter({ paletteEntries }: SiteFooterProps) {
     <div className="container-page">
       <footer
         data-noprint
-        className="text-meta text-muted-foreground border-border-token max-w-reading mt-24 flex flex-col gap-4.5 border-t pt-6 pb-12"
+        className="text-meta text-muted-foreground border-border-token mt-24 flex flex-col gap-4.5 border-t pt-6 pb-12"
       >
         <ul className="flex list-none flex-wrap gap-x-5 gap-y-1.5 p-0 pointer-coarse:gap-y-5">
           {footerChannels.map((channel) => (

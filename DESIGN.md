@@ -54,8 +54,8 @@ Tailwind default scale (4px base), limited to: `1 2 3 4 6 8 12 16 24` (4 → 96p
 - Side margins: 20px mobile, 24px ≥640px.
 - Home sections: 64px apart; section title → content: 16px.
 - Reading column: max 640px.
-- ≥1024px: grid `minmax(0, 640px) 280px`, 96px gutter, illustration `position: sticky`. Below 1024px the illustration is not rendered (no image request).
 - Radii: 4px (kbd, focus), 6px (cards), 8px (palette, project preview).
+- ≥1280px: the navigation takes a 160px rail left of the page; rail and page are centered together.
 - Breakpoints validated: 375, 834, 1440.
 
 ## Links and focus
@@ -99,13 +99,13 @@ Per interaction:
 ## Imagery
 
 - Portrait: grayscale, full color on hover (base, ease-out). Home and Contact.
-- Ébrié lagoon illustration: light and dark versions, swapped with the theme.
 - Assets pending: logo, favicon, logotype.
 
 ## Navigation
 
-- Top bar: Accueil, Projets, Blog, Notes, Lab, Jeux, Contact, Todo. Wraps to a second row below ~640px.
-- Right side: language toggle (FR / EN), theme toggle (light / dark / system).
+- Accueil, Projets, Blog, Notes, Lab, Jeux, Contact, Todo.
+- ≥1280px: sticky left rail (160px), links stacked, toggles below them. Below 1280px: top bar, wraps to a second row below ~640px.
+- After the links (right side of the top bar): language toggle (FR / EN), theme toggle (light / dark / system), an icon: sun, moon or monitor.
 - ⌘K command palette available everywhere.
 
 ## Routes
@@ -184,7 +184,7 @@ Rules for all games:
 
 ## Components
 
-Server (zero JS): `Intro`, `Section`, `TextLink`, `FocusList / Row`, `NotesGrid`, `PostList`, `StackList`, `IllustrationSlot`, `ThemeScript`, `Footer`, `CaseStudy`, `Article`, `TranslationNotice`, `CvDocument`.
+Server (zero JS): `Intro`, `Section`, `TextLink`, `FocusList / Row`, `NotesGrid`, `PostList`, `StackList`, `ThemeScript`, `Footer`, `CaseStudy`, `Article`, `TranslationNotice`, `CvDocument`.
 
 Client islands: `BioTabs`, `ActivityBoard` (`ContributionGrid` + `SnakeBoard`), `Disclosure`, `ProjectFilter`, `CursorPreview`, `CopyEmail`, `AbidjanClock`, `ThemeToggle`, `LocaleToggle`, `CommandPalette` (dynamic import on first ⌘K), `MusicPlayer`, plus the games, Todo, contact form and reader.
 
@@ -214,6 +214,6 @@ Closed list; any addition is justified in the README.
 - Runtime: next, react, react-dom, motion, next-themes, next-intl
 - Content: next-mdx-remote, shiki, rehype-pretty-code, remark-gfm, rehype-slug,
   rehype-autolink-headings, zod, reading-time, yaml
-- UI: @base-ui/react, class-variance-authority, lucide-react, cn, tw-animate-css
-- Build: typescript, tailwindcss v4, @tailwindcss/turbopack
+- UI: @base-ui/react, class-variance-authority, cn, tw-animate-css
+- Build: typescript, tailwindcss v4, @tailwindcss/turbopack, @iconify/utils, @iconify-json/lucide
 - Quality: oxlint, oxfmt, @commitlint/cli, @commitlint/config-conventional, vitest, @testing-library/react, @testing-library/user-event, jsdom

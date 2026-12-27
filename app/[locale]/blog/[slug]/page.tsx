@@ -58,14 +58,12 @@ export default async function BlogPostPage({ params }: PageProps<"/[locale]/blog
           ]),
         ])}
       />
-      <div className="layout-reading pt-10 pb-24 sm:pt-18">
+      <div className="pt-10 pb-24 sm:pt-18">
         <main id="contenu" tabIndex={-1} className="outline-none">
           <Article meta={entry.meta}>
             <MdxContent source={entry.body} />
           </Article>
         </main>
-
-        <aside className="hidden lg:block" />
       </div>
     </div>
   );

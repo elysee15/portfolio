@@ -6,12 +6,11 @@ import { Activity } from "@/features/activity/components/activity";
 import { Experience } from "@/features/experience/components/experience";
 import { Intro } from "@/features/profile/components/intro";
 import { Projects } from "@/features/projects/components/projects";
-import { IllustrationSlot } from "@/features/shell/components/illustration-slot";
 
 export default function Home() {
   return (
     <div className="container-page">
-      <div className="layout-reading pt-10 pb-12 sm:pt-18">
+      <div className="pt-10 pb-12 sm:pt-18">
         <main id="contenu" tabIndex={-1} className="flex flex-col gap-16 outline-none">
           <Intro />
 
@@ -27,10 +26,6 @@ export default function Home() {
 
           <AllProjects />
         </main>
-
-        <aside className="hidden lg:block">
-          <IllustrationSlot />
-        </aside>
       </div>
     </div>
   );
