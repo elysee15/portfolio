@@ -1,6 +1,5 @@
 "use client";
 
-import { Maximize2, Minimize2 } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 
@@ -143,9 +142,9 @@ export function ActivityBoard({ weeks, months, total, label, github }: ActivityB
                   className="text-muted-foreground hover:text-foreground duration-fast ease-out -m-2.5 self-center p-2.5 transition-colors"
                 >
                   {expanded ? (
-                    <Minimize2 aria-hidden size={14} strokeWidth={1.5} />
+                    <span aria-hidden className="icon-[minimize-2] block size-3.5" />
                   ) : (
-                    <Maximize2 aria-hidden size={14} strokeWidth={1.5} />
+                    <span aria-hidden className="icon-[maximize-2] block size-3.5" />
                   )}
                 </button>
 

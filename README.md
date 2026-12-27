@@ -144,6 +144,7 @@ Closed list (DESIGN.md § Dependencies); every addition is justified here.
 | `zod` | Frontmatter validation — a typo fails the build, not the page. |
 | `reading-time` | Reading estimate on list and detail pages. |
 | `yaml` | Parses frontmatter for list pages without compiling every MDX body. |
+| `@iconify/utils`, `@iconify-json/lucide` | Icons compiled to CSS masks at build time: only the ones used ship, with no client JS and no call to the Iconify API. Replaces `lucide-react`. |
 | `oxlint`, `oxfmt` | Lint and format in one fast toolchain, in place of ESLint. Architecture boundaries are lint errors (`oxlint.config.ts`). |
 | `@commitlint/cli`, `@commitlint/config-conventional` | Conventional Commits, checked by the hk `commit-msg` hook. |
 | `next-intl` | FR / EN. Chosen over a hand-rolled dictionary for three things that are not one-liners: ICU plurals, `localePrefix: "never"` (the locale lives in a cookie, never in a URL), and a `getRequestConfig` that reads `next/root-params` so pages stay statically rendered under `cacheComponents` instead of opting into dynamic rendering by touching headers. |
