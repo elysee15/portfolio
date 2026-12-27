@@ -43,7 +43,7 @@ const boundary = (files: string[], ...patterns: Pattern[]) => ({
 const config: OxlintConfig = {
   plugins: ["typescript", "react", "unicorn", "oxc", "import", "nextjs", "jsx-a11y"],
   categories: { correctness: "error" },
-  ignorePatterns: [".next/**", "out/**", "build/**", "next-env.d.ts"],
+  ignorePatterns: [".next/**", "out/**", "build/**", "storybook-static/**", "next-env.d.ts"],
   rules: {
     "react/rules-of-hooks": "error",
     "react/exhaustive-deps": "error",

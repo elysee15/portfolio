@@ -1,0 +1,6 @@
+/* Docs pages paint their own white canvas behind each story. */
+.docs-story {
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-newsreader);
+}
