@@ -61,12 +61,13 @@ function TabsTrigger({ className, ...props }: TabsPrimitive.Tab.Props) {
   );
 }
 
+/** The closing panel leaves at once: switching back mid-fade would stack both. */
 function TabsContent({ className, ...props }: TabsPrimitive.Panel.Props) {
   return (
     <TabsPrimitive.Panel
       data-slot="tabs-content"
       className={cn(
-        "duration-base ease-out flex flex-col gap-4 opacity-100 transition-opacity outline-none data-hidden:hidden data-starting-style:opacity-0",
+        "duration-base ease-out flex flex-col gap-4 opacity-100 transition-opacity outline-none data-hidden:hidden data-ending-style:hidden data-starting-style:opacity-0",
         className,
       )}
       {...props}

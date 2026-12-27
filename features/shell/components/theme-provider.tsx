@@ -3,6 +3,8 @@
 import { ThemeProvider as NextThemeProvider } from "next-themes";
 import type { ReactNode } from "react";
 
+import { ThemeColor } from "./theme-color";
+
 interface ThemeProviderProps {
   children: ReactNode;
 }
@@ -14,6 +16,7 @@ interface ThemeProviderProps {
 export function ThemeProvider({ children }: ThemeProviderProps) {
   return (
     <NextThemeProvider disableTransitionOnChange storageKey="eb-theme">
+      <ThemeColor />
       {children}
     </NextThemeProvider>
   );

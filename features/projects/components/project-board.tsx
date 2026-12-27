@@ -4,7 +4,7 @@ import { ArrowRight } from "lucide-react";
 import Link from "next/link";
 import { usePathname, useSearchParams } from "next/navigation";
 import { useTranslations } from "next-intl";
-import { AnimatePresence, motion, useSpring } from "motion/react";
+import { AnimatePresence, motion, useReducedMotion, useSpring } from "motion/react";
 import { useEffect, useMemo, useState, useSyncExternalStore } from "react";
 
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
@@ -54,6 +54,8 @@ export function ProjectBoard({ groups, total, withPreview, words, link, todo }: 
   const previewable = useMemo(() => new Set(withPreview), [withPreview]);
   const warmed = useWarmPreviews(withPreview, finePointer);
 
+  // `useSpring` ignores `MotionConfig`, so the trailing is switched off here.
+  const reduceMotion = useReducedMotion();
   const x = useSpring(0, FOLLOW);
   const y = useSpring(0, FOLLOW);
 
@@ -71,9 +73,10 @@ export function ProjectBoard({ groups, total, withPreview, words, link, todo }: 
   }
 
   // The card is mounted where the pointer already is: without the jump it would
-  // spring in from wherever the previous row left it, across the whole list.
+  // spring in from wherever it was last hidden. Between two rows it is still on
+  // screen, so it keeps trailing.
   function point(event: React.PointerEvent, jump: boolean) {
-    if (jump) {
+    if (jump || reduceMotion) {
       x.jump(event.clientX);
       y.jump(event.clientY + OFFSET_Y);
       return;
@@ -111,7 +114,7 @@ export function ProjectBoard({ groups, total, withPreview, words, link, todo }: 
                 <ProjectRow
                   entry={entry}
                   onEnter={(event) => {
-                    point(event, true);
+                    point(event, preview === null);
                     if (finePointer) setPreview(entry);
                   }}
                   onMove={(event) => point(event, false)}
@@ -198,18 +201,14 @@ function ProjectRow({ entry, onEnter, onMove, onLeave }: ProjectRowProps) {
   const body = (
     <>
       <span className="flex items-baseline gap-4">
-        {/* The shared name of the view transition to `/projets/<slug>`:
-            DESIGN.md § Motion, list title → detail `<h1>`. */}
-        <span className="text-h2" style={{ viewTransitionName: `t-${entry.slug}` }}>
-          {entry.name}
-        </span>
+        <span className="text-h2">{entry.name}</span>
         <span className="text-meta text-muted-foreground ml-auto flex items-center gap-2 tabular-nums">
           {entry.meta}
           {entry.href ? (
             <ArrowRight
               aria-hidden
               strokeWidth={1.5}
-              className="duration-base ease-out size-4 shrink-0 -translate-x-1 opacity-0 transition-[transform,opacity] group-hover:translate-x-0 group-hover:opacity-100 group-focus-visible:translate-x-0 group-focus-visible:opacity-100"
+              className="duration-base ease-out size-4 shrink-0 -translate-x-1 opacity-0 transition-[translate,opacity] group-hover:translate-x-0 group-hover:opacity-100 group-focus-visible:translate-x-0 group-focus-visible:opacity-100"
             />
           ) : null}
         </span>

@@ -1,5 +1,6 @@
 import { getLocale, getTranslations } from "next-intl/server";
 import Image from "next/image";
+import { ViewTransition } from "react";
 
 import { TranslationNotice } from "./translation-notice";
 import { TextLink } from "@/components/ui/text-link";
@@ -22,7 +23,10 @@ export async function CaseStudy({ meta, children }: CaseStudyProps) {
         <TranslationNotice fallbackFrom={meta.fallbackFrom} />
 
         <div className="flex flex-col gap-3">
-          <h1 className="text-h1">{meta.title}</h1>
+          <ViewTransition name={`projets-${meta.slug}`} share="title-morph" default="none">
+            {/* Shrink-wrapped so the morph scales the text, not the full column. */}
+            <h1 className="text-h1 w-fit">{meta.title}</h1>
+          </ViewTransition>
           <p className="text-meta text-muted-foreground">
             <time dateTime={formatDateTime(meta.date)}>{formatDate(meta.date, locale)}</time>
           </p>

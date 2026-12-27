@@ -103,7 +103,11 @@ export function ActivityBoard({ weeks, months, total, label, github }: ActivityB
   }, [expanded]);
 
   return (
-    <div className={expanded ? "bg-background fixed inset-0 z-50 overflow-hidden" : "contents"}>
+    <div
+      className={
+        expanded ? "bg-background fixed inset-0 z-50 touch-pinch-zoom overflow-hidden" : "contents"
+      }
+    >
       <div
         style={
           rotated
@@ -136,7 +140,7 @@ export function ActivityBoard({ weeks, months, total, label, github }: ActivityB
                   }}
                   aria-pressed={expanded}
                   aria-label={t(expanded ? "collapse" : "expand")}
-                  className="text-muted-foreground hover:text-foreground duration-fast ease-out self-center transition-colors"
+                  className="text-muted-foreground hover:text-foreground duration-fast ease-out -m-2.5 self-center p-2.5 transition-colors"
                 >
                   {expanded ? (
                     <Minimize2 aria-hidden size={14} strokeWidth={1.5} />
@@ -152,7 +156,7 @@ export function ActivityBoard({ weeks, months, total, label, github }: ActivityB
                     keepPlaying();
                   }}
                   aria-pressed={sound}
-                  className="text-muted-foreground hover:text-foreground duration-fast ease-out transition-colors"
+                  className="text-muted-foreground hover:text-foreground duration-fast ease-out -my-2.5 py-2.5 transition-colors"
                 >
                   {t("sound", { state: t(sound ? "soundOn" : "soundOff") })}
                 </button>

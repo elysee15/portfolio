@@ -210,6 +210,27 @@
     border-radius: 2px;
   }
 
+  /* Touch: no double-tap wait, no label selected by a long press. */
+  a,
+  button {
+    touch-action: manipulation;
+  }
+
+  button {
+    @apply select-none;
+  }
+
+  /* The browser's gray tap flash gives way to our own press state. */
+  @media (hover: none) {
+    html {
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    :is(a, button:enabled, [role="option"]):active {
+      opacity: 0.5;
+    }
+  }
+
   /* --- MDX ------------------------------------------------------------- */
 
   /* rehype-pretty-code is configured with an object `theme`, so shiki emits
@@ -285,6 +306,25 @@
     }
   }
 
+  /* Page enter. At rest `translate` is `none`: any other value would make `main`
+     the containing block of the fixed layers inside it. */
+  main {
+    transition:
+      opacity var(--duration-base) var(--ease-out),
+      translate var(--duration-base) var(--ease-out);
+
+    @starting-style {
+      opacity: 0;
+      translate: 0 8px;
+    }
+  }
+
+  /* Project title, list → case study. */
+  ::view-transition-group(.title-morph) {
+    animation-duration: var(--duration-slow);
+    animation-timing-function: var(--ease-in-out);
+  }
+
   /* Every animation is optional. */
   @media (prefers-reduced-motion: reduce) {
     :root {
@@ -300,6 +340,14 @@
       animation-iteration-count: 1 !important;
       transition-duration: 0.01ms !important;
       scroll-behavior: auto !important;
+    }
+
+    /* `*` does not reach the view transition tree. */
+    ::view-transition-group(*),
+    ::view-transition-old(*),
+    ::view-transition-new(*) {
+      animation-duration: 0s !important;
+      animation-delay: 0s !important;
     }
   }
 }

@@ -252,10 +252,11 @@ export function SnakeBoard({ weeks, months, sound, boardRef, rotated = false }: 
               const food = game.food.x === x && game.food.y === y;
 
               return (
+                // No transition: a tick is shorter than any fade worth seeing.
                 <span
                   key={y}
                   aria-hidden
-                  className={`duration-fast ease-out aspect-square rounded-none transition-colors ${
+                  className={`aspect-square rounded-none ${
                     part === "head"
                       ? "bg-foreground outline-foreground outline"
                       : part === "body"
