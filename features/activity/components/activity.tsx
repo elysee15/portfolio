@@ -15,8 +15,8 @@ import { formatInteger } from "@/lib/number";
  * `ContributionGrid`, whose readout follows the pointer, is a client island.
  *
  * The `use cache` scope lives in the loader, which answers with a status
- * rather than a throw — see `CalendarResult`. The three branches below are
- * that status: the graph, an API outage, or a missing token.
+ * rather than a throw — see `CalendarResult`. An outage and a missing token read
+ * the same to a visitor.
  */
 export async function Activity() {
   const t = await getTranslations("Home");
@@ -49,11 +49,7 @@ export async function Activity() {
               <GithubHandle handle={profile.github} />
             </span>
           </div>
-          <p className="text-muted-foreground">
-            {result.status === "unavailable"
-              ? t("contributionsUnavailable")
-              : t("contributionsNoToken")}
-          </p>
+          <p className="text-muted-foreground">{t("contributionsUnavailable")}</p>
         </>
       )}
     </section>

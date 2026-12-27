@@ -8,13 +8,12 @@ import type { BioVariantRow } from "../models/bio";
 interface BioTabsProps {
   /** Already resolved to the active language by the server. */
   variants: readonly BioVariantRow[];
-  todo: string;
 }
 
 /** DESIGN.md § Motion, spring for heights. */
 const HEIGHT = { type: "spring", visualDuration: 0.25, bounce: 0 } as const;
 
-export function BioTabs({ variants, todo }: BioTabsProps) {
+export function BioTabs({ variants }: BioTabsProps) {
   const [value, setValue] = useState<BioVariantRow["id"]>(variants[0].id);
   const panels = useRef<HTMLDivElement>(null);
   // Only a tab change springs; a first measure or a window resize just lands.
@@ -63,7 +62,6 @@ export function BioTabs({ variants, todo }: BioTabsProps) {
               {variant.paragraphs.map((paragraph) => (
                 <p key={paragraph.slice(0, 32)}>{paragraph}</p>
               ))}
-              <p className="text-muted-foreground">{todo}</p>
             </TabsContent>
           ))}
         </div>

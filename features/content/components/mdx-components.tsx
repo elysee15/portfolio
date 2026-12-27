@@ -15,13 +15,10 @@ import { Figure } from "./figure";
 type MdxComponentMap = NonNullable<MDXRemoteProps["components"]>;
 type Props<T extends keyof React.JSX.IntrinsicElements> = React.ComponentPropsWithoutRef<T>;
 
-/** `h4` and below share one register: Geist, small, uppercase. */
+/** `h4` and below share one register: Geist, small. */
 function MinorHeading({ children, ...props }: Props<"h4">) {
   return (
-    <h4
-      className="text-meta text-muted-foreground group mt-8 mb-3 scroll-mt-24 uppercase"
-      {...props}
-    >
+    <h4 className="text-meta text-muted-foreground group mt-8 mb-3 scroll-mt-24" {...props}>
       {children}
     </h4>
   );

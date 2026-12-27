@@ -122,11 +122,11 @@ canonical URL and a social card built by `features/seo/` — see README § SEO.
 | Route          | Content                                                    |
 |----------------|------------------------------------------------------------|
 | `/`            | Intro, bio (short / long), experience AKIL → VEONE → PAYNAH, studies, stack, GitHub activity |
-| `/lab`         | Personal projects, freelance, training (content pending)  |
+| `/lab`         | Personal projects, freelance, training; an empty group is not shown |
 | `/jeux`        | 7 games in tabs, last open game remembered, one route per game |
 | `/todo`        | Todo app                                                   |
 | `/contact`     | Form + copy email + portrait                               |
-| `/cv`          | Printable CV (`@media print`), built from `data/`          |
+| `/cv`          | Printable CV (`@media print`), built from `data/`, + PDF download |
 | `/blog`, `/notes`, `/projets` | Index lists, newest first (`PostList`, `NotesGrid`) |
 | `/projets/[slug]`, `/notes/[slug]`, `/blog/[slug]` | MDX detail pages |
 
@@ -184,6 +184,8 @@ Rules for all games:
 
 ## Components
 
+Primitives (`components/ui/`, shown in Storybook): `Button`, `Field`, `Input`, `Textarea`, `Tabs`, `TextLink`.
+
 Server (zero JS): `Intro`, `Section`, `TextLink`, `FocusList / Row`, `NotesGrid`, `PostList`, `StackList`, `ThemeScript`, `Footer`, `CaseStudy`, `Article`, `TranslationNotice`, `CvDocument`.
 
 Client islands: `BioTabs`, `ActivityBoard` (`ContributionGrid` + `SnakeBoard`), `Disclosure`, `ProjectFilter`, `CursorPreview`, `CopyEmail`, `AbidjanClock`, `ThemeToggle`, `LocaleToggle`, `CommandPalette` (dynamic import on first ⌘K), `MusicPlayer`, plus the games, Todo, contact form and reader.
@@ -217,3 +219,4 @@ Closed list; any addition is justified in the README.
 - UI: @base-ui/react, class-variance-authority, cn, tw-animate-css
 - Build: typescript, tailwindcss v4, @tailwindcss/turbopack, @iconify/utils, @iconify-json/lucide
 - Quality: oxlint, oxfmt, @commitlint/cli, @commitlint/config-conventional, vitest, @testing-library/react, @testing-library/user-event, jsdom
+- UI kit: storybook, @storybook/nextjs-vite, @storybook/addon-docs, @storybook/addon-a11y, @tailwindcss/vite

@@ -1,9 +1,6 @@
 /**
  * The printable CV, minus the experience — that one already lives in
  * `data/experience.ts` and is read from there rather than duplicated.
- *
- * `TODO` is a value, not a leftover: it marks copy still to write (the years of
- * each degree) so the gap shows on the page instead of hiding in a backlog.
  */
 
 import type { Localized } from "@/i18n/localized";
@@ -12,7 +9,7 @@ export interface Degree {
   id: string;
   school: string;
   title: Localized;
-  /** `null` until the years are confirmed — rendered as a mono `TODO`. */
+  /** `null` until the years are confirmed — the page leaves them out. */
   years: string | null;
 }
 
@@ -25,13 +22,13 @@ export const education: readonly Degree[] = [
       fr: "Licence professionnelle",
       en: "Professional bachelor’s degree",
     },
-    years: null,
+    years: "2019–2020",
   },
   {
     id: "groupe-loko",
     school: "Groupe Loko",
     title: { fr: "BTS", en: "Two-year technical diploma" },
-    years: null,
+    years: "2018–2019",
   },
 ];
 
@@ -68,7 +65,10 @@ export const stackGroups: readonly StackGroup[] = [
   },
 ];
 
+/** Served from `public/`. French only. */
+export const cvPdf = "/CV_Elysee_Bleu_ATS_23_04_26.pdf";
+
 export const cvRole: Localized = {
-  fr: "Développeur Frontend Senior · Abidjan, Côte d’Ivoire",
-  en: "Senior Frontend Developer · Abidjan, Côte d’Ivoire",
+  fr: "Développeur Frontend Senior à Abidjan, Côte d’Ivoire",
+  en: "Senior Frontend Developer in Abidjan, Côte d’Ivoire",
 };

@@ -3,9 +3,9 @@ import { Suspense } from "react";
 
 import { ProjectBoard } from "./project-board";
 import type { Locale } from "@/i18n/routing";
-import { projects, projectsLink, projectsTodo } from "@/data/projects";
+import { projects, projectsLink } from "@/data/projects";
 import { getSlugs } from "@/server/content-loader";
-import { buildProjectGroups, countProjects, type ProjectsDictionary } from "../models/groups";
+import { buildProjectGroups, type ProjectsDictionary } from "../models/groups";
 import { getProjectsWithPreview } from "../server/preview";
 
 export async function AllProjects() {
@@ -32,11 +32,9 @@ export async function AllProjects() {
       <Suspense fallback={null}>
         <ProjectBoard
           groups={groups}
-          total={countProjects(groups)}
           withPreview={getProjectsWithPreview(projects)}
           words={words}
           link={{ href: projectsLink.href, label: words.labLink }}
-          todo={projectsTodo[locale]}
         />
       </Suspense>
     </section>

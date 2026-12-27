@@ -31,10 +31,7 @@ export default async function ContactPage() {
             </p>
           </header>
 
-          <section className="flex flex-col gap-6">
-            <h2 className="text-h2">{t("formTitle")}</h2>
-            <ContactForm />
-          </section>
+          <ContactForm />
         </main>
       </div>
     </div>

@@ -3,6 +3,10 @@
 import { useTranslations } from "next-intl";
 import { useState } from "react";
 
+import { Button } from "@/components/ui/button";
+import { Field } from "@/components/ui/field";
+import { Input } from "@/components/ui/input";
+import { Textarea } from "@/components/ui/textarea";
 import { contact } from "@/data/contact";
 
 interface Errors {
@@ -72,99 +76,25 @@ export function ContactForm() {
       className="flex flex-col gap-6"
       noValidate
     >
-      <Field
-        id="c-name"
-        label={t("name")}
-        autoComplete="name"
-        error={errors.name}
-        value={name}
-        onChange={setName}
-      />
+      <Field label={t("name")} error={errors.name}>
+        <Input autoComplete="name" value={name} onValueChange={setName} />
+      </Field>
 
-      <Field
-        id="c-email"
-        label={t("email")}
-        type="email"
-        autoComplete="email"
-        error={errors.email}
-        value={email}
-        onChange={setEmail}
-      />
+      <Field label={t("email")} error={errors.email}>
+        <Input type="email" autoComplete="email" value={email} onValueChange={setEmail} />
+      </Field>
 
-      <div className="flex flex-col gap-1.5">
-        <label htmlFor="c-msg" className="text-meta">
-          {t("message")}
-        </label>
-        <textarea
-          id="c-msg"
-          rows={6}
-          value={message}
-          onChange={(event) => setMessage(event.target.value)}
-          aria-invalid={errors.message ? true : undefined}
-          aria-describedby={errors.message ? "c-msg-error" : "c-msg-count"}
-          className="border-border-token focus-visible:border-foreground rounded-sm border bg-transparent px-3 py-2 outline-none transition-colors duration-fast ease-out"
-        />
-        <div className="text-meta text-muted-foreground flex justify-between gap-4">
-          <span id="c-msg-count">{t("characters", { count: message.length })}</span>
-          {errors.message ? (
-            <span id="c-msg-error" className="text-destructive">
-              {errors.message}
-            </span>
-          ) : null}
-        </div>
-      </div>
+      <Field label={t("message")} error={errors.message}>
+        <Textarea value={message} onValueChange={setMessage} />
+      </Field>
 
-      <div className="flex flex-wrap items-baseline gap-x-5 gap-y-2">
-        <button
-          type="submit"
-          className="border-border-token hover:bg-hover active:scale-[0.96] rounded-sm border px-4 py-2 transition-[background-color,scale] duration-fast ease-out"
-        >
-          {t("send")}
-        </button>
-        <span className="text-meta text-muted-foreground pointer-coarse:hidden">
-          <kbd>⌘</kbd>
-          <kbd>{t("enter")}</kbd>
-        </span>
-      </div>
+      <Button type="submit" className="self-start">
+        {t("send")}
+      </Button>
 
       <p role="status" className="text-meta text-muted-foreground">
         {sent ? t("sent") : ""}
       </p>
     </form>
-  );
-}
-
-interface FieldProps {
-  id: string;
-  label: string;
-  type?: string;
-  autoComplete: string;
-  error?: string;
-  value: string;
-  onChange: (value: string) => void;
-}
-
-function Field({ id, label, type = "text", autoComplete, error, value, onChange }: FieldProps) {
-  return (
-    <div className="flex flex-col gap-1.5">
-      <label htmlFor={id} className="text-meta">
-        {label}
-      </label>
-      <input
-        id={id}
-        type={type}
-        autoComplete={autoComplete}
-        value={value}
-        onChange={(event) => onChange(event.target.value)}
-        aria-invalid={error ? true : undefined}
-        aria-describedby={error ? `${id}-error` : undefined}
-        className="border-border-token focus-visible:border-foreground rounded-sm border bg-transparent px-3 py-2 outline-none transition-colors duration-fast ease-out"
-      />
-      {error ? (
-        <span id={`${id}-error`} className="text-meta text-destructive">
-          {error}
-        </span>
-      ) : null}
-    </div>
   );
 }

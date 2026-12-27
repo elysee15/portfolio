@@ -4,8 +4,7 @@
  * other home yet, and the copy that says so out loud.
  *
  * Prose is `Localized`, like `projects.ts`: the page reads `[locale]` and never
- * decides a language itself. `TODO` stays a real value — it marks copy that is
- * not written, so the gap shows on the page rather than in a backlog.
+ * decides a language itself. A group with no items is not rendered.
  */
 
 import type { Localized } from "@/i18n/localized";
@@ -22,8 +21,6 @@ export interface LabGroupData {
   id: "formations" | "autres";
   title: Localized;
   desc: Localized;
-  /** Shown instead of the list while the group is empty. */
-  todo: Localized;
   items: readonly LabItem[];
 }
 
@@ -33,14 +30,11 @@ export const labIntro: Localized = {
 };
 
 /** The personal-projects group, filled from `projects.ts`. */
-export const labPersonal: { title: Localized; desc: Localized } = {
+// TODO: say for each project whether it is personal or freelance work for a client.
+export const labPersonal: { title: Localized } = {
   title: {
     fr: "Projets personnels et freelance",
     en: "Personal and freelance projects",
-  },
-  desc: {
-    fr: "TODO : préciser pour chaque projet s’il est personnel ou réalisé en freelance pour un client.",
-    en: "TODO: say for each project whether it is personal or freelance work for a client.",
   },
 };
 
@@ -52,10 +46,7 @@ export const labGroups: readonly LabGroupData[] = [
       fr: "Formations suivies en autonomie.",
       en: "Courses taken on my own.",
     },
-    todo: {
-      fr: "TODO : ajouter les formations dans data/lab.ts (intitulé, organisme, année, lien).",
-      en: "TODO: add the courses in data/lab.ts (title, provider, year, link).",
-    },
+    // TODO: add the courses (title, provider, year, link).
     items: [],
   },
   {
@@ -65,10 +56,7 @@ export const labGroups: readonly LabGroupData[] = [
       fr: "Open source, talks, side projects et expérimentations.",
       en: "Open source, talks, side projects and experiments.",
     },
-    todo: {
-      fr: "TODO : ajouter les autres réalisations dans data/lab.ts (nom, description, année, lien).",
-      en: "TODO: add the other work in data/lab.ts (name, description, year, link).",
-    },
+    // TODO: add the other work (name, description, year, link).
     items: [],
   },
 ];

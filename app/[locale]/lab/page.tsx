@@ -4,9 +4,13 @@ import { getLocale, getTranslations } from "next-intl/server";
 import { TextLink } from "@/components/ui/text-link";
 import type { Locale } from "@/i18n/routing";
 import { labGroups, labIntro, labPersonal } from "@/data/lab";
-import { projects, projectsTodo } from "@/data/projects";
+import { projects } from "@/data/projects";
 import { getSlugs } from "@/server/content-loader";
-import { buildProjectGroups, type ProjectsDictionary } from "@/features/projects/models/groups";
+import {
+  buildProjectGroups,
+  type ProjectRowData,
+  type ProjectsDictionary,
+} from "@/features/projects/models/groups";
 import { buildPageMetadata } from "@/features/seo/models/metadata";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -45,20 +49,20 @@ export default async function LabPage() {
       caseStudies,
     }).find((group) => group.id === "personnel")?.entries ?? [];
 
-  const sections = [
-    {
-      id: "perso",
-      title: labPersonal.title[locale],
-      desc: labPersonal.desc[locale],
-      count: personal.length,
-    },
+  const sections: { id: string; title: string; desc?: string; entries: readonly RowEntry[] }[] = [
+    { id: "perso", title: labPersonal.title[locale], entries: personal },
     ...labGroups.map((group) => ({
       id: group.id,
       title: group.title[locale],
       desc: group.desc[locale],
-      count: group.items.length,
+      entries: group.items.map((item) => ({
+        ...item,
+        slug: item.id,
+        desc: item.desc[locale],
+        descLang: locale,
+      })),
     })),
-  ];
+  ].filter((section) => section.entries.length > 0);
 
   return (
     <div className="container-page">
@@ -68,40 +72,42 @@ export default async function LabPage() {
             <h1 className="text-display">{t("title")}</h1>
             <p>{labIntro[locale]}</p>
 
-            <nav aria-label={t("toc")} className="text-meta mt-1 flex flex-wrap gap-x-5 gap-y-1.5">
-              {sections.map((section) => (
-                <TextLink
-                  key={section.id}
-                  href={`#lab-${section.id}`}
-                  className="text-muted-foreground hover:text-foreground -my-2.5 inline-flex gap-1.5 py-2.5 no-underline transition-colors duration-fast ease-out"
-                >
-                  {section.title}
-                  <span className="text-xs tabular-nums">{section.count}</span>
-                </TextLink>
-              ))}
-            </nav>
+            {sections.length > 1 ? (
+              <nav
+                aria-label={t("toc")}
+                className="text-meta mt-1 flex flex-wrap gap-x-5 gap-y-1.5"
+              >
+                {sections.map((section) => (
+                  <TextLink
+                    key={section.id}
+                    href={`#lab-${section.id}`}
+                    className="text-muted-foreground hover:text-foreground -my-2.5 py-2.5"
+                  >
+                    {section.title}
+                  </TextLink>
+                ))}
+              </nav>
+            ) : null}
           </header>
 
-          <section
-            id="lab-perso"
-            aria-labelledby="h-lab-perso"
-            className="flex scroll-mt-8 flex-col gap-1.5"
-          >
-            <div className="flex items-baseline justify-between gap-4">
-              <h2 id="h-lab-perso" className="text-h2">
-                {labPersonal.title[locale]}
-              </h2>
-              <span className="text-meta text-muted-foreground tabular-nums">
-                {personal.length}
-              </span>
-            </div>
-            <p className="text-muted-foreground mb-2.5">{labPersonal.desc[locale]}</p>
+          {sections.map((section) => (
+            <section
+              key={section.id}
+              id={`lab-${section.id}`}
+              aria-labelledby={`h-lab-${section.id}`}
+              className="flex scroll-mt-8 flex-col gap-4"
+            >
+              <div className="flex flex-col gap-1.5">
+                <h2 id={`h-lab-${section.id}`} className="text-h2">
+                  {section.title}
+                </h2>
+                {section.desc ? <p className="text-muted-foreground">{section.desc}</p> : null}
+              </div>
 
-            {personal.length > 0 ? (
-              /* Same affordance as the home board: the list dims around the row
-                 under the pointer, in CSS only. */
-              <ul className="border-border-token list-none border-b p-0 pointer-fine:has-[a:hover]:[&>li:not(:hover)]:opacity-45 has-[a:focus-visible]:[&>li:not(:focus-within)]:opacity-45">
-                {personal.map((entry) => (
+              {/* Same affordance as the home board: the list dims around the row
+                  under the pointer, in CSS only. */}
+              <ul className="border-border-token list-none border-b p-0 pointer-fine:has-[a:hover]:[&>li:not(:hover)]:opacity-50 has-[a:focus-visible]:[&>li:not(:focus-within)]:opacity-50">
+                {section.entries.map((entry) => (
                   <li
                     key={entry.slug}
                     className="border-border-token border-t transition-opacity duration-base ease-out"
@@ -110,33 +116,6 @@ export default async function LabPage() {
                   </li>
                 ))}
               </ul>
-            ) : (
-              <p className="border-border-token text-muted-foreground border-y py-3.5 font-mono text-xs">
-                {projectsTodo[locale]}
-              </p>
-            )}
-          </section>
-
-          {labGroups.map((group) => (
-            <section
-              key={group.id}
-              id={`lab-${group.id}`}
-              aria-labelledby={`h-lab-${group.id}`}
-              className="flex scroll-mt-8 flex-col gap-1.5"
-            >
-              <div className="flex items-baseline justify-between gap-4">
-                <h2 id={`h-lab-${group.id}`} className="text-h2">
-                  {group.title[locale]}
-                </h2>
-                <span className="text-meta text-muted-foreground tabular-nums">
-                  {group.items.length}
-                </span>
-              </div>
-              <p className="text-muted-foreground mb-2.5">{group.desc[locale]}</p>
-
-              <p className="border-border-token text-muted-foreground border-y py-3.5 font-mono text-xs">
-                {group.todo[locale]}
-              </p>
             </section>
           ))}
         </main>
@@ -145,31 +124,25 @@ export default async function LabPage() {
   );
 }
 
-function Row({
-  entry,
-}: {
-  entry: { slug: string; name: string; desc: string; meta: string; href?: string };
-}) {
-  const content = (
-    <>
-      <span className="flex min-w-0 flex-col gap-0.5">
-        <span>{entry.name}</span>
-        <span className="text-meta text-muted-foreground">{entry.desc}</span>
-      </span>
-      <span className="text-meta text-muted-foreground tabular-nums">{entry.meta}</span>
-    </>
-  );
+type RowEntry = Omit<ProjectRowData, "external">;
 
-  const className =
-    "hover:bg-hover -mx-2 grid grid-cols-[minmax(0,1fr)_auto] items-baseline gap-x-4 gap-y-0.5 rounded-sm px-2 py-3 no-underline transition-colors duration-base ease-out";
-
-  if (!entry.href) {
-    return <div className={`${className} hover:bg-transparent`}>{content}</div>;
-  }
-
+function Row({ entry }: { entry: RowEntry }) {
   return (
-    <TextLink href={entry.href} className={className}>
-      {content}
-    </TextLink>
+    <div className="relative grid grid-cols-[minmax(0,1fr)_auto] items-baseline gap-x-4 gap-y-0.5 py-3">
+      <span className="flex min-w-0 flex-col items-start gap-0.5">
+        {entry.href ? (
+          // The overlay makes the whole row the link's target.
+          <TextLink href={entry.href} className="after:absolute after:inset-0">
+            {entry.name}
+          </TextLink>
+        ) : (
+          <span>{entry.name}</span>
+        )}
+        <span lang={entry.descLang} className="text-meta text-muted-foreground">
+          {entry.desc}
+        </span>
+      </span>
+      <span className="text-meta text-muted-foreground">{entry.meta}</span>
+    </div>
   );
 }

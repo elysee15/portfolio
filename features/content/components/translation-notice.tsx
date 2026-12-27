@@ -10,7 +10,7 @@ interface TranslationNoticeProps {
 /**
  * Says, in the language the reader asked for, that the entry below is not in
  * it. Server Component, zero JS. Quieter than a `Callout` — it frames the page
- * rather than interrupting it, so it is a rule and a line of meta, no box.
+ * rather than interrupting it, so it is a line of meta, no box.
  */
 export async function TranslationNotice({ fallbackFrom }: TranslationNoticeProps) {
   if (!fallbackFrom) return null;
@@ -18,11 +18,7 @@ export async function TranslationNotice({ fallbackFrom }: TranslationNoticeProps
   const t = await getTranslations("Content");
 
   return (
-    <p
-      role="note"
-      lang={fallbackFrom}
-      className="text-meta text-muted-foreground border-border-token mb-8 border-l pl-3"
-    >
+    <p role="note" lang={fallbackFrom} className="text-meta text-muted-foreground mb-8">
       {t("fallbackNotice")}
     </p>
   );

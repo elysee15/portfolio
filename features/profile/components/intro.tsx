@@ -2,7 +2,7 @@ import { getLocale } from "next-intl/server";
 import Image from "next/image";
 
 import { BioTabs } from "./bio-tabs";
-import { bioTodo, bioVariants, profile } from "@/data/profile";
+import { bioVariants, profile } from "@/data/profile";
 import { buildBioVariants } from "../models/bio";
 
 /**
@@ -44,7 +44,7 @@ export async function Intro() {
       </div>
 
       <div id="bio" className="scroll-mt-8">
-        <BioTabs variants={buildBioVariants(bioVariants, locale)} todo={bioTodo[locale]} />
+        <BioTabs variants={buildBioVariants(bioVariants, locale)} />
       </div>
     </section>
   );

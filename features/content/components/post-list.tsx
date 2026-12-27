@@ -28,7 +28,7 @@ export async function PostList({ posts, basePath }: PostListProps) {
       {posts.map((post) => (
         // An untranslated entry keeps its own language so a screen reader
         // switches voice for it rather than reading French as English.
-        <li key={post.slug} lang={post.locale} className="flex flex-col gap-1 py-4">
+        <li key={post.slug} lang={post.locale} className="relative flex flex-col gap-1 py-4">
           {/* Only `CaseStudy` carries the other half of the pair; elsewhere the
               name matches nothing and nothing animates. */}
           <ViewTransition
@@ -36,12 +36,14 @@ export async function PostList({ posts, basePath }: PostListProps) {
             share="title-morph"
             default="none"
           >
-            <TextLink href={`${basePath}/${post.slug}`}>{post.title}</TextLink>
+            {/* The overlay makes the whole row the link's target. */}
+            <TextLink href={`${basePath}/${post.slug}`} className="after:absolute after:inset-0">
+              {post.title}
+            </TextLink>
           </ViewTransition>
-          <p className="text-meta text-muted-foreground">
+          <p className="text-meta text-muted-foreground flex flex-wrap gap-x-4 gap-y-1">
             <time dateTime={formatDateTime(post.date)}>{formatDate(post.date, locale)}</time>
-            {" · "}
-            {t("readingTime", { minutes: post.readingMinutes })}
+            <span>{t("readingTime", { minutes: post.readingMinutes })}</span>
           </p>
           {post.description ? <p className="text-muted-foreground">{post.description}</p> : null}
         </li>

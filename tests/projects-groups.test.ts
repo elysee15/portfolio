@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 
 import type { ProjectEntry } from "@/data/projects";
 import { projects } from "@/data/projects";
-import { buildProjectGroups, countProjects, metaOf } from "@/features/projects/models/groups";
+import { buildProjectGroups, metaOf } from "@/features/projects/models/groups";
 import { projectWords } from "./intl";
 
 const SAMPLE: readonly ProjectEntry[] = [
@@ -40,14 +40,13 @@ const options = {
 };
 
 describe("buildProjectGroups", () => {
-  it("counts each kind and totals what the tabs show", () => {
+  it("counts each kind", () => {
     const groups = buildProjectGroups(SAMPLE, options);
 
     expect(groups.map((group) => [group.id, group.count])).toEqual([
       ["entreprise", 2],
       ["personnel", 1],
     ]);
-    expect(countProjects(groups)).toBe(SAMPLE.length);
   });
 
   it("drops a kind nobody has shipped rather than showing an empty tab", () => {
@@ -71,7 +70,14 @@ describe("buildProjectGroups", () => {
   it("takes the description from the locale asked for", () => {
     const [company] = buildProjectGroups(SAMPLE, { ...options, locale: "en" });
 
-    expect(company.entries[0].desc).toBe("First.");
+    expect(company.entries[0]).toMatchObject({ desc: "First.", descLang: "en" });
+  });
+
+  it("falls back to French when the translation is not written", () => {
+    const untranslated = { ...SAMPLE[0], desc: { fr: "Premier.", en: "TODO" } };
+    const [company] = buildProjectGroups([untranslated], { ...options, locale: "en" });
+
+    expect(company.entries[0]).toMatchObject({ desc: "Premier.", descLang: "fr" });
   });
 
   it("points a row at its case study when the MDX exists", () => {
@@ -103,8 +109,8 @@ describe("metaOf", () => {
     expect(metaOf(SAMPLE[2])).toBe("2025");
   });
 
-  it("marks a missing meta as a TODO instead of inventing one", () => {
-    expect(metaOf({ ...SAMPLE[0], company: undefined })).toBe("TODO");
+  it("leaves a missing meta out instead of inventing one", () => {
+    expect(metaOf({ ...SAMPLE[0], company: undefined })).toBeUndefined();
   });
 });
 
@@ -115,25 +121,9 @@ describe("the shipped data", () => {
     expect(new Set(slugs).size).toBe(slugs.length);
   });
 
-  /**
-   * The years of the personal projects are still unwritten — the gap is on the
-   * page, under `projectsTodo`. The guard is therefore "no *new* hole": a
-   * project outside this list that loses its meta fails here, and a year filled
-   * in only shortens the list.
-   */
-  const AWAITING_META: readonly string[] = [
-    "lapige",
-    "art-gallery",
-    "pomodoro-timer",
-    "babi-music",
-    "spotify-clone",
-  ];
-
   it("gives every project the meta its kind is listed by", () => {
-    const missing = projects
-      .filter((project) => metaOf(project) === "TODO")
-      .map((project) => project.slug);
+    const missing = projects.filter((project) => !metaOf(project)).map((project) => project.slug);
 
-    expect(missing.filter((slug) => !AWAITING_META.includes(slug))).toEqual([]);
+    expect(missing).toEqual([]);
   });
 });

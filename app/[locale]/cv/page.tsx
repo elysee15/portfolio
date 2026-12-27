@@ -2,8 +2,9 @@ import type { Metadata } from "next";
 import { getLocale, getTranslations } from "next-intl/server";
 
 import { PrintButton } from "@/features/cv/components/print-button";
+import { UNDERLINE } from "@/components/ui/text-link";
 import { contact } from "@/data/contact";
-import { cvRole, education, stackGroups } from "@/data/cv";
+import { cvPdf, cvRole, education, stackGroups } from "@/data/cv";
 import { experience } from "@/data/experience";
 import { profile } from "@/data/profile";
 import { formatPeriod } from "@/features/experience/models/timeline";
@@ -39,9 +40,10 @@ export default async function CvPage() {
             data-noprint
             className="text-meta text-muted-foreground flex items-baseline justify-end gap-5"
           >
-            <span>
-              {t("pdf")} <span className="font-mono text-xs">TODO</span>
-            </span>
+            {/* A plain anchor: `next/link` would prefetch the PDF as a route. */}
+            <a href={cvPdf} download hrefLang="fr" className={UNDERLINE}>
+              {t("download")}
+            </a>
             <PrintButton />
           </div>
 
@@ -61,8 +63,9 @@ export default async function CvPage() {
             {experience.map((entry) => (
               <div key={entry.id} className="flex flex-col gap-1.5 break-inside-avoid">
                 <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-0.5">
-                  <span>
-                    <span className="font-medium">{entry.company}</span> · {entry.role[locale]}
+                  <span className="flex flex-wrap gap-x-3">
+                    <span className="font-medium">{entry.company}</span>
+                    <span>{entry.role[locale]}</span>
                   </span>
                   <span className="text-meta text-muted-foreground tabular-nums">
                     {formatPeriod(entry, periodOptions)}
@@ -85,12 +88,13 @@ export default async function CvPage() {
                 key={degree.id}
                 className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-0.5"
               >
-                <span>
-                  <span className="font-medium">{degree.school}</span> · {degree.title[locale]}
+                <span className="flex flex-wrap gap-x-3">
+                  <span className="font-medium">{degree.school}</span>
+                  <span>{degree.title[locale]}</span>
                 </span>
-                <span className="text-muted-foreground font-mono text-xs">
-                  {degree.years ?? "TODO"}
-                </span>
+                {degree.years ? (
+                  <span className="text-meta text-muted-foreground">{degree.years}</span>
+                ) : null}
               </div>
             ))}
           </section>

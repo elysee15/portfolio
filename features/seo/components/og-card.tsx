@@ -66,8 +66,6 @@ export async function renderOgCard({
         style={{
           display: "flex",
           fontSize: 24,
-          letterSpacing: "0.08em",
-          textTransform: "uppercase",
           color: token.muted,
         }}
       >

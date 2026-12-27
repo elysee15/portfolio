@@ -19,8 +19,10 @@ export interface ProjectRowData {
   slug: string;
   name: string;
   /** Company for a company project, year for a personal one. */
-  meta: string;
+  meta?: string;
   desc: string;
+  /** French when the translation is missing — the row's `lang` says so. */
+  descLang: Locale;
   /** Where the row points, when it points anywhere. */
   href?: string;
   /** A live product opens in a new tab; a case study is a `next/link`. */
@@ -56,8 +58,8 @@ function labelOf(kind: ProjectKind, words: ProjectsDictionary): string {
 }
 
 /** Company projects are placed by employer, personal ones by year. */
-export function metaOf(entry: ProjectEntry): string {
-  return (entry.kind === "entreprise" ? entry.company : entry.year) ?? "TODO";
+export function metaOf(entry: ProjectEntry): string | undefined {
+  return entry.kind === "entreprise" ? entry.company : entry.year;
 }
 
 /**
@@ -86,21 +88,15 @@ export function buildProjectGroups(
 
 function toRow(entry: ProjectEntry, locale: Locale, written: ReadonlySet<string>): ProjectRowData {
   const caseStudy = written.has(entry.slug);
+  const descLang = entry.desc[locale] === "TODO" ? "fr" : locale;
 
   return {
     slug: entry.slug,
     name: entry.name,
     meta: metaOf(entry),
-    desc: entry.desc[locale],
+    desc: entry.desc[descLang],
+    descLang,
     href: caseStudy ? `/projets/${entry.slug}` : entry.href,
     external: !caseStudy && Boolean(entry.href),
   };
-}
-
-/**
- * Rows across every tab — the figure beside the section title. Summed from the
- * groups, not from the flat list, so the total never counts a row no tab shows.
- */
-export function countProjects(groups: readonly ProjectGroup[]): number {
-  return groups.reduce((total, group) => total + group.count, 0);
 }
