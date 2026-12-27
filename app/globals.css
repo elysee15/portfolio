@@ -109,7 +109,8 @@
   column-gap: var(--gutter-aside);
 
   @media (width >= 64rem) {
-    grid-template-columns: var(--container-reading) var(--container-aside);
+    /* The column gives way: page + margins only fit from 1064px. */
+    grid-template-columns: minmax(0, var(--container-reading)) var(--container-aside);
   }
 }
 
@@ -191,6 +192,11 @@
     font-size: 1.0625rem;
     line-height: 1.6;
     text-wrap: pretty;
+  }
+
+  h1,
+  h2 {
+    @apply font-medium;
   }
 
   kbd {

@@ -43,7 +43,7 @@ Loaded with `next/font`, latin subset, `display: swap`, fallback metric adjustme
 | display    | Newsreader 500  | 36 / 1.15 (mobile 30)    | letter-spacing -0.01em   |
 | h1 article | Newsreader 500  | 28 / 1.25                |                          |
 | h2 section | Newsreader 500  | 20 / 1.4                 |                          |
-| body       | Newsreader 400  | 18 / 1.6 (≥768px: 19)    | `text-wrap: pretty`      |
+| body       | Newsreader 400  | 17 / 1.6                 | `text-wrap: pretty`      |
 | meta       | Geist 400       | 14 / 1.4                 | `tabular-nums`, `--muted`|
 | kbd        | Geist Mono 400  | 12                       | 1px border, radius 4px   |
 
@@ -54,7 +54,7 @@ Tailwind default scale (4px base), limited to: `1 2 3 4 6 8 12 16 24` (4 → 96p
 - Side margins: 20px mobile, 24px ≥640px.
 - Home sections: 64px apart; section title → content: 16px.
 - Reading column: max 640px.
-- ≥1024px: grid `640px 280px`, 96px gutter, illustration `position: sticky`. Below 1024px the illustration is not rendered (no image request).
+- ≥1024px: grid `minmax(0, 640px) 280px`, 96px gutter, illustration `position: sticky`. Below 1024px the illustration is not rendered (no image request).
 - Radii: 4px (kbd, focus), 6px (cards), 8px (palette, project preview).
 - Breakpoints validated: 375, 834, 1440.
 

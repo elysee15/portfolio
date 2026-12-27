@@ -9,7 +9,7 @@ export function GithubHandle({ handle }: GithubHandleProps) {
   return (
     <TextLink
       href={`https://github.com/${handle}`}
-      className="text-muted-foreground inline-flex items-baseline gap-0.5"
+      className="text-muted-foreground -my-2.5 inline-flex py-2.5 items-baseline gap-0.5"
       target="_blank"
       rel="noopener noreferrer"
     >

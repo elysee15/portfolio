@@ -25,7 +25,7 @@ export async function SiteHeader() {
         data-noprint
         className="text-meta text-muted-foreground max-w-reading flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2.5"
       >
-        <div className="flex gap-5">
+        <div className="flex flex-wrap gap-x-5 gap-y-2.5">
           {NAV_ITEMS.map((item) => (
             <NavLink key={item.href} href={item.href}>
               {t(item.key)}
