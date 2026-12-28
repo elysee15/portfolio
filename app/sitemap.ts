@@ -27,11 +27,9 @@ const staticRoutes: readonly { path: string; priority: number }[] = [
   { path: "/contact", priority: 0.5 },
 ];
 
-/** Most recent entry date of a collection, or today when it is empty. */
+/** Most recent date, or `""` when there is none: `new Date()` would make the route dynamic. */
 function latest(dates: readonly string[]): string {
-  return dates.length > 0
-    ? dates.reduce((a, b) => (a > b ? a : b))
-    : new Date().toISOString().slice(0, 10);
+  return dates.reduce((a, b) => (a > b ? a : b), "");
 }
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
@@ -52,7 +50,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
   const pages: MetadataRoute.Sitemap = staticRoutes.map(({ path, priority }) => ({
     url: absoluteUrl(path),
-    lastModified: indexDates[path] ?? siteDate,
+    lastModified: indexDates[path] || siteDate,
     changeFrequency: path === "/" ? "weekly" : "monthly",
     priority,
   }));
