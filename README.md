@@ -177,7 +177,8 @@ Three consequences worth knowing:
   `noindex` there.
 - **Internal links go through [i18n/navigation.ts](i18n/navigation.ts)**, never `next/link` or
   `useRouter` / `usePathname` from `next/navigation`: it applies the
-  `localePrefix` of `i18n/routing.ts` to every address.
+  `localePrefix` of `i18n/routing.ts` to every address. The one exception is the language
+  switch, whose target is in the other language.
 - **A client island never looks a locale up.** The server resolves prose to one language and
   passes plain strings down — `ExperienceRow`, `ProjectRowData`, `BioVariantRow`,
   `PaletteEntry`. Both languages are never shipped to the browser.
