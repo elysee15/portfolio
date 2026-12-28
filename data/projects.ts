@@ -37,14 +37,36 @@ export interface ProjectEntry {
 /** Newest first, grouped by employer — the list renders in this order. */
 export const projects: readonly ProjectEntry[] = [
   {
-    slug: "paynah-console",
-    name: "Console PAYNAH",
+    slug: "paynah-b2c",
+    name: "PAYNAH B2C",
     kind: "entreprise",
     company: "PAYNAH",
     stack: [],
     desc: {
-      fr: "Refonte de la console marchand.",
-      en: "Rebuilding the merchant console.",
+      fr: "Application web grand public pour envoyer, recevoir et recharger de l’argent.",
+      en: "Consumer web app to send, receive and top up money.",
+    },
+  },
+  {
+    slug: "paynah-tower",
+    name: "PAYNAH Tower",
+    kind: "entreprise",
+    company: "PAYNAH",
+    stack: [],
+    desc: {
+      fr: "Back-office pour suivre les clients, leurs transactions et leurs réclamations.",
+      en: "Back office to follow customers, their transactions and their complaints.",
+    },
+  },
+  {
+    slug: "paynah-hub",
+    name: "PAYNAH Hub",
+    kind: "entreprise",
+    company: "PAYNAH",
+    stack: [],
+    desc: {
+      fr: "Page de paiement publique des marchands, par carte, Mobile Money ou QR code.",
+      en: "Public payment page for merchants, by card, mobile money or QR code.",
     },
   },
   {
@@ -259,7 +281,7 @@ export const homeSelection: readonly string[] = [
   "rtiplay",
   "gms-adtrack",
   "orange-boutique",
-  "paynah-console",
+  "paynah-b2c",
 ];
 
 // TODO: the stacks of the personal projects.

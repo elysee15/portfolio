@@ -79,7 +79,11 @@ export const stackGroups: readonly StackGroup[] = [
   },
   {
     label: { fr: "État", en: "State" },
-    items: "Redux, NgRx, NGXS, MobX",
+    items: "TanStack Query, Redux, NgRx, NGXS, MobX",
+  },
+  {
+    label: { fr: "Tests", en: "Testing" },
+    items: "Vitest, Playwright, Storybook",
   },
   {
     label: { fr: "CI/CD et cloud", en: "CI/CD and cloud" },
@@ -87,9 +91,10 @@ export const stackGroups: readonly StackGroup[] = [
   },
 ];
 
-/** Served from `public/`. A language without its own PDF offers none. */
+/** Served from `public/`, printed from `/cv`: print them again when its content changes. */
 export const cvPdf: Partial<Localized> = {
-  fr: "/CV_Elysee_Bleu_ATS_23_04_26.pdf",
+  fr: "/cv-elysee-bleu-fr.pdf",
+  en: "/cv-elysee-bleu-en.pdf",
 };
 
 export const cvRole: Localized = {

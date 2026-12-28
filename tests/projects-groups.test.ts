@@ -123,13 +123,7 @@ describe("the shipped data", () => {
   it("selects five projects for the home page, strongest first", () => {
     const names = selectProjects(projects, homeSelection).map(({ name }) => name);
 
-    expect(names).toEqual([
-      "Ovation",
-      "RTIPlay",
-      "GMS Adtrack",
-      "Orange Boutique",
-      "Console PAYNAH",
-    ]);
+    expect(names).toEqual(["Ovation", "RTIPlay", "GMS Adtrack", "Orange Boutique", "PAYNAH B2C"]);
   });
 
   it("gives every project a unique slug", () => {

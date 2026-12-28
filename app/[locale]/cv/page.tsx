@@ -33,8 +33,8 @@ export default async function CvPage() {
   const periodOptions = { locale, present: home("present") };
 
   return (
-    <div className="container-page">
-      <div className="pt-10 pb-24 sm:pt-18">
+    <div className="container-page print:px-0">
+      <div className="pt-10 pb-24 sm:pt-18 print:py-0">
         <main id="contenu" tabIndex={-1} className="flex flex-col gap-10 outline-none">
           <CvActions />
 

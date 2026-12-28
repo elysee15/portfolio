@@ -315,6 +315,16 @@
 
   /* Chrome (nav, toggles, skip link) stays out of the printed CV. */
   @media print {
+    @page {
+      size: A4;
+      margin: 12mm 16mm;
+    }
+
+    html,
+    body {
+      background: none;
+    }
+
     [data-noprint],
     .heading-anchor {
       display: none !important;
