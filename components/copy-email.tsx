@@ -24,6 +24,8 @@ export function CopyEmail({ label }: CopyEmailProps) {
 
   useEffect(() => () => clearTimeout(timer.current), []);
 
+  const button = useRef<HTMLButtonElement>(null);
+
   const copy = useCallback(async () => {
     try {
       await navigator.clipboard.writeText(contact.email);
@@ -37,8 +39,11 @@ export function CopyEmail({ label }: CopyEmailProps) {
       field.style.opacity = "0";
       document.body.append(field);
       field.select();
-      document.execCommand("copy");
+      const done = document.execCommand("copy");
       field.remove();
+      // Selecting the field took the focus away.
+      button.current?.focus();
+      if (!done) return;
     }
 
     setCopied(true);
@@ -49,6 +54,7 @@ export function CopyEmail({ label }: CopyEmailProps) {
   return (
     <>
       <button
+        ref={button}
         type="button"
         onClick={copy}
         title={contact.email}
