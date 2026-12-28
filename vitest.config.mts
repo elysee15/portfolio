@@ -19,6 +19,8 @@ export default defineConfig({
   },
   test: {
     environment: "jsdom",
+    // It imports `next/navigation` without an extension, which Node refuses.
+    server: { deps: { inline: ["next-intl"] } },
     globals: true,
     setupFiles: ["./tests/setup.ts"],
     include: ["tests/**/*.test.{ts,tsx}"],

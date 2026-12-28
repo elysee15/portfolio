@@ -1,10 +1,10 @@
 "use client";
 
 import { useLocale, useTranslations } from "next-intl";
-import { useRouter } from "next/navigation";
 import { useTransition } from "react";
 
 import { setLocaleCookie } from "@/i18n/locale-cookie";
+import { useRouter } from "@/i18n/navigation";
 import { type Locale, routing } from "@/i18n/routing";
 
 /**
@@ -12,10 +12,10 @@ import { type Locale, routing } from "@/i18n/routing";
  * write plus a re-render of the same path — `router.refresh()` does the second
  * half against the cookie the first half just set.
  *
- * Deliberately *not* next-intl's `useRouter`: its locale-aware `replace` forces
- * a prefix on a locale change (`forcePrefix`), so it navigates to `/en/projets`,
- * which under `localePrefix: "never"` the proxy answers with a 307 back to
- * `/projets`. Three round trips for a switch that needs one.
+ * Deliberately *not* the router's locale-aware `replace`: it forces a prefix on
+ * a locale change (`forcePrefix`), so it navigates to `/en/projets`, which under
+ * `localePrefix: "never"` the proxy answers with a 307 back to `/projets`. Three
+ * round trips for a switch that needs one.
  *
  * Deliberately undecorated: the label itself is the state, and a nav control is
  * a high-frequency target, so it animates no more than its `ThemeToggle`

@@ -1,5 +1,6 @@
-import Link from "next/link";
 import { useTranslations } from "next-intl";
+
+import { Link } from "@/i18n/navigation";
 
 interface TextLinkProps extends React.ComponentPropsWithoutRef<"a"> {
   href?: string;
@@ -28,8 +29,14 @@ export function NewWindowHint() {
 }
 
 /**
- * The site's link. Internal hrefs go through `next/link`; external ones get
- * `rel="noreferrer"`.
+ * A section or a page of the site. `/api` and files have no language: the
+ * proxy's matcher skips the same addresses.
+ */
+const INTERNAL = /^(#|\/(?!\/|api\/|[^?#]*\.))/;
+
+/**
+ * The site's link. Internal hrefs go through the locale-aware `Link`; the
+ * others are left as written and get `rel="noreferrer"`.
  */
 export function TextLink({
   href = "",
@@ -38,9 +45,8 @@ export function TextLink({
   ...props
 }: TextLinkProps) {
   const classes = className ? `${UNDERLINE} ${className}` : UNDERLINE;
-  const isInternal = href.startsWith("/") || href.startsWith("#");
 
-  if (isInternal) {
+  if (INTERNAL.test(href)) {
     return (
       <Link href={href} className={classes} {...props}>
         {children}

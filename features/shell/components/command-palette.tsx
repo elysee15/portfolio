@@ -3,10 +3,10 @@
 import { Autocomplete } from "@base-ui/react/autocomplete";
 import { Dialog } from "@base-ui/react/dialog";
 import { useTranslations } from "next-intl";
-import { useRouter } from "next/navigation";
 import { useMemo } from "react";
 
 import type { PaletteEntry } from "../models/palette-entries";
+import { useRouter } from "@/i18n/navigation";
 import { matches } from "@/lib/text";
 
 interface PaletteItemGroup {
