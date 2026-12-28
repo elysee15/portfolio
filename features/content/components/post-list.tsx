@@ -41,10 +41,9 @@ export async function PostList({ posts, basePath }: PostListProps) {
               {post.title}
             </TextLink>
           </ViewTransition>
-          <p className="text-meta text-muted-foreground flex flex-wrap gap-x-4 gap-y-1">
-            <time dateTime={formatDateTime(post.date)}>{formatDate(post.date, locale)}</time>
-            <span>{t("readingTime", { minutes: post.readingMinutes })}</span>
-          </p>
+          <time dateTime={formatDateTime(post.date)} className="text-meta text-muted-foreground">
+            {formatDate(post.date, locale)}
+          </time>
           {post.description ? <p className="text-muted-foreground">{post.description}</p> : null}
         </li>
       ))}

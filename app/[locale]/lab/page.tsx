@@ -35,7 +35,7 @@ export default async function LabPage() {
   const caseStudies = await getSlugs("projets");
 
   const words: ProjectsDictionary = {
-    allProjects: p("allProjects"),
+    title: p("title"),
     company: p("company"),
     personal: p("personal"),
     filterLabel: p("filterLabel"),
@@ -49,17 +49,17 @@ export default async function LabPage() {
       caseStudies,
     }).find((group) => group.id === "personnel")?.entries ?? [];
 
-  const sections: { id: string; title: string; desc?: string; entries: readonly RowEntry[] }[] = [
+  const sections: { id: string; title: string; entries: readonly ProjectRowData[] }[] = [
     { id: "perso", title: labPersonal.title[locale], entries: personal },
     ...labGroups.map((group) => ({
       id: group.id,
       title: group.title[locale],
-      desc: group.desc[locale],
       entries: group.items.map((item) => ({
         ...item,
         slug: item.id,
         desc: item.desc[locale],
         descLang: locale,
+        external: item.href?.startsWith("http") ?? false,
       })),
     })),
   ].filter((section) => section.entries.length > 0);
@@ -97,12 +97,9 @@ export default async function LabPage() {
               aria-labelledby={`h-lab-${section.id}`}
               className="flex scroll-mt-8 flex-col gap-4"
             >
-              <div className="flex flex-col gap-1.5">
-                <h2 id={`h-lab-${section.id}`} className="text-h2">
-                  {section.title}
-                </h2>
-                {section.desc ? <p className="text-muted-foreground">{section.desc}</p> : null}
-              </div>
+              <h2 id={`h-lab-${section.id}`} className="text-heading">
+                {section.title}
+              </h2>
 
               {/* Same affordance as the home board: the list dims around the row
                   under the pointer, in CSS only. */}
@@ -124,15 +121,17 @@ export default async function LabPage() {
   );
 }
 
-type RowEntry = Omit<ProjectRowData, "external">;
-
-function Row({ entry }: { entry: RowEntry }) {
+function Row({ entry }: { entry: ProjectRowData }) {
   return (
     <div className="relative grid grid-cols-[minmax(0,1fr)_auto] items-baseline gap-x-4 gap-y-0.5 py-3">
       <span className="flex min-w-0 flex-col items-start gap-0.5">
         {entry.href ? (
           // The overlay makes the whole row the link's target.
-          <TextLink href={entry.href} className="after:absolute after:inset-0">
+          <TextLink
+            href={entry.href}
+            target={entry.external ? "_blank" : undefined}
+            className="after:absolute after:inset-0"
+          >
             {entry.name}
           </TextLink>
         ) : (

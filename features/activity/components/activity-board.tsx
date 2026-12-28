@@ -126,7 +126,7 @@ export function ActivityBoard({ weeks, months, total, label, github }: ActivityB
         }
       >
         <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
-          <h2 className="text-h2">{t("activity")}</h2>
+          <h2 className="text-heading">{t("activity")}</h2>
 
           <span className="text-meta flex items-baseline gap-4">
             {playing ? (

@@ -29,7 +29,7 @@ export function ExperienceBoard({ entries, segments }: ExperienceBoardProps) {
               key={segment.id}
               style={{ flexGrow: segment.months, flexBasis: 0 }}
               className={`duration-base ease-out h-0.5 rounded-full transition-colors ${
-                activeId === segment.id ? "bg-foreground" : "bg-subtle"
+                activeId === segment.id ? "bg-foreground" : "bg-ice"
               }`}
             />
           ))}
@@ -39,7 +39,7 @@ export function ExperienceBoard({ entries, segments }: ExperienceBoardProps) {
             <span
               key={segment.id}
               style={{ flexGrow: segment.months, flexBasis: 0 }}
-              className={`text-xs font-sans duration-fast ease-out min-w-0 whitespace-nowrap transition-colors ${
+              className={`text-caption duration-fast ease-out min-w-0 whitespace-nowrap transition-colors ${
                 activeId === segment.id ? "text-foreground" : "text-muted-foreground"
               } ${index === segments.length - 1 ? "text-right" : ""}`}
             >
@@ -64,7 +64,7 @@ export function ExperienceBoard({ entries, segments }: ExperienceBoardProps) {
                 className="group duration-fast ease-out flex w-full cursor-pointer select-text flex-col gap-1 py-3 text-left transition-opacity pointer-fine:group-has-[button:hover]/list:opacity-50 hover:opacity-100! focus-visible:relative focus-visible:z-1"
               >
                 <span className="flex w-full flex-wrap items-baseline gap-x-3 gap-y-1">
-                  <span className="text-[19px]">{entry.company}</span>
+                  <span>{entry.company}</span>
                   <span className="text-meta text-muted-foreground">{entry.role}</span>
                   <span className="text-meta text-muted-foreground ml-auto flex items-center gap-2">
                     {entry.period}
@@ -74,7 +74,7 @@ export function ExperienceBoard({ entries, segments }: ExperienceBoardProps) {
                     />
                   </span>
                 </span>
-                <span className="text-muted-foreground text-base">{entry.summary}</span>
+                <span className="text-muted-foreground">{entry.summary}</span>
               </Accordion.Trigger>
             </Accordion.Header>
 

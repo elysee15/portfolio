@@ -7,14 +7,23 @@
 
 @custom-variant pointer-fine (@media (hover: hover) and (pointer: fine));
 
+/* Arial resized to Google Sans Flex, so the swap moves nothing (see lib/fonts.ts). */
+@font-face {
+  font-family: "Google Sans Flex Fallback";
+  src: local("Arial");
+  size-adjust: 101.23%;
+  ascent-override: 95.43%;
+  descent-override: 28.25%;
+  line-gap-override: 0%;
+}
+
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
 
-  --font-serif: var(--font-newsreader);
-  --font-sans: var(--font-geist-sans);
+  --font-sans: var(--font-google-sans-flex);
   --font-mono: var(--font-geist-mono);
-  --font-heading: var(--font-newsreader);
+  --font-heading: var(--font-google-sans-flex);
 
   --color-ring: var(--ring);
   --color-input: var(--input);
@@ -39,6 +48,7 @@
   --color-subtle: var(--subtle);
   --color-border-token: var(--border-token);
   --color-hover: var(--hover);
+  --color-ice: var(--ice);
 
   /* DESIGN.md: 4px kbd/focus, 6px cards, 8px palette & project preview. */
   --radius-sm: 0.25rem;
@@ -61,15 +71,21 @@
   --ease-out: cubic-bezier(0.25, 1, 0.5, 1);
   --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
 
-  /* Type scale. Display and body are responsive → see @utility / base below. */
-  --text-h1: 1.75rem;
-  --text-h1--line-height: 1.25;
-  --text-h2: 1.25rem;
-  --text-h2--line-height: 1.4;
+  /* Type scale, named by role, not by tag: display > heading > subheading > body >
+     meta > caption. Display, body and meta are below (@utility / base). */
+  --text-heading: 1.5rem;
+  --text-heading--line-height: 1.3;
+  --text-heading--letter-spacing: -0.005em;
+  --text-heading--font-weight: 500;
+  --text-subheading: 1.25rem;
+  --text-subheading--line-height: 1.4;
+  --text-subheading--font-weight: 500;
+  --text-caption: 0.75rem;
+  --text-caption--line-height: 1.4;
   --text-kbd: 0.75rem;
   --text-kbd--line-height: 1;
-  /* Geist Mono reads optically larger than Newsreader at the body size. */
-  --text-code: 0.9375rem;
+  /* Geist Mono reads optically larger than Google Sans Flex at the body size. */
+  --text-code: 0.875rem;
   --text-code--line-height: 1.6;
 }
 
@@ -111,6 +127,7 @@
 
 @utility text-display {
   font-size: 1.875rem;
+  font-weight: 500;
   line-height: 1.15;
   letter-spacing: -0.01em;
 
@@ -127,13 +144,14 @@
 }
 
 :root {
-  /* DESIGN.md scale — one warm gray, no accent color. */
+  /* DESIGN.md scale — one warm gray, plus a white-blue for drawn marks. */
   --bg: #fafaf9;
   --fg: #171716;
   --muted: #6b6b67;
   --subtle: #a3a39e;
   --border-token: #e7e7e4;
   --hover: #f2f2f0;
+  --ice: #8db4dc;
 
   /* shadcn semantic tokens, mapped onto the scale above. */
   --background: var(--bg);
@@ -152,7 +170,7 @@
   --border: var(--border-token);
   --input: var(--border-token);
   --ring: var(--fg);
-  /* Only non-gray value in the system: error states need to read as errors. */
+  /* The only saturated value in the system: error states need to read as errors. */
   --destructive: #8c2f22;
 
   --radius: 0.5rem;
@@ -172,6 +190,7 @@
   --subtle: #5a5a56;
   --border-token: #222221;
   --hover: #141413;
+  --ice: #bcd9f5;
 
   --destructive: #e08b7d;
 }
@@ -182,16 +201,11 @@
   }
 
   body {
-    @apply bg-background text-foreground font-serif;
+    @apply bg-background text-foreground font-sans;
 
-    font-size: 1.0625rem;
+    font-size: 1rem;
     line-height: 1.6;
     text-wrap: pretty;
-  }
-
-  h1,
-  h2 {
-    @apply font-medium;
   }
 
   kbd {

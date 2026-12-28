@@ -37,14 +37,10 @@ export const profile: Profile = {
   github: "elysee15",
   tagline: {
     fr: [
-      "Six ans à construire des interfaces",
-      "depuis Abidjan, du composant",
-      "à l’architecture d’équipe.",
+      "Six ans à construire des interfaces depuis Abidjan, du composant à l’architecture d’équipe.",
     ],
     en: [
-      "Six years building interfaces",
-      "from Abidjan, from the component",
-      "to the architecture of a team.",
+      "Six years building interfaces from Abidjan, from the component to the architecture of a team.",
     ],
   },
   portrait: {
@@ -80,12 +76,12 @@ export const bioVariants: readonly BioVariant[] = [
       fr: [
         "Je suis développeur Frontend senior, basé à Abidjan, formé au BTS développement d’applications puis à une licence professionnelle en informatique. En 2020, chez AKIL Technologies, mon travail tenait dans un périmètre simple : maintenir une plateforme d’administration Angular, écrire des composants, les brancher à une API. Puis les fondations sont arrivées — architecture modulaire, CI/CD, un premier UI Kit, des ressources API en NestJS. C’est là que j’ai appris à lire une maquette comme un système plutôt que comme une suite d’écrans.",
         "Chez VEONE, j’ai pris le frontend de plusieurs produits de bout en bout : GMS Adtrack pour l’analyse de données publicitaires, le front-office VOD de RTIPlay et son UI Kit, Docshield, CNPS Census, la VOD NCI, la landing page SEO d’Aynid.io et ses plugins Grafana. En mission chez Orange CI, j’ai retravaillé Orange Boutique et entraîné le chatbot Djingo. Choisir une structure de projet, poser les conventions, arbitrer entre une librairie et vingt lignes de CSS, puis vivre avec ces décisions pendant des mois : la plupart de ce que je sais sur la dette technique vient de cette période.",
-        "Depuis février 2026, chez PAYNAH, je travaille à l’échelle de l’équipe : architecture frontend, conventions de code partagées, couverture de tests, revue, et des workflows IA avec Claude et Cursor — skills, rules et commands — pour que l’outillage serve la relecture plutôt que le volume. React, Next.js, Angular et TypeScript restent mes outils principaux.",
+        "Depuis février 2026, chez PAYNAH, je travaille à l’échelle de l’équipe : architecture frontend, conventions de code partagées, couverture de tests, revue, et des workflows IA avec Claude et Cursor (skills, rules et commands). React, Next.js, Angular et TypeScript restent mes outils principaux.",
       ],
       en: [
         "I am a senior Frontend developer based in Abidjan, trained first on a BTS in application development, then on a professional bachelor's degree in computing. In 2020, at AKIL Technologies, my work fitted in a simple scope: maintaining an Angular admin platform, writing components, wiring them to an API. Then the foundations arrived — a modular architecture, CI/CD, a first UI kit, API resources in NestJS. That is where I learned to read a mockup as a system rather than as a sequence of screens.",
         "At VEONE I owned the frontend of several products end to end: GMS Adtrack for advertising data analysis, the RTIPlay VOD front office and its UI kit, Docshield, CNPS Census, the NCI VOD service, the Aynid.io SEO landing page and its Grafana plugins. On an engagement at Orange CI, I reworked Orange Boutique and trained the Djingo chatbot. Choosing a project structure, setting the conventions, deciding between a library and twenty lines of CSS, then living with those decisions for months: most of what I know about technical debt comes from this period.",
-        "Since February 2026, at PAYNAH, I work at the scale of the team: frontend architecture, shared coding conventions, test coverage, review, and AI workflows with Claude and Cursor — skills, rules and commands — so that the tooling serves review rather than volume. React, Next.js, Angular and TypeScript remain my main tools.",
+        "Since February 2026, at PAYNAH, I work at the scale of the team: frontend architecture, shared coding conventions, test coverage, review, and AI workflows with Claude and Cursor (skills, rules and commands). React, Next.js, Angular and TypeScript remain my main tools.",
       ],
     },
   },

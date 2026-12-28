@@ -1,5 +1,5 @@
 /**
- * Site previews for the « Tous les projets » rows: the og:image each live
+ * Site previews for the « Projets » rows: the og:image each live
  * product already publishes, resolved on the server. Network-only —
  * `server/content-loader.ts` stays the single module touching the filesystem,
  * and nothing here imports React.

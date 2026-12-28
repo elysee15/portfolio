@@ -4,9 +4,9 @@ import Link from "next/link";
 import { usePathname, useSearchParams } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { AnimatePresence, motion, useReducedMotion, useSpring } from "motion/react";
-import { useEffect, useMemo, useState, useSyncExternalStore } from "react";
+import { useEffect, useMemo, useState, useSyncExternalStore, ViewTransition } from "react";
 
-import { UNDERLINE } from "@/components/ui/text-link";
+import { NewWindowHint, UNDERLINE } from "@/components/ui/text-link";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import type { ProjectsDictionary } from "../models/groups";
 import type { ProjectGroup, ProjectRowData } from "../models/groups";
@@ -90,15 +90,14 @@ export function ProjectBoard({ groups, withPreview, words, link }: ProjectBoardP
   return (
     <Tabs value={value} onValueChange={(next) => select(String(next))}>
       <div className="border-border-token flex flex-wrap items-end justify-between gap-x-6 gap-y-2 border-b">
-        <h2 id="h-proj" className="text-h2 pb-1.5">
-          {words.allProjects}
+        <h2 id="h-proj" className="text-heading pb-1.5">
+          {words.title}
         </h2>
 
         <TabsList variant="bare" activateOnFocus aria-label={words.filterLabel}>
           {groups.map((group) => (
             <TabsTrigger key={group.id} value={group.id}>
               {group.label}
-              <span className="text-muted text-xs tabular-nums">{group.count}</span>
             </TabsTrigger>
           ))}
         </TabsList>
@@ -160,7 +159,7 @@ export function ProjectBoard({ groups, withPreview, words, link }: ProjectBoardP
             className="pointer-events-none fixed top-0 left-0 z-50"
           >
             {/* The name is the backdrop: the image fades in on top of it. */}
-            <div className="border-border-token bg-hover text-meta text-muted-foreground relative flex aspect-[16/10] w-72 -translate-x-1/2 items-center justify-center overflow-hidden rounded-lg border p-4 text-center outline outline-black/10 dark:outline-white/10">
+            <div className="border-border-token bg-hover text-meta text-muted-foreground relative flex aspect-[16/10] w-72 -translate-x-1/2 items-center justify-center overflow-hidden rounded-lg border p-4 text-center">
               {preview.name}
               {previewable.has(preview.slug) ? (
                 // The bytes come from `/api/preview/<slug>`, already proxied and
@@ -200,12 +199,14 @@ interface ProjectRowProps {
  * points at the live product instead and opens in a new tab.
  */
 function ProjectRow({ entry, onEnter, onMove, onLeave }: ProjectRowProps) {
-  const t = useTranslations("Projects");
-
   const body = (
     <>
       <span className="flex items-baseline gap-4">
-        <span className="text-h2">{entry.name}</span>
+        {/* Only `CaseStudy` carries the other half of the pair; a row that leads
+            elsewhere matches nothing and nothing animates. */}
+        <ViewTransition name={`projets-${entry.slug}`} share="title-morph" default="none">
+          <span>{entry.name}</span>
+        </ViewTransition>
         <span className="text-meta text-muted-foreground relative ml-auto flex items-center tabular-nums">
           {entry.meta}
           {entry.href ? (
@@ -246,7 +247,7 @@ function ProjectRow({ entry, onEnter, onMove, onLeave }: ProjectRowProps) {
     return (
       <a {...handlers} href={entry.href} target="_blank" rel="noreferrer" className={shell}>
         {body}
-        <span className="sr-only">{t("newWindow")}</span>
+        <NewWindowHint />
       </a>
     );
   }

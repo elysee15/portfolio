@@ -35,7 +35,7 @@ same cache entry holds a failed attempt, and a rate-limited afternoon would othe
 
 ## Project previews
 
-Hovering a row of the home « Tous les projets » section shows the live site, Vercel-style.
+Hovering a row of the home « Projets » section shows the live site, Vercel-style.
 No package and no API key: `features/projects/server/preview.ts` reads the site's own `og:image`
 (cached a `use cache` day — the same entry holds a failure, so an unreachable site gets
 another chance tomorrow), and falls back to a rendered screenshot from WordPress' public
@@ -69,7 +69,7 @@ Next's per-segment `opengraph-image` convention: that would advertise
 `/fr/blog/x/opengraph-image`, a path the locale proxy rewrites away — the crawler gets a
 redirect and the card never renders. The dot in `/og.png` is what keeps the proxy out of
 the way, and the query names a collection and a slug rather than free text, so the endpoint
-can only draw words that are already in the repo. Newsreader and Geist are fetched from
+can only draw words that are already in the repo. Google Sans Flex is fetched from
 Google at render time; without network the card falls back to Satori's own font instead of
 failing.
 

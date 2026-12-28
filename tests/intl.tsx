@@ -36,7 +36,7 @@ export function renderIntl(
 export function projectWords(locale: Locale): ProjectsDictionary {
   const { Projects } = messages[locale];
   return {
-    allProjects: Projects.allProjects,
+    title: Projects.title,
     company: Projects.company,
     personal: Projects.personal,
     filterLabel: Projects.filterLabel,

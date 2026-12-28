@@ -82,12 +82,12 @@ beforeEach(() => {
 });
 
 describe("ProjectBoard", () => {
-  it("counts the rows of each tab", () => {
+  it("labels each tab", () => {
     renderBoard();
 
     const [company, personal] = tabs();
-    expect(company).toHaveTextContent("Entreprise2");
-    expect(personal).toHaveTextContent("Personnel1");
+    expect(company).toHaveTextContent("Entreprise");
+    expect(personal).toHaveTextContent("Personnel");
   });
 
   it("opens on the company tab and shows only its rows", () => {

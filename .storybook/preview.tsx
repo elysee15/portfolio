@@ -1,5 +1,7 @@
 import type { Preview } from "@storybook/nextjs-vite";
+import { NextIntlClientProvider } from "next-intl";
 
+import messages from "@/i18n/messages/en.json";
 import { fontVariables } from "@/lib/fonts";
 
 import "../app/globals.css";
@@ -26,7 +28,11 @@ const preview: Preview = {
   decorators: [
     (Story, { globals }) => {
       document.documentElement.dataset.theme = globals.theme;
-      return <Story />;
+      return (
+        <NextIntlClientProvider locale="en" messages={messages}>
+          <Story />
+        </NextIntlClientProvider>
+      );
     },
   ],
 };

@@ -10,7 +10,7 @@ import { formatInteger } from "@/lib/number";
 
 /**
  * Home « Activité » section: the trailing year of GitHub contributions, drawn
- * in `--fg` opacity steps (DESIGN.md § Other features). Server Component —
+ * in `--ice` opacity steps (DESIGN.md § Other features). Server Component —
  * the fetch, the phrasing and the grid maths all happen here, and only
  * `ContributionGrid`, whose readout follows the pointer, is a client island.
  *
@@ -44,7 +44,7 @@ export async function Activity() {
       ) : (
         <>
           <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
-            <h2 className="text-h2">{t("activity")}</h2>
+            <h2 className="text-heading">{t("activity")}</h2>
             <span className="text-meta">
               <GithubHandle handle={profile.github} />
             </span>

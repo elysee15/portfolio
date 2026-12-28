@@ -14,10 +14,7 @@ interface GridMonthsProps {
  */
 export function GridMonths({ months, ids }: GridMonthsProps) {
   return (
-    <div
-      aria-hidden
-      className="gap-cell text-[11px] mb-0.5 font-sans text-muted-foreground hidden sm:flex"
-    >
+    <div aria-hidden className="gap-cell text-caption mb-0.5 text-muted-foreground hidden sm:flex">
       {months.map((month, index) => (
         <span key={ids[index]} className="min-w-0 flex-1 basis-0 whitespace-nowrap">
           {month}

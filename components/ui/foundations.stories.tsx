@@ -13,6 +13,7 @@ const COLORS = [
   ["--subtle", "Link underline at rest. Never for text"],
   ["--border-token", "List separators, tab rail"],
   ["--hover", "Hovered row, active palette item"],
+  ["--ice", "Contribution graph, experience timeline. Never for text"],
   ["--destructive", "Errors only"],
 ];
 
@@ -39,11 +40,12 @@ export const Colors: Story = {
 export const Typography: Story = {
   render: () => (
     <div className="flex flex-col gap-6">
-      <p className="text-display font-medium">text-display — Abidjan</p>
-      <p className="text-h1 font-medium">text-h1 — Article title</p>
-      <p className="text-h2 font-medium">text-h2 — Section title</p>
+      <p className="text-display">text-display — Page title</p>
+      <p className="text-heading">text-heading — Section title</p>
+      <p className="text-subheading">text-subheading — Subsection, card title</p>
       <p>Body — The story is told through real context, not marketing copy.</p>
       <p className="text-meta text-muted-foreground">text-meta — 30 April 2026</p>
+      <p className="text-caption text-muted-foreground">text-caption — Axis and group labels</p>
       <p className="text-code font-mono">text-code — bun run dev</p>
       <p>
         <kbd>⌘</kbd> <kbd>K</kbd>

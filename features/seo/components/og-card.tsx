@@ -22,31 +22,31 @@ const token = {
 };
 
 export interface OgCardInput {
-  /** Small label above the title — a section or collection name. */
-  eyebrow: string;
+  /** Beside the site name: a section, a collection or a role. */
+  section: string;
   title: string;
   /** One line under the rule: a description, a date, a role. */
   footer?: string;
 }
 
 /**
- * The shared social card: an eyebrow, the title set in Newsreader, a rule and
- * a footer. Every route renders this one layout so a link to a note and a link
+ * The shared social card: the title in medium weight, a rule and a
+ * footer, then the site name and the section. Every route renders this one layout so a link to a note and a link
  * to a case study are recognisably the same site.
  */
 export async function renderOgCard({
-  eyebrow,
+  section,
   title,
   footer,
 }: OgCardInput): Promise<ImageResponse> {
   // Subset to the glyphs this card draws, plus the site name in the corner.
-  const glyphs = `${eyebrow}${title}${footer ?? ""}Elysée Bleu`;
-  const [serif, sans] = await Promise.all([
-    loadGoogleFont("Newsreader", 500, glyphs),
-    loadGoogleFont("Geist", 400, glyphs),
+  const glyphs = `${section}${title}${footer ?? ""}Elysée Bleu`;
+  const loaded = await Promise.all([
+    loadGoogleFont("Google Sans Flex", 500, glyphs),
+    loadGoogleFont("Google Sans Flex", 400, glyphs),
   ]);
 
-  const fonts = [serif, sans].filter((font) => font !== null);
+  const fonts = loaded.filter((font) => font !== null);
 
   return new ImageResponse(
     <div
@@ -59,24 +59,14 @@ export async function renderOgCard({
         backgroundColor: token.bg,
         color: token.fg,
         padding: "80px",
-        fontFamily: fonts.length > 0 ? "Geist" : undefined,
+        fontFamily: fonts.length > 0 ? "Google Sans Flex" : undefined,
       }}
     >
-      <div
-        style={{
-          display: "flex",
-          fontSize: 24,
-          color: token.muted,
-        }}
-      >
-        {eyebrow}
-      </div>
-
       <div style={{ display: "flex", flexDirection: "column" }}>
         <div
           style={{
             display: "flex",
-            fontFamily: serif ? "Newsreader" : undefined,
+            fontWeight: 500,
             fontSize: title.length > 70 ? 60 : 76,
             lineHeight: 1.15,
             letterSpacing: "-0.01em",
@@ -102,7 +92,10 @@ export async function renderOgCard({
         ) : null}
       </div>
 
-      <div style={{ display: "flex", fontSize: 26 }}>Elysée Bleu</div>
+      <div style={{ display: "flex", justifyContent: "space-between", fontSize: 26 }}>
+        <div style={{ display: "flex" }}>Elysée Bleu</div>
+        <div style={{ display: "flex", color: token.muted }}>{section}</div>
+      </div>
     </div>,
     // No `fonts` key at all when the fetch failed: Satori needs at least one
     // font and falls back to its own only when the option is absent.

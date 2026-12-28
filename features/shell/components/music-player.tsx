@@ -173,7 +173,10 @@ export function MusicPlayer() {
 
       {/* Rail de progression : décoratif, l'information utile est dans le
           `role="status"` plus bas. */}
-      <div aria-hidden className="bg-border-token relative h-px overflow-hidden">
+      <div
+        aria-hidden
+        className={`relative h-px overflow-hidden ${progress === 0 ? "" : "bg-border-token"}`}
+      >
         <span
           // Pas de transition au retour à zéro : changer de piste ne rembobine pas.
           style={{ transform: `scaleX(${progress / 100})` }}

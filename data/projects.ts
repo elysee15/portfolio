@@ -1,5 +1,5 @@
 /**
- * Every project shipped, listed flat for the home « Tous les projets » section.
+ * Every project shipped, listed flat for the home « Projets » section.
  * Editorial copy lives here rather than in the components — DESIGN.md § Content:
  * data in `data/`.
  *
@@ -38,6 +38,17 @@ export interface ProjectEntry {
 
 /** Newest first, grouped by employer — the list renders in this order. */
 export const projects: readonly ProjectEntry[] = [
+  {
+    slug: "paynah-console",
+    name: "Console PAYNAH",
+    kind: "entreprise",
+    company: "PAYNAH",
+    stack: [],
+    desc: {
+      fr: "Refonte de la console marchand.",
+      en: "Rebuilding the merchant console.",
+    },
+  },
   {
     slug: "gms-adtrack",
     name: "GMS Adtrack",

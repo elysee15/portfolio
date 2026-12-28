@@ -1,24 +1,12 @@
-import { Geist, Geist_Mono, Newsreader } from "next/font/google";
+import { Geist_Mono, Google_Sans_Flex } from "next/font/google";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+// Weight axis only: adding `opsz` and `slnt` takes the preload from 50 to 230 KB.
+// Next has no metrics for this family, so its fallback face is in globals.css.
+const googleSansFlex = Google_Sans_Flex({
+  variable: "--font-google-sans-flex",
   subsets: ["latin"],
-});
-
-const newsreader = Newsreader({
-  variable: "--font-newsreader",
-  axes: ["opsz"],
-  subsets: ["latin"],
-});
-
-// Same family name, so `italic` finds it. Apart because only a few articles use
-// it: not preloaded, the browser fetches it when a page needs it.
-const newsreaderItalic = Newsreader({
-  variable: "--font-newsreader-italic",
-  subsets: ["latin"],
-  style: "italic",
-  axes: ["opsz"],
-  preload: false,
+  adjustFontFallback: false,
+  fallback: ["Google Sans Flex Fallback", "sans-serif"],
 });
 
 const geistMono = Geist_Mono({
@@ -26,4 +14,4 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
-export const fontVariables = `${geistSans.variable} ${newsreader.variable} ${newsreaderItalic.variable} ${geistMono.variable}`;
+export const fontVariables = `${googleSansFlex.variable} ${geistMono.variable}`;

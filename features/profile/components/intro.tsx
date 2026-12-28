@@ -34,7 +34,7 @@ export async function Intro() {
           <p className="text-meta text-muted-foreground">{role[locale]}</p>
         </div>
 
-        <p className="text-h2">
+        <p>
           {tagline[locale].map((line) => (
             <span key={line} className="block">
               {line}

@@ -60,7 +60,7 @@ export function CommandPalette({ entries, open, onOpenChange }: CommandPalettePr
             // `dvh` ignores.
             // 12px inner radius + 8px padding would read pinched against the
             // 8px shell, so the list keeps 4px (better-ui § 1).
-            className="border-border-token bg-background pointer-coarse:max-h-[45svh] flex max-h-[min(32rem,calc(100dvh-16vh))] w-full max-w-[32rem] flex-col rounded-lg border shadow-[0_1px_2px_oklch(0_0_0/0.04),0_8px_24px_oklch(0_0_0/0.08)] transition-[opacity,scale] duration-base ease-out data-ending-style:scale-[0.98] data-ending-style:opacity-0 data-starting-style:scale-[0.98] data-starting-style:opacity-0"
+            className="border-border-token bg-background pointer-coarse:max-h-[45svh] flex max-h-[min(32rem,calc(100dvh-16vh))] w-full max-w-[32rem] flex-col rounded-lg border transition-[opacity,scale] duration-base ease-out data-ending-style:scale-[0.98] data-ending-style:opacity-0 data-starting-style:scale-[0.98] data-starting-style:opacity-0"
           >
             <Autocomplete.Root
               open
@@ -84,7 +84,7 @@ export function CommandPalette({ entries, open, onOpenChange }: CommandPalettePr
                 className="text-meta pointer-coarse:text-base border-border-token placeholder:text-muted-foreground h-12 w-full shrink-0 border-b bg-transparent px-4 outline-none"
               />
 
-              <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain py-2">
+              <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain py-2 [scrollbar-color:var(--subtle)_transparent] [scrollbar-width:thin]">
                 <Autocomplete.Empty className="text-meta text-muted-foreground px-4 py-3">
                   {t("empty")}
                 </Autocomplete.Empty>
@@ -96,7 +96,7 @@ export function CommandPalette({ entries, open, onOpenChange }: CommandPalettePr
                       items={group.items}
                       className="not-last:mb-2"
                     >
-                      <Autocomplete.GroupLabel className="text-muted-foreground px-4 pt-2 pb-1 font-sans text-xs">
+                      <Autocomplete.GroupLabel className="text-muted-foreground px-4 pt-2 pb-1 text-caption">
                         {group.label}
                       </Autocomplete.GroupLabel>
 

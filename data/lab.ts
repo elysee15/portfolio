@@ -20,13 +20,12 @@ export interface LabItem {
 export interface LabGroupData {
   id: "formations" | "autres";
   title: Localized;
-  desc: Localized;
   items: readonly LabItem[];
 }
 
 export const labIntro: Localized = {
-  fr: "Ce que je construis et apprends en dehors de mon poste : projets personnels, missions freelance, formations et le reste.",
-  en: "What I build and learn outside my job: personal projects, freelance work, training and the rest.",
+  fr: "Ce que je construis et apprends en dehors de mon poste.",
+  en: "What I build and learn outside my job.",
 };
 
 /** The personal-projects group, filled from `projects.ts`. */
@@ -42,10 +41,6 @@ export const labGroups: readonly LabGroupData[] = [
   {
     id: "formations",
     title: { fr: "Formations", en: "Training" },
-    desc: {
-      fr: "Formations suivies en autonomie.",
-      en: "Courses taken on my own.",
-    },
     // TODO: add the other courses (title, provider, year, link).
     items: [
       {
@@ -63,10 +58,6 @@ export const labGroups: readonly LabGroupData[] = [
   {
     id: "autres",
     title: { fr: "Autres", en: "Other" },
-    desc: {
-      fr: "Open source, talks, side projects et expérimentations.",
-      en: "Open source, talks, side projects and experiments.",
-    },
     items: [
       {
         id: "brvm-trader",

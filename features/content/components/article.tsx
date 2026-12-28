@@ -24,11 +24,10 @@ export async function Article({ meta, children }: ArticleProps) {
     <article lang={meta.locale}>
       <header className="mb-12 flex flex-col gap-3">
         <TranslationNotice fallbackFrom={meta.fallbackFrom} />
-        <h1 className="text-h1">{meta.title}</h1>
+        <h1 className="text-display">{meta.title}</h1>
         <p className="text-meta text-muted-foreground flex flex-wrap gap-x-4 gap-y-1">
           <time dateTime={formatDateTime(meta.date)}>{formatDate(meta.date, locale)}</time>
           <span>{t("readingTime", { minutes: meta.readingMinutes })}</span>
-          {meta.tags.length > 0 ? <span>{meta.tags.join(", ")}</span> : null}
         </p>
       </header>
       {children}

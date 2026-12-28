@@ -10,7 +10,7 @@ export async function ActivityFallback() {
 
   return (
     <section aria-busy className="flex flex-col gap-4">
-      <h2 className="text-h2">{t("activity")}</h2>
+      <h2 className="text-heading">{t("activity")}</h2>
       <div className="bg-foreground/8 rounded-xs h-20" />
     </section>
   );

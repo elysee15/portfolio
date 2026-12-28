@@ -6,13 +6,13 @@ Read before writing UI, content or copy. Where files go: `.claude/rules/file-org
 
 Defined in [app/globals.css](../../app/globals.css). Never hardcode a color, radius or duration.
 
-- Scale: `--bg`, `--fg`, `--muted`, `--subtle`, `--border-token`, `--hover`
+- Scale: `--bg`, `--fg`, `--muted`, `--subtle`, `--border-token`, `--hover`, `--ice`
 - shadcn semantics (`--background`, `--primary`, `--accent`, …) are mapped onto that scale
 - Dark mode switches on `[data-theme="dark"]` — **not** a `.dark` class. The `dark:` Tailwind
   variant is remapped to match, so `dark:` still works.
 - Motion: `--duration-fast|base|slow`, `--ease-out`, `--ease-in-out`. All zeroed under
   `prefers-reduced-motion: reduce`.
-- `--destructive` is the only non-gray value in the system. Don't add accent colors.
+- `--destructive` and `--ice` (white-blue, drawn marks only) are the only non-gray values. Don't add accent colors.
 
 ## Spacing and layout
 
@@ -35,21 +35,24 @@ Loaded with `next/font` in [app/layout.tsx](../../app/layout.tsx):
 
 | Tailwind class | Font | Use |
 |----------------|------|-----|
-| `font-serif` (body default) | Newsreader | body copy, headings |
-| `font-sans` | Geist | metadata, UI labels |
+| `font-sans` (body default) | Google Sans Flex | body copy, headings, metadata, UI labels |
 | `font-mono` | Geist Mono | code, `kbd` |
 
 Semantic sizes — never pick a raw `text-lg` / `text-2xl`:
 
 | Class | Size | Notes |
 |-------|------|-------|
-| `text-display` | 30 → 36px at ≥640px, 1.15 | letter-spacing -0.01em |
-| `text-h1` | 28 / 1.25 | article titles |
-| `text-h2` | 20 / 1.4 | section titles |
-| body (no class) | 17 / 1.6 | `text-wrap: pretty`, set on `body` |
-| `text-meta` | 14 / 1.4, Geist | `tabular-nums`; pair with `text-muted-foreground` |
-| `text-code` | 15px mono | code in prose, optically matched to the 17px serif |
+| `text-display` | 30 → 36px at ≥640px, 1.15 | the page's `h1`, articles included |
+| `text-heading` | 24 / 1.3 | section titles (`h2`) |
+| `text-subheading` | 20 / 1.4 | article `h3`, card titles; `font-normal` for a lead |
+| body (no class) | 16 / 1.6 | `text-wrap: pretty`, set on `body` |
+| `text-meta` | 14 / 1.4 | `tabular-nums`; pair with `text-muted-foreground` |
+| `text-caption` | 12 / 1.4 | axis and group labels; pair with `text-muted-foreground` |
+| `text-code` | 14px mono | code in prose, optically matched to the 16px body |
 | `<kbd>` | 12px mono | styled in the base layer, no class needed |
+
+Titles carry their own weight (500). `cn()` takes these classes for colors and drops one followed by
+a `text-<color>`: inside `cn()`, set the size on the parent.
 
 ## Animation
 

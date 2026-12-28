@@ -118,7 +118,7 @@ export function ContributionGrid({ weeks, months, total, label }: ContributionGr
         ))}
       </div>
 
-      <div className="text-[13px] mt-2.5 font-sans text-fg flex items-baseline justify-between gap-4">
+      <div className="text-meta mt-2.5 text-fg flex items-baseline justify-between gap-4">
         <p aria-live="polite" className="">
           {active ?? total}
         </p>

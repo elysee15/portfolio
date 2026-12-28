@@ -23,7 +23,7 @@ export async function Experience() {
 
   return (
     <section id="experience" className="flex scroll-mt-8 flex-col gap-4">
-      <h2 className="text-h2">{t("experience")}</h2>
+      <h2 className="text-heading">{t("experience")}</h2>
 
       <ExperienceBoard
         entries={buildRows(experience, periodOptions)}

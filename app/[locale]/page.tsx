@@ -1,7 +1,6 @@
 import { Suspense } from "react";
 
 import { ActivityFallback } from "@/features/activity/components/activity-fallback";
-import { AllProjects } from "@/features/projects/components/all-projects";
 import { Activity } from "@/features/activity/components/activity";
 import { Experience } from "@/features/experience/components/experience";
 import { Intro } from "@/features/profile/components/intro";
@@ -23,8 +22,6 @@ export default function Home() {
           </Suspense>
 
           <Projects />
-
-          <AllProjects />
         </main>
       </div>
     </div>

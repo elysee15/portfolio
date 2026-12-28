@@ -1,7 +1,7 @@
 # DESIGN.md — elyseebleu
 
 Portfolio of Elysée Bleu, Senior Frontend Developer in Abidjan (PAYNAH since Feb. 2026).
-Monochrome, minimal, editorial. The story is told through real context (Abidjan, the Ébrié lagoon, the workspace), not marketing copy.
+Near-monochrome, minimal, editorial. The story is told through real context (Abidjan, the Ébrié lagoon, the workspace), not marketing copy.
 
 Reference prototype: `Portfolio v4.dc.html`. Viewports: `Responsive.dc.html`.
 
@@ -9,8 +9,8 @@ Reference prototype: `Portfolio v4.dc.html`. Viewports: `Responsive.dc.html`.
 
 ## Principles
 
-- One warm gray scale, no accent color.
-- Serif for reading, sans for metadata, mono for code and shortcuts.
+- One warm gray scale and one white-blue for drawn marks; never on text, controls or backgrounds.
+- One sans for reading and metadata, told apart by size and gray; mono for code and shortcuts.
 - No shadows, no gradients, no icons for decoration.
 - Server Components by default; client JS only for interactive islands.
 - Every animation is optional: everything is neutralized under `prefers-reduced-motion: reduce`.
@@ -27,6 +27,7 @@ CSS variables, exposed to Tailwind v4 via `@theme`, switched by `[data-theme="da
 | `--subtle` | `#A3A39E` | `#5A5A56` | Link underline at rest. Never for text.         |
 | `--border` | `#E7E7E4` | `#222221` | List separators, tab rail                       |
 | `--hover`  | `#F2F2F0` | `#141413` | Hovered row, active palette item                |
+| `--ice`    | `#8DB4DC` | `#BCD9F5` | Contribution graph cells, experience timeline at rest. Never for text. |
 
 Selection: `background: var(--fg); color: var(--bg)`.
 
@@ -34,18 +35,20 @@ Selection: `background: var(--fg); color: var(--bg)`.
 
 Loaded with `next/font`, latin subset, `display: swap`, fallback metric adjustment (CLS = 0).
 
-- **Newsreader** (optical-size serif): body and headings
-- **Geist**: metadata, UI labels
+- **Google Sans Flex** (variable weight; italics are slanted by the browser): body, headings, metadata, UI labels
 - **Geist Mono**: code, `kbd`
 
-| Role       | Font            | Size / line-height       | Notes                    |
-|------------|-----------------|--------------------------|--------------------------|
-| display    | Newsreader 500  | 36 / 1.15 (mobile 30)    | letter-spacing -0.01em   |
-| h1 article | Newsreader 500  | 28 / 1.25                |                          |
-| h2 section | Newsreader 500  | 20 / 1.4                 |                          |
-| body       | Newsreader 400  | 17 / 1.6                 | `text-wrap: pretty`      |
-| meta       | Geist 400       | 14 / 1.4                 | `tabular-nums`, `--muted`|
-| kbd        | Geist Mono 400  | 12                       | 1px border, radius 4px   |
+| Role       | Font                 | Size / line-height       | Notes                    |
+|------------|----------------------|--------------------------|--------------------------|
+| display    | Google Sans Flex 500 | 36 / 1.15 (mobile 30)    | letter-spacing -0.01em; the one title of every page, articles included |
+| heading    | Google Sans Flex 500 | 24 / 1.3                 | letter-spacing -0.005em; section titles |
+| subheading | Google Sans Flex 500 | 20 / 1.4                 | article subsections, note cards |
+| body       | Google Sans Flex 400 | 16 / 1.6                 | `text-wrap: pretty`; row titles in lists and the home tagline too |
+| meta       | Google Sans Flex 400 | 14 / 1.4                 | `tabular-nums`, `--muted`|
+| caption    | Google Sans Flex 400 | 12 / 1.4                 | timeline years, graph months, palette groups |
+| kbd        | Geist Mono 400       | 12                       | 1px border, radius 4px   |
+
+Roles, not tags: a level is picked by what the text does. Weight is part of the role, so no `font-medium` on a title.
 
 ## Spacing and layout
 
@@ -147,8 +150,8 @@ Rules for all games:
 - Music player in the footer, off by default: `preload="none"` and no `src` until the
   first click, so a visit that never asks for music downloads no audio. Three CC BY 4.0
   instrumental tracks served from `public/audio/`, credited in the README.
-- GitHub contribution graph in `--fg` opacity steps: `8 / 25 / 45 / 70 / 100 %` for levels
-  0 → 4, one `flex-1` column per week so 53 columns divide the reading width. It is the one
+- GitHub contribution graph in `--ice` opacity steps: `40 / 60 / 80 / 100 %` for levels
+  1 → 4 (level 0 is `--fg` at 8 %), one `flex-1` column per week so 53 columns divide the reading width. It is the one
   surface below the 4px scale — `--radius-xs` (2px) and `--spacing-cell` (2px gap), because a
   4px radius on a 9px cell reads as a dot and a 4px gap outweighs the cell. Those two tokens
   belong to this graph; nothing else uses them.
@@ -160,7 +163,7 @@ Rules for all games:
     cue. Keyboard: the grid is a single tab stop, arrows walk the days, `Escape` clears.
   - Section header carries « Jouer » and `@handle ↗` on the right of the title.
   - « Jouer » turns the graph into a snake board in place — no route, no second grid. The
-    header controls become ⤢, « Son : activé » and « Quitter le jeu », the year dims to
+    header controls become ⤢, « Son : activé » and « Quitter le jeu », the year turns `--fg` and dims to
     `4 / 10 / 16 / 22 / 28 %` so a level-4 day can't be read as the snake, the snake draws at
     full `--fg` (body `70 %`) and the food is an outlined empty cell. The readout line becomes
     the game status (`role="status"`), the key beside it dims with the board. The game is the

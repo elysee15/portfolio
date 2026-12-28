@@ -15,7 +15,7 @@ import { Figure } from "./figure";
 type MdxComponentMap = NonNullable<MDXRemoteProps["components"]>;
 type Props<T extends keyof React.JSX.IntrinsicElements> = React.ComponentPropsWithoutRef<T>;
 
-/** `h4` and below share one register: Geist, small. */
+/** `h4` and below share one register: metadata, small. */
 function MinorHeading({ children, ...props }: Props<"h4">) {
   return (
     <h4 className="text-meta text-muted-foreground group mt-8 mb-3 scroll-mt-24" {...props}>
@@ -27,11 +27,14 @@ function MinorHeading({ children, ...props }: Props<"h4">) {
 export const mdxComponents: MdxComponentMap = {
   // The page title is rendered by `Article` / `CaseStudy`, so `h1` is rare
   // inside a body — it exists so a stray one doesn't fall back to the browser.
-  h1: (props: Props<"h1">) => <h1 className="text-h1 group mt-12 mb-4 scroll-mt-24" {...props} />,
-  h2: (props: Props<"h2">) => <h2 className="text-h2 group mt-12 mb-4 scroll-mt-24" {...props} />,
-  // No `text-h3` token: body size with weight is the next step down.
+  h1: (props: Props<"h1">) => (
+    <h1 className="text-heading group mt-12 mb-4 scroll-mt-24" {...props} />
+  ),
+  h2: (props: Props<"h2">) => (
+    <h2 className="text-heading group mt-12 mb-4 scroll-mt-24" {...props} />
+  ),
   h3: (props: Props<"h3">) => (
-    <h3 className="group mt-8 mb-3 scroll-mt-24 font-medium" {...props} />
+    <h3 className="text-subheading group mt-8 mb-3 scroll-mt-24" {...props} />
   ),
   h4: MinorHeading,
   h5: MinorHeading,
@@ -64,7 +67,7 @@ export const mdxComponents: MdxComponentMap = {
 
   blockquote: (props: Props<"blockquote">) => (
     <blockquote
-      className="border-border-token text-muted-foreground my-8 border-l-2 pl-6 italic [&>p:last-child]:mb-0"
+      className="text-muted-foreground my-8 pl-6 italic [&>p:last-child]:mb-0"
       {...props}
     />
   ),
@@ -83,7 +86,7 @@ export const mdxComponents: MdxComponentMap = {
     />
   ),
 
-  // GFM tables are data, so they read in Geist with tabular numerals.
+  // GFM tables are data, so they read at metadata size with tabular numerals.
   table: (props: Props<"table">) => (
     <div className="my-8 overflow-x-auto">
       <table className="text-meta w-full border-collapse text-left" {...props} />

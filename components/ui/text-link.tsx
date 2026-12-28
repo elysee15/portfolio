@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { useTranslations } from "next-intl";
 
 interface TextLinkProps extends React.ComponentPropsWithoutRef<"a"> {
   href?: string;
@@ -13,6 +14,18 @@ interface TextLinkProps extends React.ComponentPropsWithoutRef<"a"> {
  */
 export const UNDERLINE =
   "decoration-subtle hover:decoration-fg underline decoration-1 underline-offset-[3px] transition-[text-decoration-color,text-underline-offset] duration-fast ease-out hover:underline-offset-4";
+
+/** Tells a screen reader that the link it closes opens a new window. */
+export function NewWindowHint() {
+  const t = useTranslations("Link");
+  // The space sits outside the span: inside, it is trimmed from the accessible name.
+  return (
+    <>
+      {" "}
+      <span className="sr-only">{t("newWindow")}</span>
+    </>
+  );
+}
 
 /**
  * The site's link. Internal hrefs go through `next/link`; external ones get
@@ -43,9 +56,7 @@ export function TextLink({
       {...props}
     >
       {children}
-      {props.target === "_blank" ? (
-        <span className="sr-only"> (nouvelle fenêtre)</span>
-      ) : null}
+      {props.target === "_blank" ? <NewWindowHint /> : null}
     </a>
   );
 }

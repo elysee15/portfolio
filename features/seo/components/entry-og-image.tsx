@@ -9,7 +9,7 @@ import type { CollectionName } from "@/models/content/types";
 
 import { renderOgCard } from "./og-card";
 
-/** The `Nav` key whose label becomes the card's eyebrow. */
+/** The `Nav` key whose label becomes the card's section. */
 const navKey: Readonly<Record<CollectionName, "blog" | "notes" | "projets">> = {
   blog: "blog",
   notes: "notes",
@@ -24,7 +24,7 @@ const navKey: Readonly<Record<CollectionName, "blog" | "notes" | "projets">> = {
  */
 export function renderSiteOgImage(locale: Locale): Promise<ImageResponse> {
   return renderOgCard({
-    eyebrow: profile.role[locale],
+    section: profile.role[locale],
     title: profile.tagline[locale].join(" "),
   });
 }
@@ -50,7 +50,7 @@ export async function renderEntryOgImage(
   const { title, description, date } = entry.meta;
 
   return renderOgCard({
-    eyebrow: nav(navKey[collection]),
+    section: nav(navKey[collection]),
     title,
     footer: description || formatDate(date, locale),
   });

@@ -7,17 +7,11 @@
  * `"use client"` file reaches a Server Component as a client reference, not as
  * the array itself, and `FILL.map` would throw during the prerender.
  */
-/** The graph's five steps, `8 / 25 / 45 / 70 / 100 %` of `--fg`. */
-export const FILL = [
-  "bg-foreground/8",
-  "bg-foreground/25",
-  "bg-foreground/45",
-  "bg-foreground/70",
-  "bg-foreground",
-] as const;
+/** An empty day in gray (`--fg` at 8 %), then `40 / 60 / 80 / 100 %` of `--ice`. */
+export const FILL = ["bg-foreground/8", "bg-ice/40", "bg-ice/60", "bg-ice/80", "bg-ice"] as const;
 
 /**
- * The same five steps, dimmed for the game. The year stays readable under the
+ * Five gray steps, dimmed for the game. The year stays readable under the
  * board, but a level-4 day can no longer be mistaken for the snake — which is
  * drawn at full `--fg` over it.
  */

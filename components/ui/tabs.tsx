@@ -14,7 +14,7 @@ function Tabs({ className, ...props }: TabsPrimitive.Root.Props) {
   );
 }
 
-const tabsListVariants = cva("relative flex gap-5", {
+const tabsListVariants = cva("text-meta relative flex gap-5", {
   variants: {
     variant: {
       underline: "border-border-token border-b",
@@ -48,12 +48,13 @@ function TabsList({
   );
 }
 
+/** Size comes from the list: `cn` reads `text-meta` as a color and would drop it here. */
 function TabsTrigger({ className, ...props }: TabsPrimitive.Tab.Props) {
   return (
     <TabsPrimitive.Tab
       data-slot="tabs-trigger"
       className={cn(
-        "text-sm font-sans data-active:text-fg text-muted-foreground data-selected:text-foreground hover:text-foreground duration-fast ease-out flex cursor-pointer items-baseline gap-1.5 pb-1.5 transition-colors",
+        "data-active:text-fg text-muted-foreground data-selected:text-foreground hover:text-foreground duration-fast ease-out flex cursor-pointer items-baseline gap-1.5 pb-1.5 transition-colors",
         className,
       )}
       {...props}

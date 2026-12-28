@@ -40,10 +40,10 @@ const options = {
 };
 
 describe("buildProjectGroups", () => {
-  it("counts each kind", () => {
+  it("groups the rows by kind", () => {
     const groups = buildProjectGroups(SAMPLE, options);
 
-    expect(groups.map((group) => [group.id, group.count])).toEqual([
+    expect(groups.map((group) => [group.id, group.entries.length])).toEqual([
       ["entreprise", 2],
       ["personnel", 1],
     ]);

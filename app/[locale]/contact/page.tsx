@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import { getLocale, getTranslations } from "next-intl/server";
 
 import { ContactForm } from "@/features/contact/components/contact-form";
-import { contact } from "@/data/contact";
 import { buildPageMetadata } from "@/features/seo/models/metadata";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -26,9 +25,6 @@ export default async function ContactPage() {
           <header className="flex flex-col gap-3">
             <h1 className="text-display">{t("title")}</h1>
             <p>{t("description")}</p>
-            <p className="text-meta text-muted-foreground">
-              {t("location", { city: contact.city })}
-            </p>
           </header>
 
           <ContactForm />

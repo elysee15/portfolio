@@ -3,7 +3,7 @@ import type { ProjectEntry, ProjectKind } from "@/data/projects";
 
 /** The board's own labels, translated by the caller. */
 export interface ProjectsDictionary {
-  allProjects: string;
+  title: string;
   company: string;
   personal: string;
   filterLabel: string;
@@ -29,11 +29,10 @@ export interface ProjectRowData {
   external: boolean;
 }
 
-/** One tab of the « Tous les projets » board: its label, its count, its rows. */
+/** One tab of the « Projets » board: its label, its rows. */
 export interface ProjectGroup {
   id: ProjectKind;
   label: string;
-  count: number;
   entries: readonly ProjectRowData[];
 }
 
@@ -63,8 +62,8 @@ export function metaOf(entry: ProjectEntry): string | undefined {
 }
 
 /**
- * Splits the flat project list into the board's tabs, counted. Empty groups are
- * dropped: a « Personnel 0 » tab would advertise a hole rather than fill one.
+ * Splits the flat project list into the board's tabs. Empty groups are dropped:
+ * a tab with no rows would advertise a hole rather than fill one.
  */
 export function buildProjectGroups(
   entries: readonly ProjectEntry[],
@@ -80,10 +79,9 @@ export function buildProjectGroups(
     return {
       id: kind,
       label: labelOf(kind, words),
-      count: matching.length,
       entries: matching,
     };
-  }).filter((group) => group.count > 0);
+  }).filter((group) => group.entries.length > 0);
 }
 
 function toRow(entry: ProjectEntry, locale: Locale, written: ReadonlySet<string>): ProjectRowData {

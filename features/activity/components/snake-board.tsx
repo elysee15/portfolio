@@ -271,7 +271,7 @@ export function SnakeBoard({ weeks, months, sound, boardRef, rotated = false }: 
         ))}
       </div>
 
-      <div className="text-[13px] mt-2.5 font-sans text-fg flex items-baseline justify-between gap-4">
+      <div className="text-meta mt-2.5 text-fg flex items-baseline justify-between gap-4">
         <p id="snake-status" role="status">
           {status}
         </p>

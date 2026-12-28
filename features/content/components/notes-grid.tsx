@@ -25,7 +25,7 @@ export async function NotesGrid({ notes }: NotesGridProps) {
             href={`/notes/${note.slug}`}
             className="border-border-token hover:bg-hover duration-fast flex h-full flex-col gap-2 rounded-md border p-4 no-underline transition-colors ease-out"
           >
-            <span className="text-h2">{note.title}</span>
+            <span className="text-subheading">{note.title}</span>
             <time dateTime={formatDateTime(note.date)} className="text-meta text-muted-foreground">
               {formatDate(note.date, locale)}
             </time>
