@@ -13,10 +13,10 @@
 
 import type { Metadata } from "next";
 
-import type { Locale } from "@/i18n/routing";
+import { type Locale, routing } from "@/i18n/routing";
 
 import { ogImage, type OgImageInput } from "./og-url";
-import { pageUrl } from "./site";
+import { languageAlternates, pageUrl } from "./site";
 
 /** Human name of the site, reused as `og:site_name` and the title suffix. */
 export const siteName = "Elysée Bleu";
@@ -34,8 +34,11 @@ export interface PageMetadataInput {
   /** Route path without the language prefix, e.g. `/blog/mon-article`. */
   path: string;
   locale: Locale;
-  /** The page shows an entry in another language than its own: kept out of the index. */
-  untranslated?: boolean;
+  /**
+   * The languages an entry is published in; omit it for a page that exists in all of
+   * them. A page shown in a language outside this list is kept out of the index.
+   */
+  writtenIn?: readonly Locale[];
   type?: "website" | "article" | "profile";
   /** ISO `YYYY-MM-DD`, articles only. */
   publishedTime?: string;
@@ -54,7 +57,7 @@ export function buildPageMetadata({
   description,
   path,
   locale,
-  untranslated = false,
+  writtenIn = routing.locales,
   type = "website",
   publishedTime,
   modifiedTime,
@@ -72,8 +75,8 @@ export function buildPageMetadata({
   return {
     title,
     description,
-    alternates: { canonical: url },
-    ...(untranslated ? { robots: { index: false, follow: true } } : {}),
+    alternates: { canonical: url, languages: languageAlternates(path, writtenIn) },
+    ...(writtenIn.includes(locale) ? {} : { robots: { index: false, follow: true } }),
     openGraph: {
       type: type === "profile" ? "profile" : type,
       url,

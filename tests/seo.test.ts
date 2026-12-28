@@ -16,6 +16,7 @@ import {
 } from "@/features/seo/models/json-ld";
 import { buildPageMetadata } from "@/features/seo/models/metadata";
 import { ogImage } from "@/features/seo/models/og-url";
+import { buildSitemap } from "@/features/seo/models/sitemap";
 import type { EntryMeta } from "@/models/content/types";
 import type { Metadata } from "next";
 
@@ -157,15 +158,33 @@ describe("buildPageMetadata", () => {
     expect(metadata.robots).toBeUndefined();
   });
 
-  it("keeps an untranslated entry out of the index", () => {
-    const metadata = buildPageMetadata({
-      title: meta.title,
-      path: "/blog/mon-article",
-      locale: "en",
-      untranslated: true,
-    });
+  it.each(["fr", "en"] as const)(
+    "declares both versions of a translated page, from %s",
+    (locale) => {
+      const metadata = buildPageMetadata({ title: "Projets", path: "/projets", locale });
 
-    expect(metadata.robots).toMatchObject({ index: false });
+      expect(metadata.alternates?.languages).toEqual({
+        fr: "http://localhost:3000/projets",
+        en: "http://localhost:3000/en/projets",
+        "x-default": "http://localhost:3000/projets",
+      });
+    },
+  );
+
+  it("declares no translation for an untranslated entry, and keeps its English page out of the index", () => {
+    const [french, english] = (["fr", "en"] as const).map((locale) =>
+      buildPageMetadata({
+        title: meta.title,
+        path: "/blog/mon-article",
+        locale,
+        writtenIn: ["fr"],
+      }),
+    );
+
+    expect(french.alternates?.languages).toBeUndefined();
+    expect(french.robots).toBeUndefined();
+    expect(english.alternates?.languages).toBeUndefined();
+    expect(english.robots).toMatchObject({ index: false });
   });
 
   it("carries a cover through instead of the generated card", () => {
@@ -184,6 +203,41 @@ describe("buildPageMetadata", () => {
     });
 
     expect(metadata.openGraph?.images).toEqual([cover]);
+  });
+});
+
+describe("buildSitemap", () => {
+  const sitemap = buildSitemap([
+    { meta, writtenIn: ["fr"] },
+    { meta: { ...meta, slug: "traduit" }, writtenIn: ["fr", "en"] },
+  ]);
+  const find = (path: string) => sitemap.find(({ url }) => url === `http://localhost:3000${path}`);
+
+  it("lists both addresses of a translated entry, each with its alternates", () => {
+    const languages = {
+      fr: "http://localhost:3000/blog/traduit",
+      en: "http://localhost:3000/en/blog/traduit",
+      "x-default": "http://localhost:3000/blog/traduit",
+    };
+
+    expect(find("/blog/traduit")?.alternates?.languages).toEqual(languages);
+    expect(find("/en/blog/traduit")?.alternates?.languages).toEqual(languages);
+  });
+
+  it("lists an untranslated entry in French only, without alternates", () => {
+    expect(find("/blog/mon-article")).toBeDefined();
+    expect(find("/blog/mon-article")?.alternates).toBeUndefined();
+    expect(find("/en/blog/mon-article")).toBeUndefined();
+  });
+
+  it("lists the other pages in both languages", () => {
+    for (const path of ["/", "/en", "/projets", "/en/projets", "/cv", "/en/cv"]) {
+      expect(find(path)?.alternates?.languages, path).toHaveProperty("x-default");
+    }
+  });
+
+  it("dates an index page from its newest entry", () => {
+    expect(find("/en/blog")?.lastModified).toBe(meta.date);
   });
 });
 

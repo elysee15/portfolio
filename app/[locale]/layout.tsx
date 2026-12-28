@@ -16,7 +16,7 @@ import { fontVariables } from "@/lib/fonts";
 import { buildPaletteEntries } from "@/features/shell/models/palette-entries";
 import { buildGraph, buildPerson, buildWebSite } from "@/features/seo/models/json-ld";
 import { ogImage } from "@/features/seo/models/og-url";
-import { pageUrl, siteOrigin } from "@/features/seo/models/site";
+import { languageAlternates, pageUrl, siteOrigin } from "@/features/seo/models/site";
 
 /**
  * Both locales are prerendered: the proxy rewrites `/projets` to `/fr/projets`,
@@ -49,7 +49,10 @@ export async function generateMetadata({ params }: LayoutProps<"/[locale]">): Pr
     authors: [{ name: profile.name, url: pageUrl("/", locale) }],
     creator: profile.name,
     publisher: profile.name,
-    alternates: { canonical: pageUrl("/", locale) },
+    alternates: {
+      canonical: pageUrl("/", locale),
+      languages: languageAlternates("/", routing.locales),
+    },
     openGraph: {
       type: "website",
       url: pageUrl("/", locale),

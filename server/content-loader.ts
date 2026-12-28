@@ -201,12 +201,31 @@ export async function getSlugs(collection: CollectionName): Promise<readonly str
   return [...bySlug.values()].sort(sortFor(collection)).map((meta) => meta.slug);
 }
 
-/** Whether a page exists for this slug in any locale. Uncached: for `proxy.ts` only. */
-export async function entryExists(collection: CollectionName, slug: string): Promise<boolean> {
+async function readLocales(collection: CollectionName, slug: string): Promise<readonly Locale[]> {
   const entries = await Promise.all(
     routing.locales.map((locale) => readEntry(locale, collection, slug)),
   );
-  return entries.some((entry) => entry !== null && isPublished(entry.meta));
+  return routing.locales.filter((_, index) => {
+    const entry = entries[index];
+    return entry !== null && isPublished(entry.meta);
+  });
+}
+
+/** Whether a page exists for this slug in any locale. Uncached: for `proxy.ts` only. */
+export async function entryExists(collection: CollectionName, slug: string): Promise<boolean> {
+  return (await readLocales(collection, slug)).length > 0;
+}
+
+/** The languages an entry is published in, whichever one is being read. */
+export async function getEntryLocales(
+  collection: CollectionName,
+  slug: string,
+): Promise<readonly Locale[]> {
+  "use cache";
+  cacheLife("max");
+  cacheTag("content", `content:${collection}`);
+
+  return readLocales(collection, slug);
 }
 
 /**

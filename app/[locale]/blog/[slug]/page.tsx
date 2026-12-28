@@ -5,7 +5,7 @@ import { getLocale, getTranslations } from "next-intl/server";
 import { Article } from "@/features/content/components/article";
 import { MdxContent } from "@/features/content/components/mdx-content";
 import { JsonLd } from "@/features/seo/components/json-ld";
-import { getEntry, getSlugs } from "@/server/content-loader";
+import { getEntry, getEntryLocales, getSlugs } from "@/server/content-loader";
 import { buildArticle, buildBreadcrumbs, buildGraph } from "@/features/seo/models/json-ld";
 import { buildPageMetadata } from "@/features/seo/models/metadata";
 import { ogImage } from "@/features/seo/models/og-url";
@@ -28,7 +28,7 @@ export async function generateMetadata({
     description: entry.meta.description,
     path: `/blog/${slug}`,
     locale,
-    untranslated: entry.meta.fallbackFrom !== null,
+    writtenIn: await getEntryLocales("blog", slug),
     type: "article",
     publishedTime: entry.meta.date,
     tags: entry.meta.tags,

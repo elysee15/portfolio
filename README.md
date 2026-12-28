@@ -59,8 +59,9 @@ site-wide defaults — `metadataBase`, the `%s — Elysée Bleu` title template,
 directives — live in `app/[locale]/layout.tsx`.
 
 `/sitemap.xml` and `/robots.txt` are generated from the content loader, so a new `.mdx`
-file is listed the moment it is published. The sitemap lists the French addresses only for
-now, and no page declares its translation yet.
+file is listed the moment it is published. The sitemap and each page's metadata declare the
+French and English versions from the same function, French as the default. An untranslated
+entry is listed in French only and declares no translation.
 
 Social cards are rendered by `/og.png`, a route handler on `next/og`. It does **not** use
 Next's per-segment `opengraph-image` convention: that would advertise

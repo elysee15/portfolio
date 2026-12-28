@@ -16,7 +16,7 @@
  */
 
 import { getPathname } from "@/i18n/navigation";
-import type { Locale } from "@/i18n/routing";
+import { type Locale, routing } from "@/i18n/routing";
 
 function resolveOrigin(): string {
   const explicit = process.env.NEXT_PUBLIC_SITE_URL?.trim();
@@ -48,4 +48,21 @@ export function absoluteUrl(path: string): string {
 /** Absolute URL of a page in one language. `path` never carries the prefix. */
 export function pageUrl(path: string, locale: Locale): string {
   return absoluteUrl(getPathname({ href: path, locale }));
+}
+
+/**
+ * The `hreflang` addresses of a page, French as the default. `undefined` when the
+ * page is written in one language only: it has no translation to declare.
+ */
+export function languageAlternates(
+  path: string,
+  writtenIn: readonly Locale[],
+): Record<Locale | "x-default", string> | undefined {
+  if (!routing.locales.every((locale) => writtenIn.includes(locale))) return undefined;
+
+  return {
+    fr: pageUrl(path, "fr"),
+    en: pageUrl(path, "en"),
+    "x-default": pageUrl(path, routing.defaultLocale),
+  };
 }
