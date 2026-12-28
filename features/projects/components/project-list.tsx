@@ -1,10 +1,10 @@
 "use client";
 
-import Link from "next/link";
 import { AnimatePresence, motion, useReducedMotion, useSpring } from "motion/react";
 import { useEffect, useMemo, useState, useSyncExternalStore, ViewTransition } from "react";
 
 import { NewWindowHint } from "@/components/ui/text-link";
+import { Link } from "@/i18n/navigation";
 import type { ProjectRowData } from "../models/groups";
 
 interface ProjectListProps {
@@ -115,7 +115,7 @@ interface ProjectRowProps {
 /**
  * One row. An `href` makes it a link — arrow and all; without one it stays
  * plain text, so the hover never promises a page that does not exist. Case
- * studies go through `next/link`; a project with no case study written yet
+ * studies go through the shared `Link`; a project with no case study written yet
  * points at the live product instead and opens in a new tab.
  */
 function ProjectRow({ entry, onEnter, onMove, onLeave }: ProjectRowProps) {

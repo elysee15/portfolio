@@ -1,6 +1,6 @@
 import { getLocale, getTranslations } from "next-intl/server";
-import Link from "next/link";
 
+import { Link } from "@/i18n/navigation";
 import { formatDate, formatDateTime } from "@/models/content/format";
 import type { NoteMeta } from "@/models/content/types";
 

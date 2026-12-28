@@ -168,11 +168,14 @@ build time, so the rewrite picks a static page rather than rendering one.
 | `data/*.ts` | editorial prose, typed `Localized` / `LocalizedList` |
 | `content/<locale>/…` | MDX entries, one file per language |
 
-Two consequences worth knowing:
+Three consequences worth knowing:
 
 - **No `hreflang`.** One URL cannot be two languages for a crawler, so only French is
   indexable. Switching `localePrefix` to `"as-needed"` in `i18n/routing.ts` restores
   `/en/*` and alternate links; nothing else in the codebase changes.
+- **Internal links go through [i18n/navigation.ts](i18n/navigation.ts)**, never `next/link` or
+  `useRouter` / `usePathname` from `next/navigation`: it applies the
+  `localePrefix` of `i18n/routing.ts` to every address.
 - **A client island never looks a locale up.** The server resolves prose to one language and
   passes plain strings down — `ExperienceRow`, `ProjectRowData`, `BioVariantRow`,
   `PaletteEntry`. Both languages are never shipped to the browser.

@@ -20,7 +20,7 @@ export interface ProjectRowData {
   desc: string;
   /** Where the row points, when it points anywhere. */
   href?: string;
-  /** A live product opens in a new tab; a case study is a `next/link`. */
+  /** A live product opens in a new tab; a case study is an internal link. */
   external: boolean;
 }
 
