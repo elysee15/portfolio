@@ -8,21 +8,17 @@ import { renderIntl } from "./intl";
 
 afterEach(() => vi.unstubAllGlobals());
 
-it("offers the PDF and printing in French", () => {
-  renderIntl(<CvActions />, { locale: "fr" });
-
-  const pdf = screen.getByRole("link", { name: "Télécharger le PDF" });
-  expect(pdf).toHaveAttribute("href", expect.stringMatching(/\.pdf$/));
-  expect(pdf).toHaveAttribute("download");
-  expect(screen.getByRole("button", { name: "Imprimer" })).toBeInTheDocument();
-});
-
-it("offers only printing in English", async () => {
+it.each([
+  { locale: "fr", download: "Télécharger le PDF", printing: "Imprimer" },
+  { locale: "en", download: "Download PDF", printing: "Print" },
+] as const)("offers the PDF and printing in $locale", async ({ locale, download, printing }) => {
   const print = vi.fn();
   vi.stubGlobal("print", print);
-  renderIntl(<CvActions />, { locale: "en" });
+  renderIntl(<CvActions />, { locale });
 
-  expect(screen.queryByRole("link")).not.toBeInTheDocument();
-  await userEvent.click(screen.getByRole("button", { name: "Print" }));
+  const pdf = screen.getByRole("link", { name: download });
+  expect(pdf).toHaveAttribute("href", expect.stringMatching(new RegExp(`-${locale}\\.pdf$`)));
+  expect(pdf).toHaveAttribute("download");
+  await userEvent.click(screen.getByRole("button", { name: printing }));
   expect(print).toHaveBeenCalledOnce();
 });
