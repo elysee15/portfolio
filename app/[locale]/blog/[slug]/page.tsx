@@ -5,14 +5,13 @@ import { getLocale, getTranslations } from "next-intl/server";
 import { Article } from "@/features/content/components/article";
 import { MdxContent } from "@/features/content/components/mdx-content";
 import { JsonLd } from "@/features/seo/components/json-ld";
-import { getEntry, getEntryLocales, getSlugs } from "@/server/content-loader";
+import { getEntry, getEntryLocales, getSlugParams } from "@/server/content-loader";
 import { buildArticle, buildBreadcrumbs, buildGraph } from "@/features/seo/models/json-ld";
 import { buildPageMetadata } from "@/features/seo/models/metadata";
 import { ogImage } from "@/features/seo/models/og-url";
 
 export async function generateStaticParams() {
-  const slugs = await getSlugs("blog");
-  return slugs.map((slug) => ({ slug }));
+  return getSlugParams("blog");
 }
 
 export async function generateMetadata({

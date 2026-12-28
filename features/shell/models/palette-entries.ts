@@ -20,13 +20,13 @@ export interface PaletteEntry {
   href: string;
 }
 
-export type PaletteGroup = "sections" | "pages" | "projets" | "notes" | "blog";
+export type PaletteGroup = "sections" | "pages" | "projets" | "blog";
 
 /** Home sections, in the order the page renders them. */
 export type PaletteSection = "bio" | "experience" | "projets" | "activite";
 
 /** Routes with a page behind them. A palette must never offer a 404. */
-export type PalettePage = "home" | "projets" | "blog" | "notes" | "contact" | "cv";
+export type PalettePage = "home" | "projets" | "blog" | "contact" | "cv";
 
 /**
  * Every name the palette prints that is not an entry title, resolved to the
@@ -47,7 +47,6 @@ export interface PaletteContentEntry {
 
 export interface PaletteContent {
   blog: readonly PaletteContentEntry[];
-  notes: readonly PaletteContentEntry[];
   projets: readonly PaletteContentEntry[];
 }
 
@@ -57,7 +56,6 @@ const PAGES: readonly { href: string; key: PalettePage }[] = [
   { href: "/", key: "home" },
   { href: "/projets", key: "projets" },
   { href: "/blog", key: "blog" },
-  { href: "/notes", key: "notes" },
   { href: "/contact", key: "contact" },
   { href: "/cv", key: "cv" },
 ];
@@ -68,7 +66,6 @@ const COLLECTIONS: readonly {
   base: string;
 }[] = [
   { key: "projets", group: "projets", base: "/projets" },
-  { key: "notes", group: "notes", base: "/notes" },
   { key: "blog", group: "blog", base: "/blog" },
 ];
 

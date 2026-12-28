@@ -51,7 +51,6 @@ export function paletteLabels(locale: Locale): PaletteLabels {
       home: Nav.home,
       projets: Nav.projets,
       blog: Nav.blog,
-      notes: Nav.notes,
       contact: Nav.contact,
       cv: Nav.cv,
     },

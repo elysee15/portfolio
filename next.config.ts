@@ -14,7 +14,6 @@ const nextConfig: NextConfig = {
   // another locale's file.
   outputFileTracingIncludes: {
     "/[locale]/blog/[slug]": ["./content/**/*.mdx"],
-    "/[locale]/notes/[slug]": ["./content/**/*.mdx"],
     "/[locale]/projets/[slug]": ["./content/**/*.mdx"],
   },
   partialPrefetching: true,
@@ -22,6 +21,8 @@ const nextConfig: NextConfig = {
     return [
       { source: "/lab", destination: "/projets", permanent: true },
       { source: "/en/lab", destination: "/en/projets", permanent: true },
+      { source: "/notes/:slug*", destination: "/blog/:slug*", permanent: true },
+      { source: "/en/notes/:slug*", destination: "/en/blog/:slug*", permanent: true },
     ];
   },
   // Defense-in-depth for a static site: clickjacking, MIME sniffing, referrer

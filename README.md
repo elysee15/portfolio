@@ -83,9 +83,8 @@ in TypeScript under `data/`. There is no backoffice: edit the file, push, redepl
 
 | Collection | Route | Frontmatter |
 |---|---|---|
-| `blog` | `/blog`, `/blog/[slug]` | `title`, `description`, `date`, `tags`, `draft` |
-| `notes` | `/notes`, `/notes/[slug]` | same, `description` optional |
-| `projets` | `/projets`, `/projets/[slug]` | same + `role`, `stack`, `year`, `cover`, `url`, `repo` |
+| `blog` | `/blog`, `/blog/[slug]` | `title`, `description` (optional), `date`, `tags`, `draft` |
+| `projets` | `/projets`, `/projets/[slug]` | same, `description` required, + `role`, `stack`, `year`, `cover`, `url`, `repo` |
 
 `/projets` itself lists every project from `data/projects.ts`; the collection holds only the
 case studies some of them link to.
@@ -98,9 +97,8 @@ Four things worth knowing:
 - **A translation is optional.** `content/en/blog/x.mdx` is served to an English reader
   when it exists; when it does not, the French file is, under a note saying so. Writing the
   English version later changes nothing else — same slug, same URL.
-- `blog` and `notes` must each contain **at least one non-draft file** under `content/fr/` —
-  `cacheComponents` rejects an empty `generateStaticParams`. `projets` may be empty, and so
-  may the English directories.
+- Any collection may be empty, in either language: `getSlugParams` hands `cacheComponents` the
+  placeholder it needs, since it rejects an empty `generateStaticParams`.
 - `draft: true` renders normally in `dev` and 404s in production.
 - Editing a `.mdx` file does not trigger a Turbopack rebuild (it is not in the module graph).
   Refresh the page to pick up the change.

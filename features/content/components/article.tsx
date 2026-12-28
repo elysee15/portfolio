@@ -10,7 +10,7 @@ interface ArticleProps {
 }
 
 /**
- * Detail shell for blog posts and notes. The title lives here rather than in
+ * Detail shell for écrits. The title lives here rather than in
  * the MDX body, so a `.mdx` file starts at `##`.
  *
  * `lang` is set from the entry, not from the page: an untranslated entry is

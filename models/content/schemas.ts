@@ -23,12 +23,8 @@ const base = z.object({
   draft: z.boolean().default(false),
 });
 
-export const blogFrontmatter = base;
-
-/** Notes are short enough that a description is often redundant. */
-export const noteFrontmatter = base.extend({
-  description: z.string().max(200).default(""),
-});
+/** An écrit can be short enough for a description to be redundant. */
+export const blogFrontmatter = base.partial({ description: true });
 
 export const projetFrontmatter = base.extend({
   role: z.string().min(1),
@@ -48,5 +44,4 @@ export const projetFrontmatter = base.extend({
 });
 
 export type BlogFrontmatter = z.infer<typeof blogFrontmatter>;
-export type NoteFrontmatter = z.infer<typeof noteFrontmatter>;
 export type ProjetFrontmatter = z.infer<typeof projetFrontmatter>;

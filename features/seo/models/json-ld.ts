@@ -61,8 +61,8 @@ export function buildWebSite(locale: Locale, description: string): JsonLdNode {
 }
 
 /**
- * An entry of any collection. `blog` is a `BlogPosting`, the rest are
- * `Article`s — a case study is not a blog post and shouldn't claim to be.
+ * An entry of any collection. An écrit is a `BlogPosting`, a case
+ * study an `Article`: it is not a blog post and shouldn't claim to be.
  *
  * `locale` is the language of the page, `meta.locale` the one the entry is written
  * in: they differ when the translation is missing.
@@ -74,7 +74,7 @@ export function buildArticle(meta: EntryMeta, path: string, locale: Locale): Jso
     "@type": meta.collection === "blog" ? "BlogPosting" : "Article",
     "@id": `${url}#article`,
     headline: meta.title,
-    description: meta.description || undefined,
+    description: meta.description,
     datePublished: meta.date,
     dateModified: meta.date,
     inLanguage: meta.locale,
@@ -93,7 +93,7 @@ export interface Crumb {
   path: string;
 }
 
-/** Breadcrumbs for a detail page — `Accueil › Blog › Titre`. */
+/** Breadcrumbs for a detail page — `Accueil › Écrits › Titre`. */
 export function buildBreadcrumbs(crumbs: readonly Crumb[], locale: Locale): JsonLdNode {
   return {
     "@type": "BreadcrumbList",

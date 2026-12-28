@@ -95,20 +95,18 @@ export default async function RootLayout({ children, params }: LayoutProps<"/[lo
     getTranslations("Site"),
   ]);
 
-  const [blog, notes, projets] = await Promise.all([
+  const [blog, projets] = await Promise.all([
     getEntries("blog", locale),
-    getEntries("notes", locale),
     getEntries("projets", locale),
   ]);
 
   const paletteEntries = buildPaletteEntries(
-    { blog, notes, projets },
+    { blog, projets },
     {
       groups: {
         sections: palette("group.sections"),
         pages: palette("group.pages"),
         projets: palette("group.projets"),
-        notes: palette("group.notes"),
         blog: palette("group.blog"),
       },
       sections: {
@@ -122,7 +120,6 @@ export default async function RootLayout({ children, params }: LayoutProps<"/[lo
         home: nav("home"),
         projets: nav("projets"),
         blog: nav("blog"),
-        notes: nav("notes"),
         contact: nav("contact"),
         cv: nav("cv"),
       },

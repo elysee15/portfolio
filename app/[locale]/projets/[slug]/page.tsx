@@ -5,15 +5,13 @@ import { getLocale, getTranslations } from "next-intl/server";
 import { CaseStudy } from "@/features/content/components/case-study";
 import { MdxContent } from "@/features/content/components/mdx-content";
 import { JsonLd } from "@/features/seo/components/json-ld";
-import { getEntry, getEntryLocales, getSlugs } from "@/server/content-loader";
+import { getEntry, getEntryLocales, getSlugParams } from "@/server/content-loader";
 import { buildArticle, buildBreadcrumbs, buildGraph } from "@/features/seo/models/json-ld";
 import { buildPageMetadata } from "@/features/seo/models/metadata";
 import { ogImage } from "@/features/seo/models/og-url";
 
 export async function generateStaticParams() {
-  const slugs = await getSlugs("projets");
-  // `cacheComponents` rejects an empty list. The placeholder is no valid slug, so it 404s.
-  return slugs.length > 0 ? slugs.map((slug) => ({ slug })) : [{ slug: "__placeholder__" }];
+  return getSlugParams("projets");
 }
 
 export async function generateMetadata({
