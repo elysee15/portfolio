@@ -218,9 +218,7 @@ function ProjectRow({ entry, onEnter, onMove, onLeave }: ProjectRowProps) {
           ) : null}
         </span>
       </span>
-      <span lang={entry.descLang} className="text-muted-foreground">
-        {entry.desc}
-      </span>
+      <span className="text-muted-foreground">{entry.desc}</span>
     </>
   );
 

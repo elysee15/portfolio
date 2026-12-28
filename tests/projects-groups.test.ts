@@ -70,14 +70,7 @@ describe("buildProjectGroups", () => {
   it("takes the description from the locale asked for", () => {
     const [company] = buildProjectGroups(SAMPLE, { ...options, locale: "en" });
 
-    expect(company.entries[0]).toMatchObject({ desc: "First.", descLang: "en" });
-  });
-
-  it("falls back to French when the translation is not written", () => {
-    const untranslated = { ...SAMPLE[0], desc: { fr: "Premier.", en: "TODO" } };
-    const [company] = buildProjectGroups([untranslated], { ...options, locale: "en" });
-
-    expect(company.entries[0]).toMatchObject({ desc: "Premier.", descLang: "fr" });
+    expect(company.entries[0]).toMatchObject({ desc: "First." });
   });
 
   it("points a row at its case study when the MDX exists", () => {
@@ -119,6 +112,14 @@ describe("the shipped data", () => {
     const slugs = projects.map((project) => project.slug);
 
     expect(new Set(slugs).size).toBe(slugs.length);
+  });
+
+  it.each(["fr", "en"] as const)("describes every project in %s", (locale) => {
+    const missing = projects
+      .filter(({ desc }) => ["", "TODO"].includes(desc[locale].trim()))
+      .map((project) => project.slug);
+
+    expect(missing).toEqual([]);
   });
 
   it("gives every project the meta its kind is listed by", () => {
