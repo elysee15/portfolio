@@ -45,10 +45,12 @@
     }
   },
   "Footer": {
-    "email": "Email",
+    "email": "Email"
+  },
+  "CopyEmail": {
+    "action": "Copy the email address {email}",
     "copied": "Copied",
-    "copiedStatus": "Email address copied",
-    "copyAction": "Copy the email address {email}"
+    "status": "Email address copied"
   },
   "Player": {
     "region": "Music player",
@@ -123,20 +125,13 @@
     "education": "Education",
     "courses": "Courses",
     "stack": "Stack",
-    "download": "Download PDF (in French)",
+    "download": "Download PDF",
     "print": "Print"
   },
   "Contact": {
     "title": "Contact",
     "description": "For a project, a contract or a role, write to me. I answer by email.",
-    "name": "Name",
     "email": "Email",
-    "message": "Message",
-    "send": "Open in my email app",
-    "subject": "Message from {name}",
-    "sent": "Your mail client opens with the message prefilled.",
-    "errorName": "Please enter your name.",
-    "errorEmail": "Please enter a valid email address.",
-    "errorMessage": "Please write your message."
+    "copy": "Copy"
   }
 }

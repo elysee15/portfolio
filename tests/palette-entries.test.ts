@@ -39,7 +39,7 @@ describe("buildPaletteEntries", () => {
   it("lists only the pages that exist", () => {
     const pages = entries.filter((entry) => entry.group === "pages").map((entry) => entry.href);
 
-    expect(pages).toEqual(["/", "/projets", "/blog", "/contact", "/cv"]);
+    expect(pages).toEqual(["/", "/projets", "/blog", "/cv", "/contact"]);
   });
 
   it.each([

@@ -45,10 +45,12 @@
     }
   },
   "Footer": {
-    "email": "Email",
+    "email": "Email"
+  },
+  "CopyEmail": {
+    "action": "Copier l’adresse email {email}",
     "copied": "Copié",
-    "copiedStatus": "Adresse email copiée",
-    "copyAction": "Copier l’adresse email {email}"
+    "status": "Adresse email copiée"
   },
   "Player": {
     "region": "Lecteur de musique",
@@ -129,14 +131,7 @@
   "Contact": {
     "title": "Contact",
     "description": "Pour un projet, une mission ou un poste, écrivez-moi. Je réponds par email.",
-    "name": "Nom",
     "email": "Email",
-    "message": "Message",
-    "send": "Ouvrir dans ma messagerie",
-    "subject": "Message de {name}",
-    "sent": "Votre client mail s’ouvre avec le message prérempli.",
-    "errorName": "Indiquez votre nom.",
-    "errorEmail": "Indiquez une adresse email valide.",
-    "errorMessage": "Écrivez votre message."
+    "copy": "Copier"
   }
 }

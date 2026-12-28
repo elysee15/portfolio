@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
 import { getLocale, getTranslations } from "next-intl/server";
 
-import { PrintButton } from "@/features/cv/components/print-button";
-import { TextLink, UNDERLINE } from "@/components/ui/text-link";
+import { CvActions } from "@/features/cv/components/cv-actions";
+import { TextLink } from "@/components/ui/text-link";
 import { contact } from "@/data/contact";
-import { courses, cvPdf, cvRole, education, stackGroups } from "@/data/cv";
+import { courses, cvRole, education, stackGroups } from "@/data/cv";
 import { experience } from "@/data/experience";
 import { profile } from "@/data/profile";
 import { formatPeriod } from "@/features/experience/models/timeline";
@@ -36,16 +36,7 @@ export default async function CvPage() {
     <div className="container-page">
       <div className="pt-10 pb-24 sm:pt-18">
         <main id="contenu" tabIndex={-1} className="flex flex-col gap-10 outline-none">
-          <div
-            data-noprint
-            className="text-meta text-muted-foreground flex items-baseline justify-end gap-5"
-          >
-            {/* A plain anchor: `next/link` would prefetch the PDF as a route. */}
-            <a href={cvPdf} download hrefLang="fr" className={UNDERLINE}>
-              {t("download")}
-            </a>
-            <PrintButton />
-          </div>
+          <CvActions />
 
           <header className="flex flex-col gap-1">
             <h1 className="text-display">{profile.name}</h1>

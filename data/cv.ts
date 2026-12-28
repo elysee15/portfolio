@@ -87,8 +87,10 @@ export const stackGroups: readonly StackGroup[] = [
   },
 ];
 
-/** Served from `public/`. French only. */
-export const cvPdf = "/CV_Elysee_Bleu_ATS_23_04_26.pdf";
+/** Served from `public/`. A language without its own PDF offers none. */
+export const cvPdf: Partial<Localized> = {
+  fr: "/CV_Elysee_Bleu_ATS_23_04_26.pdf",
+};
 
 export const cvRole: Localized = {
   fr: "Développeur Frontend Senior à Abidjan, Côte d’Ivoire",

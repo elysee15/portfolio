@@ -17,7 +17,7 @@ export const contact = {
   timezone: "Africa/Abidjan",
   github: "https://github.com/elysee15",
   linkedin: "https://www.linkedin.com/in/elysee15",
-  /** Shown bare on the CV, where a link is of no use on paper. */
+  /** Shown bare on the CV, where a link is of no use on paper, and as the link on `/contact`. */
   linkedinLabel: "linkedin.com/in/elysee15",
 } as const;
 
