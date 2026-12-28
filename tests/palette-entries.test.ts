@@ -21,7 +21,7 @@ describe("buildPaletteEntries", () => {
       .filter((entry) => entry.group === "sections")
       .map((entry) => entry.label);
 
-    expect(sections).toEqual(["Bio", "Expérience", "Activité", "Projets"]);
+    expect(sections).toEqual(["Bio", "Expérience", "Projets", "Activité"]);
   });
 
   it("points a section at its anchor on the home page", () => {

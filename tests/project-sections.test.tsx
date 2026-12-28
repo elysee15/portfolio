@@ -77,6 +77,15 @@ describe("ProjectSections", () => {
     expect(screen.queryByRole("link", { name: /Sans lien/ })).not.toBeInTheDocument();
   });
 
+  it("does not mount the cursor preview on a coarse pointer", async () => {
+    const user = userEvent.setup();
+    renderSections();
+
+    await user.hover(screen.getByRole("link", { name: /En ligne/ }));
+
+    expect(screen.getAllByText("En ligne")).toHaveLength(1);
+  });
+
   it("reaches each linked row from the keyboard, in page order", async () => {
     const user = userEvent.setup();
     renderSections();

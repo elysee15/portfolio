@@ -30,17 +30,14 @@ export function renderIntl(
 }
 
 /**
- * The board's labels, read from the same JSON the app reads. A test that hard
+ * The group labels, read from the same JSON the app reads. A test that hard
  * coded them would keep passing after a key was renamed out from under it.
  */
 export function projectWords(locale: Locale): ProjectsDictionary {
   const { Projects } = messages[locale];
   return {
-    title: Projects.title,
     company: Projects.company,
     personal: Projects.personal,
-    filterLabel: Projects.filterLabel,
-    allLink: Projects.allLink,
   };
 }
 

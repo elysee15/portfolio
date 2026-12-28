@@ -109,9 +109,6 @@
     "title": "Projects",
     "company": "Company",
     "personal": "Personal",
-    "showMore": "Show more",
-    "showLess": "Show less",
-    "filterLabel": "Filter projects",
     "allLink": "All projects"
   },
   "Blog": {

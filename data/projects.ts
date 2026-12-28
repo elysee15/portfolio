@@ -1,5 +1,5 @@
 /**
- * Every project shipped, listed flat for the home « Projets » section and `/projets`.
+ * Every project shipped, listed flat for `/projets`, and the selection the home page shows.
  * Editorial copy lives here rather than in the components.
  *
  * Nothing here is a `Date` or a class: the section renders inside a `use cache`
@@ -251,6 +251,15 @@ export const projects: readonly ProjectEntry[] = [
     },
     href: "https://nextjs-spotify-clone-jade.vercel.app/",
   },
+];
+
+/** The home page's projects, by slug, in display order. */
+export const homeSelection: readonly string[] = [
+  "ovation",
+  "rtiplay",
+  "gms-adtrack",
+  "orange-boutique",
+  "paynah-console",
 ];
 
 // TODO: the stacks of the personal projects.

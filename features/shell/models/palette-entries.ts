@@ -23,7 +23,7 @@ export interface PaletteEntry {
 export type PaletteGroup = "sections" | "pages" | "projets" | "notes" | "blog";
 
 /** Home sections, in the order the page renders them. */
-export type PaletteSection = "bio" | "experience" | "activite" | "projets";
+export type PaletteSection = "bio" | "experience" | "projets" | "activite";
 
 /** Routes with a page behind them. A palette must never offer a 404. */
 export type PalettePage = "home" | "projets" | "blog" | "notes" | "contact" | "cv";
@@ -51,7 +51,7 @@ export interface PaletteContent {
   projets: readonly PaletteContentEntry[];
 }
 
-const SECTIONS: readonly PaletteSection[] = ["bio", "experience", "activite", "projets"];
+const SECTIONS: readonly PaletteSection[] = ["bio", "experience", "projets", "activite"];
 
 const PAGES: readonly { href: string; key: PalettePage }[] = [
   { href: "/", key: "home" },

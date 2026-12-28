@@ -1,7 +1,6 @@
 "use client";
 
 import { Tabs as TabsPrimitive } from "@base-ui/react/tabs";
-import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "cn";
 
 function Tabs({ className, ...props }: TabsPrimitive.Root.Props) {
@@ -14,28 +13,15 @@ function Tabs({ className, ...props }: TabsPrimitive.Root.Props) {
   );
 }
 
-const tabsListVariants = cva("text-meta relative flex gap-5", {
-  variants: {
-    variant: {
-      underline: "border-border-token border-b",
-      bare: "",
-    },
-  },
-  defaultVariants: {
-    variant: "underline",
-  },
-});
-
 function TabsList({
   className,
-  variant,
   children,
   ...props
-}: TabsPrimitive.List.Props & VariantProps<typeof tabsListVariants>) {
+}: TabsPrimitive.List.Props) {
   return (
     <TabsPrimitive.List
       data-slot="tabs-list"
-      className={cn(tabsListVariants({ variant }), className)}
+      className={cn("text-meta border-border-token relative flex gap-5 border-b", className)}
       {...props}
     >
       {children}
@@ -76,4 +62,4 @@ function TabsContent({ className, ...props }: TabsPrimitive.Panel.Props) {
   );
 }
 
-export { Tabs, TabsList, TabsTrigger, TabsContent, tabsListVariants };
+export { Tabs, TabsList, TabsTrigger, TabsContent };

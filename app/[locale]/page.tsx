@@ -15,13 +15,13 @@ export default function Home() {
 
           <Experience />
 
+          <Projects />
+
           {/* The contribution calendar is the one section that can fail: it
               streams in so a GitHub outage degrades a block, not the page. */}
           <Suspense fallback={<ActivityFallback />}>
             <Activity />
           </Suspense>
-
-          <Projects />
         </main>
       </div>
     </div>
