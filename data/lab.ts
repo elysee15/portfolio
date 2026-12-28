@@ -67,7 +67,6 @@ export const labGroups: readonly LabGroupData[] = [
           en: "Claude Code plugin for analysing stocks on the BRVM, West Africa’s regional exchange, and learning to invest.",
         },
         meta: "2026",
-        href: "https://github.com/elysee15/financial-analyst",
       },
     ],
   },
