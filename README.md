@@ -59,13 +59,12 @@ site-wide defaults — `metadataBase`, the `%s — Elysée Bleu` title template,
 directives — live in `app/[locale]/layout.tsx`.
 
 `/sitemap.xml` and `/robots.txt` are generated from the content loader, so a new `.mdx`
-file is listed the moment it is published. There is one URL per page and no `alternates`:
-under `localePrefix: "never"` a single address serves both languages.
+file is listed the moment it is published. The sitemap lists the French addresses only for
+now, and no page declares its translation yet.
 
 Social cards are rendered by `/og.png`, a route handler on `next/og`. It does **not** use
 Next's per-segment `opengraph-image` convention: that would advertise
-`/fr/blog/x/opengraph-image`, a path the locale proxy rewrites away — the crawler gets a
-redirect and the card never renders. The dot in `/og.png` is what keeps the proxy out of
+`/fr/blog/x/opengraph-image`, a path the locale proxy redirects. The dot in `/og.png` is what keeps the proxy out of
 the way, and the query names a collection and a slug rather than free text, so the endpoint
 can only draw words that are already in the repo. Google Sans Flex is fetched from
 Google at render time; without network the card falls back to Satori's own font instead of
@@ -151,16 +150,20 @@ Every addition is justified here.
 | `@tailwindcss/vite` | Compiles `globals.css` in Storybook, which runs on Vite; the Turbopack plugin can't. Dev only. |
 | `oxlint`, `oxfmt` | Lint and format in one fast toolchain, in place of ESLint. Architecture boundaries are lint errors (`oxlint.config.ts`). |
 | `@commitlint/cli`, `@commitlint/config-conventional` | Conventional Commits, checked by the hk `commit-msg` hook. |
-| `next-intl` | FR / EN. Chosen over a hand-rolled dictionary for three things that are not one-liners: ICU plurals, `localePrefix: "never"` (the locale lives in a cookie, never in a URL), and a `getRequestConfig` that reads `next/root-params` so pages stay statically rendered under `cacheComponents` instead of opting into dynamic rendering by touching headers. |
+| `next-intl` | FR / EN. Chosen over a hand-rolled dictionary for three things that are not one-liners: ICU plurals, a proxy that maps `/en` and unprefixed addresses to the right pages, and a `getRequestConfig` that reads `next/root-params` so pages stay statically rendered under `cacheComponents` instead of opting into dynamic rendering by touching headers. |
 
 ## Languages
 
 Two locales, `fr` (default) and `en`, declared once in [i18n/routing.ts](i18n/routing.ts).
 
-Nothing about the language appears in a URL: `/projets` is `/projets` in both. The proxy
-([proxy.ts](proxy.ts)) reads the `NEXT_LOCALE` cookie — or the `Accept-Language` header on a
-first visit — and rewrites the request onto `app/[locale]/`. Both versions are prerendered at
-build time, so the rewrite picks a static page rather than rendering one.
+The address decides the language: `/projets` is French, `/en/projets` is English, and
+`/fr/projets` redirects to `/projets` ([ADR 0001](docs/adr/0001-langue-dans-l-url.md)). The proxy
+([proxy.ts](proxy.ts)) rewrites unprefixed requests onto `app/[locale]/`; both versions are
+prerendered at build time.
+
+Only the home page looks at the visitor: `/` redirects to `/en` when the `NEXT_LOCALE` cookie
+says English or, without a cookie, when the browser prefers it. The cookie records the language
+of the last page shown.
 
 | Where a string lives | What goes there |
 |---|---|
@@ -170,9 +173,8 @@ build time, so the rewrite picks a static page rather than rendering one.
 
 Three consequences worth knowing:
 
-- **No `hreflang`.** One URL cannot be two languages for a crawler, so only French is
-  indexable. Switching `localePrefix` to `"as-needed"` in `i18n/routing.ts` restores
-  `/en/*` and alternate links; nothing else in the codebase changes.
+- **An untranslated entry stays readable under `/en`**, in French with a notice, and is marked
+  `noindex` there.
 - **Internal links go through [i18n/navigation.ts](i18n/navigation.ts)**, never `next/link` or
   `useRouter` / `usePathname` from `next/navigation`: it applies the
   `localePrefix` of `i18n/routing.ts` to every address.

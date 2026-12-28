@@ -16,13 +16,6 @@ vi.mock("next/navigation", async (original) => ({
   usePathname: pathname,
 }));
 
-// The site shows no language in its addresses yet, so a link that bypasses the
-// shared entry point would look right. Prefixing English makes it stand out.
-vi.mock("@/i18n/routing", async (original) => {
-  const actual = await original<typeof import("@/i18n/routing")>();
-  return { ...actual, routing: { ...actual.routing, localePrefix: "as-needed" } };
-});
-
 beforeEach(() => {
   push.mockClear();
   pathname.mockReturnValue("/");

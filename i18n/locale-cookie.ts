@@ -1,5 +1,5 @@
 /**
- * Writes the locale cookie the proxy reads to pick a `[locale]` segment.
+ * Writes the locale cookie the proxy reads to pick the language of the home page.
  *
  * Mirrors what `createMiddleware` sets, so a client-side switch and a
  * server-side detection agree on the same cookie: `NEXT_LOCALE`, `SameSite=Lax`,

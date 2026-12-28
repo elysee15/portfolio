@@ -7,10 +7,8 @@ import { absoluteUrl } from "@/features/seo/models/site";
 /**
  * `/sitemap.xml`.
  *
- * One entry per URL, not per language: `localePrefix: "never"` means `/blog`
- * is a single address serving whichever language the cookie asks for, so there
- * is nothing to list under `alternates` (see `i18n/routing.ts`). Dates come
- * from the default locale, the one translation guaranteed to be complete.
+ * French addresses only: the `/en` ones and their `alternates` are not listed yet.
+ * Dates come from the default locale, the one translation guaranteed to be complete.
  *
  * Only pages a visitor can reach are listed. `/cv` is here because it is a
  * page; the PDF in `public/` is not — a crawler finds it through the link.

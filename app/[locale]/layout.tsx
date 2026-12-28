@@ -16,12 +16,11 @@ import { fontVariables } from "@/lib/fonts";
 import { buildPaletteEntries } from "@/features/shell/models/palette-entries";
 import { buildGraph, buildPerson, buildWebSite } from "@/features/seo/models/json-ld";
 import { ogImage } from "@/features/seo/models/og-url";
-import { absoluteUrl, siteOrigin, siteUrl } from "@/features/seo/models/site";
+import { pageUrl, siteOrigin } from "@/features/seo/models/site";
 
 /**
- * Both locales are prerendered even though neither shows up in a URL: the proxy
- * rewrites `/projets` onto one of them, so the page it lands on has to exist
- * ahead of time (see `i18n/routing.ts`).
+ * Both locales are prerendered: the proxy rewrites `/projets` to `/fr/projets`,
+ * and `/en/projets` is served as is (see `i18n/routing.ts`).
  */
 export function generateStaticParams() {
   return routing.locales.map((locale) => ({ locale }));
@@ -47,13 +46,13 @@ export async function generateMetadata({ params }: LayoutProps<"/[locale]">): Pr
     title: { default: title, template: `%s — ${title}` },
     description: t("description"),
     applicationName: title,
-    authors: [{ name: profile.name, url: siteUrl }],
+    authors: [{ name: profile.name, url: pageUrl("/", locale) }],
     creator: profile.name,
     publisher: profile.name,
-    alternates: { canonical: absoluteUrl("/") },
+    alternates: { canonical: pageUrl("/", locale) },
     openGraph: {
       type: "website",
-      url: absoluteUrl("/"),
+      url: pageUrl("/", locale),
       siteName: title,
       title,
       description: t("description"),

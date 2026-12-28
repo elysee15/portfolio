@@ -2,10 +2,9 @@
  * The address of the social card, and the query it is built from.
  *
  * Why a single `/og.png` endpoint rather than Next's per-segment
- * `opengraph-image` convention: every page lives under `app/[locale]/`, but no
- * URL ever shows a locale (`localePrefix: "never"`). A colocated image route
- * would be advertised as `/fr/blog/x/opengraph-image`, which the proxy rewrites
- * away — the crawler gets a redirect or a 500, and the card never renders.
+ * `opengraph-image` convention: every page lives under `app/[locale]/`, but
+ * French addresses show no locale. A colocated image route would be advertised
+ * as `/fr/blog/x/opengraph-image`, which the proxy redirects.
  *
  * The dot in `/og.png` is what keeps the proxy out: its matcher skips anything
  * with a file extension, so this path reaches the route handler untouched.

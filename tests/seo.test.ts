@@ -8,7 +8,12 @@
 
 import { afterEach, describe, expect, it, vi } from "vitest";
 
-import { buildArticle, buildBreadcrumbs, buildGraph } from "@/features/seo/models/json-ld";
+import {
+  buildArticle,
+  buildBreadcrumbs,
+  buildGraph,
+  buildWebSite,
+} from "@/features/seo/models/json-ld";
 import { buildPageMetadata } from "@/features/seo/models/metadata";
 import { ogImage } from "@/features/seo/models/og-url";
 import type { EntryMeta } from "@/models/content/types";
@@ -77,6 +82,17 @@ describe("absoluteUrl", () => {
   });
 });
 
+describe("pageUrl", () => {
+  it("prefixes English only", async () => {
+    const { pageUrl } = await importSite({ NEXT_PUBLIC_SITE_URL: ORIGIN });
+
+    expect(pageUrl("/", "fr")).toBe(`${ORIGIN}/`);
+    expect(pageUrl("/", "en")).toBe(`${ORIGIN}/en`);
+    expect(pageUrl("/blog/mon-article", "fr")).toBe(`${ORIGIN}/blog/mon-article`);
+    expect(pageUrl("/blog/mon-article", "en")).toBe(`${ORIGIN}/en/blog/mon-article`);
+  });
+});
+
 describe("ogImage", () => {
   it("points at the dotted path the locale proxy skips", () => {
     const { url } = ogImage({ locale: "fr", alt: "Elysée Bleu" });
@@ -133,6 +149,25 @@ describe("buildPageMetadata", () => {
     expect(twitterCard(metadata)).toBe("summary_large_image");
   });
 
+  it("states the address of the page's language", () => {
+    const metadata = buildPageMetadata({ title: "Projects", path: "/projets", locale: "en" });
+
+    expect(metadata.alternates?.canonical).toMatch(/\/en\/projets$/);
+    expect(metadata.openGraph?.url).toBe(metadata.alternates?.canonical);
+    expect(metadata.robots).toBeUndefined();
+  });
+
+  it("keeps an untranslated entry out of the index", () => {
+    const metadata = buildPageMetadata({
+      title: meta.title,
+      path: "/blog/mon-article",
+      locale: "en",
+      untranslated: true,
+    });
+
+    expect(metadata.robots).toMatchObject({ index: false });
+  });
+
   it("carries a cover through instead of the generated card", () => {
     const cover = {
       url: "/covers/paynah.png",
@@ -154,30 +189,52 @@ describe("buildPageMetadata", () => {
 
 describe("json-ld", () => {
   it("makes a blog entry a BlogPosting and anything else an Article", () => {
-    expect(buildArticle(meta, "/blog/mon-article")["@type"]).toBe("BlogPosting");
-    expect(buildArticle({ ...meta, collection: "notes" } as EntryMeta, "/notes/x")["@type"]).toBe(
-      "Article",
-    );
+    expect(buildArticle(meta, "/blog/mon-article", "fr")["@type"]).toBe("BlogPosting");
+    expect(
+      buildArticle({ ...meta, collection: "notes" } as EntryMeta, "/notes/x", "fr")["@type"],
+    ).toBe("Article");
   });
 
   it("references the author by @id rather than restating it", () => {
-    const article = buildArticle(meta, "/blog/mon-article");
+    const article = buildArticle(meta, "/blog/mon-article", "fr");
     expect(article.author).toEqual(article.publisher);
     expect(article.author).toHaveProperty("@id");
   });
 
   it("numbers breadcrumbs from one, in order", () => {
-    const crumbs = buildBreadcrumbs([
-      { name: "Accueil", path: "/" },
-      { name: "Blog", path: "/blog" },
-    ]);
+    const crumbs = buildBreadcrumbs(
+      [
+        { name: "Accueil", path: "/" },
+        { name: "Blog", path: "/blog" },
+      ],
+      "fr",
+    );
 
     const items = crumbs.itemListElement as { position: number }[];
     expect(items.map((item) => item.position)).toEqual([1, 2]);
   });
 
+  it("uses the addresses of the page's language, and the language of the text", () => {
+    const article = buildArticle(meta, "/blog/mon-article", "en");
+    const site = buildWebSite("en", "Description.");
+    const [home, blog] = buildBreadcrumbs(
+      [
+        { name: "Home", path: "/" },
+        { name: "Writing", path: "/blog" },
+      ],
+      "en",
+    ).itemListElement as { item: string }[];
+
+    expect(article["@id"]).toMatch(/\/en\/blog\/mon-article#article$/);
+    expect(article.inLanguage).toBe("fr");
+    expect(article.isPartOf).toEqual({ "@id": site["@id"] });
+    expect(site.url).toMatch(/\/en$/);
+    expect(home.item).toMatch(/\/en$/);
+    expect(blog.item).toMatch(/\/en\/blog$/);
+  });
+
   it("drops undefined members when serialized", () => {
-    const graph = buildGraph([buildArticle({ ...meta, tags: [] }, "/blog/x")]);
+    const graph = buildGraph([buildArticle({ ...meta, tags: [] }, "/blog/x", "fr")]);
     expect(JSON.stringify(graph)).not.toContain("keywords");
     expect(JSON.parse(JSON.stringify(graph))["@context"]).toBe("https://schema.org");
   });

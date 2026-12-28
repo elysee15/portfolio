@@ -31,6 +31,7 @@ export async function generateMetadata({
     description,
     path: `/projets/${slug}`,
     locale,
+    untranslated: entry.meta.fallbackFrom !== null,
     type: "article",
     publishedTime: date,
     tags,
@@ -61,12 +62,15 @@ export default async function ProjetPage({ params }: PageProps<"/[locale]/projet
     <div className="container-page">
       <JsonLd
         data={buildGraph([
-          buildArticle(entry.meta, path),
-          buildBreadcrumbs([
-            { name: nav("home"), path: "/" },
-            { name: nav("projets"), path: "/projets" },
-            { name: entry.meta.title, path },
-          ]),
+          buildArticle(entry.meta, path, locale),
+          buildBreadcrumbs(
+            [
+              { name: nav("home"), path: "/" },
+              { name: nav("projets"), path: "/projets" },
+              { name: entry.meta.title, path },
+            ],
+            locale,
+          ),
         ])}
       />
       <div className="pt-10 pb-24 sm:pt-18">
