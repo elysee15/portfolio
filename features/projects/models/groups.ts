@@ -21,8 +21,6 @@ export interface ProjectRowData {
   /** Company for a company project, year for a personal one. */
   meta?: string;
   desc: string;
-  /** French when the translation is missing — the row's `lang` says so. */
-  descLang: Locale;
   /** Where the row points, when it points anywhere. */
   href?: string;
   /** A live product opens in a new tab; a case study is a `next/link`. */
@@ -86,14 +84,12 @@ export function buildProjectGroups(
 
 function toRow(entry: ProjectEntry, locale: Locale, written: ReadonlySet<string>): ProjectRowData {
   const caseStudy = written.has(entry.slug);
-  const descLang = entry.desc[locale] === "TODO" ? "fr" : locale;
 
   return {
     slug: entry.slug,
     name: entry.name,
     meta: metaOf(entry),
-    desc: entry.desc[descLang],
-    descLang,
+    desc: entry.desc[locale],
     href: caseStudy ? `/projets/${entry.slug}` : entry.href,
     external: !caseStudy && Boolean(entry.href),
   };

@@ -5,9 +5,8 @@
  * Nothing here is a `Date` or a class: the section renders inside a `use cache`
  * tree and cached values must stay serializable.
  *
- * `TODO` marks a translation that is not written yet: the row shows the French
- * description instead (`buildProjectGroups`), never the marker. Nothing here is
- * invented to fill a field.
+ * Every description is written in both languages: `tests/projects-groups.test.ts`
+ * fails otherwise. Nothing here is invented to fill a field.
  */
 
 import type { Localized } from "@/i18n/localized";
@@ -56,7 +55,7 @@ export const projects: readonly ProjectEntry[] = [
     stack: [],
     desc: {
       fr: "Centralisation et analyse de données publicitaires.",
-      en: "TODO",
+      en: "Centralisation and analysis of advertising data.",
     },
   },
   {
@@ -65,7 +64,7 @@ export const projects: readonly ProjectEntry[] = [
     kind: "entreprise",
     company: "VEONE",
     stack: [],
-    desc: { fr: "Front-office VOD et son UI Kit.", en: "TODO" },
+    desc: { fr: "Front-office VOD et son UI Kit.", en: "VOD front office and its UI kit." },
     href: "https://rtiplay.ci/",
   },
   {
@@ -74,7 +73,7 @@ export const projects: readonly ProjectEntry[] = [
     kind: "entreprise",
     company: "VEONE",
     stack: [],
-    desc: { fr: "Sécurisation de documents.", en: "TODO" },
+    desc: { fr: "Sécurisation de documents.", en: "Document security." },
     href: "https://www.veone.net/docshield/",
   },
   {
@@ -83,7 +82,10 @@ export const projects: readonly ProjectEntry[] = [
     kind: "entreprise",
     company: "VEONE",
     stack: [],
-    desc: { fr: "Enregistrement des travailleurs indépendants.", en: "TODO" },
+    desc: {
+      fr: "Enregistrement des travailleurs indépendants.",
+      en: "Registration of self-employed workers.",
+    },
   },
   {
     slug: "vod-nci",
@@ -91,7 +93,7 @@ export const projects: readonly ProjectEntry[] = [
     kind: "entreprise",
     company: "VEONE",
     stack: [],
-    desc: { fr: "Évolutions de la plateforme VOD.", en: "TODO" },
+    desc: { fr: "Évolutions de la plateforme VOD.", en: "Improvements to the VOD platform." },
     href: "https://www.nci.ci/",
   },
   {
@@ -102,7 +104,7 @@ export const projects: readonly ProjectEntry[] = [
     stack: [],
     desc: {
       fr: "Landing page SEO avec CI/CD et déploiement Docker.",
-      en: "TODO",
+      en: "SEO landing page with CI/CD and Docker deployment.",
     },
   },
   {
@@ -113,7 +115,7 @@ export const projects: readonly ProjectEntry[] = [
     stack: [],
     desc: {
       fr: "Plugins Grafana personnalisés connectés à Prometheus.",
-      en: "TODO",
+      en: "Custom Grafana plugins connected to Prometheus.",
     },
   },
   {
@@ -122,7 +124,10 @@ export const projects: readonly ProjectEntry[] = [
     kind: "entreprise",
     company: "Orange CI",
     stack: [],
-    desc: { fr: "Refonte visuelle et nouvelles fonctionnalités.", en: "TODO" },
+    desc: {
+      fr: "Refonte visuelle et nouvelles fonctionnalités.",
+      en: "Visual redesign and new features.",
+    },
     href: "https://laboutique.orange.ci/accueil",
   },
   {
@@ -133,7 +138,7 @@ export const projects: readonly ProjectEntry[] = [
     stack: [],
     desc: {
       fr: "Chatbot d’Orange CI, développé avec Smartly pour réduire les passages en agence.",
-      en: "TODO",
+      en: "Orange CI’s chatbot, developed with Smartly to reduce in-store visits.",
     },
   },
   {
@@ -142,7 +147,7 @@ export const projects: readonly ProjectEntry[] = [
     kind: "entreprise",
     company: "AKIL",
     stack: [],
-    desc: { fr: "Architecture modulaire et CI/CD.", en: "TODO" },
+    desc: { fr: "Architecture modulaire et CI/CD.", en: "Modular architecture and CI/CD." },
   },
   {
     slug: "digitexpert",
@@ -150,7 +155,7 @@ export const projects: readonly ProjectEntry[] = [
     kind: "entreprise",
     company: "AKIL",
     stack: [],
-    desc: { fr: "API REST.", en: "TODO" },
+    desc: { fr: "API REST.", en: "REST API." },
   },
   {
     slug: "iddataweb",
@@ -158,7 +163,10 @@ export const projects: readonly ProjectEntry[] = [
     kind: "entreprise",
     company: "AKIL",
     stack: [],
-    desc: { fr: "Maintenance et fonctionnalités sur l’admin.", en: "TODO" },
+    desc: {
+      fr: "Maintenance et fonctionnalités sur l’admin.",
+      en: "Maintenance and features on the admin.",
+    },
     href: "https://www.iddataweb.com/",
   },
   {
@@ -192,7 +200,7 @@ export const projects: readonly ProjectEntry[] = [
     stack: [],
     desc: {
       fr: "Annuaire de travailleurs indépendants, avec son parcours de candidature.",
-      en: "TODO",
+      en: "Directory of self-employed workers, with its application process.",
     },
     href: "https://lapige.vercel.app/",
   },
@@ -204,7 +212,7 @@ export const projects: readonly ProjectEntry[] = [
     stack: [],
     desc: {
       fr: "Galerie d’œuvres, une page par pièce.",
-      en: "TODO",
+      en: "Gallery of artworks, one page per piece.",
     },
     href: "https://art-gallery-nu-eight.vercel.app/",
   },
@@ -216,7 +224,7 @@ export const projects: readonly ProjectEntry[] = [
     stack: [],
     desc: {
       fr: "Vitrine de clips, freestyles et collaborations d’artistes.",
-      en: "TODO",
+      en: "Showcase of music videos, freestyles and artist collaborations.",
     },
     href: "https://babi-music.vercel.app/",
   },
@@ -228,7 +236,7 @@ export const projects: readonly ProjectEntry[] = [
     stack: [],
     desc: {
       fr: "Clone de Spotify : lecture, playlists et bibliothèque.",
-      en: "TODO",
+      en: "Spotify clone: playback, playlists and library.",
     },
     href: "https://nextjs-spotify-clone-jade.vercel.app/",
   },

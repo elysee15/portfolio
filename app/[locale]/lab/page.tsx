@@ -58,7 +58,6 @@ export default async function LabPage() {
         ...item,
         slug: item.id,
         desc: item.desc[locale],
-        descLang: locale,
         external: item.href?.startsWith("http") ?? false,
       })),
     })),
@@ -137,9 +136,7 @@ function Row({ entry }: { entry: ProjectRowData }) {
         ) : (
           <span>{entry.name}</span>
         )}
-        <span lang={entry.descLang} className="text-meta text-muted-foreground">
-          {entry.desc}
-        </span>
+        <span className="text-meta text-muted-foreground">{entry.desc}</span>
       </span>
       <span className="text-meta text-muted-foreground">{entry.meta}</span>
     </div>
