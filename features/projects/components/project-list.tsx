@@ -9,7 +9,7 @@ import type { ProjectRowData } from "../models/groups";
 
 interface ProjectListProps {
   entries: readonly ProjectRowData[];
-  /** Slugs whose live site has a preview — resolved on the server. */
+  /** Slugs to decode ahead of the hover, rows not shown yet included. Keep it stable. */
   withPreview: readonly string[];
 }
 
@@ -28,11 +28,8 @@ export function ProjectList({ entries, withPreview }: ProjectListProps) {
   const [preview, setPreview] = useState<ProjectRowData | null>(null);
   const finePointer = useFinePointer();
 
-  const previewable = useMemo(() => {
-    const live = new Set(withPreview);
-    return entries.filter((entry) => live.has(entry.slug)).map((entry) => entry.slug);
-  }, [entries, withPreview]);
-  const warmed = useWarmPreviews(previewable, finePointer);
+  const previewable = useMemo(() => new Set(withPreview), [withPreview]);
+  const warmed = useWarmPreviews(withPreview, finePointer);
 
   // `useSpring` ignores `MotionConfig`, so the trailing is switched off here.
   const reduceMotion = useReducedMotion();
@@ -84,7 +81,7 @@ export function ProjectList({ entries, withPreview }: ProjectListProps) {
             {/* The name is the backdrop: the image fades in on top of it. */}
             <div className="border-border-token bg-hover text-meta text-muted-foreground relative flex aspect-[16/10] w-72 -translate-x-1/2 items-center justify-center overflow-hidden rounded-lg border p-4 text-center">
               {preview.name}
-              {previewable.includes(preview.slug) ? (
+              {previewable.has(preview.slug) ? (
                 // The bytes come from `/api/preview/<slug>`, already proxied and
                 // cached for a week; `next/image` would only add a second
                 // indirection in front of it.

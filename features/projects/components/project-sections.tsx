@@ -13,7 +13,11 @@ export function ProjectSections({ groups, withPreview }: ProjectSectionsProps) {
       <h2 id={`h-${group.id}`} className="text-heading border-border-token border-b pb-1.5">
         {group.label}
       </h2>
-      <ProjectList entries={group.entries} withPreview={withPreview} />
+      <ProjectList
+        entries={group.entries}
+        // Each list warms its own previews, not the other section's.
+        withPreview={withPreview.filter((slug) => group.entries.some((row) => row.slug === slug))}
+      />
     </section>
   ));
 }
