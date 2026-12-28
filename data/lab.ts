@@ -46,8 +46,19 @@ export const labGroups: readonly LabGroupData[] = [
       fr: "Formations suivies en autonomie.",
       en: "Courses taken on my own.",
     },
-    // TODO: add the courses (title, provider, year, link).
-    items: [],
+    // TODO: add the other courses (title, provider, year, link).
+    items: [
+      {
+        id: "hello-github-actions",
+        name: "Hello GitHub Actions",
+        desc: {
+          fr: "Exercice GitHub Skills : un workflow qui commente chaque nouvelle pull request.",
+          en: "GitHub Skills exercise: a workflow that comments on every new pull request.",
+        },
+        meta: "2026",
+        href: "https://github.com/elysee15/skills-hello-github-actions",
+      },
+    ],
   },
   {
     id: "autres",
@@ -56,7 +67,17 @@ export const labGroups: readonly LabGroupData[] = [
       fr: "Open source, talks, side projects et expérimentations.",
       en: "Open source, talks, side projects and experiments.",
     },
-    // TODO: add the other work (name, description, year, link).
-    items: [],
+    items: [
+      {
+        id: "brvm-trader",
+        name: "BRVM Trader",
+        desc: {
+          fr: "Plugin Claude Code pour analyser les actions de la BRVM et se former à la bourse.",
+          en: "Claude Code plugin for analysing stocks on the BRVM, West Africa’s regional exchange, and learning to invest.",
+        },
+        meta: "2026",
+        href: "https://github.com/elysee15/financial-analyst",
+      },
+    ],
   },
 ];

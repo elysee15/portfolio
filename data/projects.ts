@@ -164,6 +164,17 @@ export const projects: readonly ProjectEntry[] = [
     href: "https://ovation-jade.vercel.app/",
   },
   {
+    slug: "life",
+    name: "Life",
+    kind: "personnel",
+    year: "2026",
+    stack: [],
+    desc: {
+      fr: "Application mobile pour suivre tâches, dettes, prêts et rappels, seul ou à plusieurs.",
+      en: "Mobile app to keep track of tasks, debts, loans and reminders, alone or with others.",
+    },
+  },
+  {
     slug: "lapige",
     name: "La Pige",
     kind: "personnel",
