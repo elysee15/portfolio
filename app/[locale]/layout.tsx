@@ -121,7 +121,6 @@ export default async function RootLayout({ children, params }: LayoutProps<"/[lo
         projets: nav("projets"),
         blog: nav("blog"),
         notes: nav("notes"),
-        lab: nav("lab"),
         contact: nav("contact"),
         cv: nav("cv"),
       },

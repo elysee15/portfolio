@@ -10,7 +10,6 @@
     "projets": "Projets",
     "blog": "Blog",
     "notes": "Notes",
-    "lab": "Lab",
     "contact": "Contact",
     "cv": "CV"
   },
@@ -113,7 +112,7 @@
     "showMore": "Afficher plus",
     "showLess": "Afficher moins",
     "filterLabel": "Filtrer les projets",
-    "labLink": "Projets personnels et freelance"
+    "allLink": "Tous les projets"
   },
   "Blog": {
     "title": "Blog",
@@ -125,16 +124,13 @@
   },
   "Projets": {
     "title": "Projets",
-    "description": "Études de cas : contexte, décisions, et ce qui a changé."
-  },
-  "Lab": {
-    "title": "Lab",
-    "toc": "Sommaire du Lab"
+    "description": "Tous mes projets, au travail ou à titre personnel."
   },
   "Cv": {
     "title": "CV",
     "experience": "Expérience",
     "education": "Formation",
+    "courses": "Cours suivis",
     "stack": "Stack",
     "download": "Télécharger le PDF",
     "print": "Imprimer"

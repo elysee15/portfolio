@@ -7,7 +7,7 @@ export interface ProjectsDictionary {
   company: string;
   personal: string;
   filterLabel: string;
-  labLink: string;
+  allLink: string;
 }
 
 /**
@@ -27,7 +27,7 @@ export interface ProjectRowData {
   external: boolean;
 }
 
-/** One tab of the « Projets » board: its label, its rows. */
+/** One tab of the home board, one section of `/projets`: its label, its rows. */
 export interface ProjectGroup {
   id: ProjectKind;
   label: string;
@@ -36,8 +36,8 @@ export interface ProjectGroup {
 
 export interface GroupOptions {
   locale: Locale;
-  /** Tab labels, already translated — `buildProjectGroups` never looks one up. */
-  words: ProjectsDictionary;
+  /** Group labels, already translated — `buildProjectGroups` never looks one up. */
+  words: Pick<ProjectsDictionary, "company" | "personal">;
   /**
    * Slugs that have an MDX case study under `content/projets/`. A row
    * points at `/projets/<slug>` only when its page exists — the rest fall back
@@ -47,10 +47,10 @@ export interface GroupOptions {
   caseStudies: readonly string[];
 }
 
-/** Tab order on the page — `projects` itself stays a flat, editable list. */
+/** Group order on the page — `projects` itself stays a flat, editable list. */
 const ORDER: readonly ProjectKind[] = ["entreprise", "personnel"];
 
-function labelOf(kind: ProjectKind, words: ProjectsDictionary): string {
+function labelOf(kind: ProjectKind, words: GroupOptions["words"]): string {
   return kind === "entreprise" ? words.company : words.personal;
 }
 
@@ -60,8 +60,8 @@ export function metaOf(entry: ProjectEntry): string | undefined {
 }
 
 /**
- * Splits the flat project list into the board's tabs. Empty groups are dropped:
- * a tab with no rows would advertise a hole rather than fill one.
+ * Splits the flat project list by kind. Empty groups are dropped: a title with
+ * no rows would advertise a hole rather than fill one.
  */
 export function buildProjectGroups(
   entries: readonly ProjectEntry[],

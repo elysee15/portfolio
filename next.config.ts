@@ -18,6 +18,9 @@ const nextConfig: NextConfig = {
     "/[locale]/projets/[slug]": ["./content/**/*.mdx"],
   },
   partialPrefetching: true,
+  async redirects() {
+    return [{ source: "/lab", destination: "/projets", permanent: true }];
+  },
   // Defense-in-depth for a static site: clickjacking, MIME sniffing, referrer
   // leakage and unused device APIs. No CSP here — Next inlines RSC flight data,
   // so a useful policy needs a nonce from the proxy.
