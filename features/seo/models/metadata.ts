@@ -7,9 +7,8 @@
  * that drifts from the real path is invisible in the browser and fatal to a
  * crawler.
  *
- * `localePrefix: "never"` (see `i18n/routing.ts`) means one URL serves both
- * languages, so there are no `alternates.languages` to emit — only `og:locale`,
- * which describes what the crawler is actually being served.
+ * Pages pass their path without a language prefix: the builder adds the one of
+ * `locale`, so the canonical is always the address being served.
  */
 
 import type { Metadata } from "next";
@@ -17,7 +16,7 @@ import type { Metadata } from "next";
 import type { Locale } from "@/i18n/routing";
 
 import { ogImage, type OgImageInput } from "./og-url";
-import { absoluteUrl } from "./site";
+import { pageUrl } from "./site";
 
 /** Human name of the site, reused as `og:site_name` and the title suffix. */
 export const siteName = "Elysée Bleu";
@@ -32,9 +31,11 @@ export interface PageMetadataInput {
   /** Page title, without the site name — the layout template appends it. */
   title: string;
   description?: string;
-  /** Route path as the visitor sees it, e.g. `/blog/mon-article`. */
+  /** Route path without the language prefix, e.g. `/blog/mon-article`. */
   path: string;
   locale: Locale;
+  /** The page shows an entry in another language than its own: kept out of the index. */
+  untranslated?: boolean;
   type?: "website" | "article" | "profile";
   /** ISO `YYYY-MM-DD`, articles only. */
   publishedTime?: string;
@@ -53,13 +54,14 @@ export function buildPageMetadata({
   description,
   path,
   locale,
+  untranslated = false,
   type = "website",
   publishedTime,
   modifiedTime,
   tags,
   images,
 }: PageMetadataInput): Metadata {
-  const url = absoluteUrl(path);
+  const url = pageUrl(path, locale);
   const ogImages = (images ?? [ogImage({ locale, alt: title })]).map((image) => ({
     url: image.url,
     alt: image.alt,
@@ -71,6 +73,7 @@ export function buildPageMetadata({
     title,
     description,
     alternates: { canonical: url },
+    ...(untranslated ? { robots: { index: false, follow: true } } : {}),
     openGraph: {
       type: type === "profile" ? "profile" : type,
       url,

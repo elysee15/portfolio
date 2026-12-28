@@ -19,7 +19,10 @@ const nextConfig: NextConfig = {
   },
   partialPrefetching: true,
   async redirects() {
-    return [{ source: "/lab", destination: "/projets", permanent: true }];
+    return [
+      { source: "/lab", destination: "/projets", permanent: true },
+      { source: "/en/lab", destination: "/en/projets", permanent: true },
+    ];
   },
   // Defense-in-depth for a static site: clickjacking, MIME sniffing, referrer
   // leakage and unused device APIs. No CSP here — Next inlines RSC flight data,

@@ -28,6 +28,7 @@ export async function generateMetadata({
     description: entry.meta.description || undefined,
     path: `/notes/${slug}`,
     locale,
+    untranslated: entry.meta.fallbackFrom !== null,
     type: "article",
     publishedTime: entry.meta.date,
     tags: entry.meta.tags,
@@ -48,12 +49,15 @@ export default async function NotePage({ params }: PageProps<"/[locale]/notes/[s
     <div className="container-page">
       <JsonLd
         data={buildGraph([
-          buildArticle(entry.meta, path),
-          buildBreadcrumbs([
-            { name: nav("home"), path: "/" },
-            { name: nav("notes"), path: "/notes" },
-            { name: entry.meta.title, path },
-          ]),
+          buildArticle(entry.meta, path, locale),
+          buildBreadcrumbs(
+            [
+              { name: nav("home"), path: "/" },
+              { name: nav("notes"), path: "/notes" },
+              { name: entry.meta.title, path },
+            ],
+            locale,
+          ),
         ])}
       />
       <div className="pt-10 pb-24 sm:pt-18">

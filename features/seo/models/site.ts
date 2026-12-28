@@ -15,6 +15,9 @@
  * than a plausible-looking wrong domain.
  */
 
+import { getPathname } from "@/i18n/navigation";
+import type { Locale } from "@/i18n/routing";
+
 function resolveOrigin(): string {
   const explicit = process.env.NEXT_PUBLIC_SITE_URL?.trim();
   if (explicit) return explicit.replace(/\/+$/, "");
@@ -40,4 +43,9 @@ export function siteOrigin(): URL {
 export function absoluteUrl(path: string): string {
   const normalized = path === "/" ? "/" : `/${path.replace(/^\/+|\/+$/g, "")}`;
   return `${siteUrl}${normalized}`;
+}
+
+/** Absolute URL of a page in one language. `path` never carries the prefix. */
+export function pageUrl(path: string, locale: Locale): string {
+  return absoluteUrl(getPathname({ href: path, locale }));
 }
