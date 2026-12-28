@@ -1,0 +1,124 @@
+---
+title: "Nos tests n'étaient pas lents"
+description: "Comment l'étape de tests de PAYNAH B2C est passée de 438 à 47 secondes en CI, sans retirer un seul test."
+date: 2026-12-28
+tags: ["tests", "vitest", "ci"]
+draft: true
+---
+
+En CI, les tests unitaires de PAYNAH B2C prenaient 438 secondes, en temps
+médian. Ils en prennent 47 depuis que Vitest ne reconstruit plus un
+environnement complet pour chaque fichier, et aucun test n'a été retiré.
+
+PAYNAH B2C est une application web grand public pour envoyer, recevoir et
+recharger de l'argent. En novembre 2026, sa suite comptait 428 fichiers et 3 069
+tests. Avant de changer quoi que ce soit, j'ai mesuré où passait le temps.
+
+## Le temps était ailleurs
+
+Vitest détaille la durée de chaque phase. Sur ma machine, la suite durait
+45,8 secondes, réparties sur plusieurs threads. En cumulant leur travail :
+
+| Phase | Temps cumulé |
+| --- | --- |
+| Imports | 161,7 s |
+| Environnement (jsdom) | 108,5 s |
+| Setup | 54,4 s |
+| **Tests** | **37,8 s** |
+
+Moins de 38 secondes de tests, pour environ 324 secondes de préparation.
+Optimiser les tests eux-mêmes n'aurait presque rien changé.
+
+Ce coût vient de l'isolation. Par défaut, Vitest donne à chaque fichier son
+propre environnement : un nouveau DOM, et tous les modules à réimporter. Avec
+428 fichiers, on paie 428 fois.
+
+## Couper l'isolation, et voir ce qui casse
+
+L'option tient en une ligne :
+
+```ts title="vitest.config.ts"
+export default defineConfig({
+  test: {
+    isolate: false,
+    sequence: { shuffle: true },
+  },
+});
+```
+
+La suite est tombée à 6,8 secondes. Et 75 tests ont échoué, dans 20 fichiers.
+
+Au deuxième lancement, ce n'étaient plus les mêmes fichiers. C'était l'indice
+utile : ces tests n'étaient pas faux, ils dépendaient de l'ordre d'exécution. Un
+fichier modifiait un état partagé, et un autre en payait le prix plus tard.
+
+L'isolation ne corrigeait pas ces fuites, elle les cachait. Pas complètement,
+d'ailleurs : en mélangeant l'ordre avec l'isolation active, deux tests
+échouaient déjà.
+
+## Corriger les fuites, pas les symptômes
+
+Je me suis fixé une règle : ni nouvelle tentative automatique, ni délai
+rallongé, ni test ignoré. Un test qui passe au deuxième essai a un bug, et il
+faut le trouver.
+
+La première partie du travail est commune à tous les fichiers. Avant chacun
+d'eux, les modules de l'application sont réévalués, pour que les caches et les
+singletons repartent de zéro. Après chacun d'eux, on restaure les mocks, les
+variables globales, les timers, le stockage, les cookies et l'URL. Les
+dépendances de `node_modules`, elles, restent en mémoire : c'est là que se
+trouve le gain.
+
+La seconde partie se fait fichier par fichier. Le cas le plus courant était une
+écriture directe sur un objet global :
+
+```ts
+// Reste en place pour tous les fichiers suivants.
+Object.defineProperty(navigator, "onLine", { value: false });
+
+// Annulé par vi.restoreAllMocks().
+vi.spyOn(navigator, "onLine", "get").mockReturnValue(false);
+```
+
+La fuite la plus instructive venait d'un nettoyage. Un utilitaire effaçait les
+faux timers en attente avec `vi.clearAllTimers()`, ce qui semble propre. Mais une
+popup de Base UI attendait l'un de ces timers. Comme il ne se déclenchait jamais,
+elle restait bloquée pour les fichiers suivants. Il fallait exécuter les timers
+en attente avec `vi.runOnlyPendingTimers()`, pas les supprimer.
+
+## Prouver que c'est stable
+
+Une suite verte une fois ne prouve rien quand le problème dépend de l'ordre. J'ai
+donc lancé la suite sur 42 ordres aléatoires différents, tous verts, avec les
+mêmes tests qu'avant.
+
+L'ordre reste aléatoire à chaque lancement. Si une nouvelle fuite apparaît, la
+graine affichée par Vitest permet de rejouer le même tirage. Les règles de
+nettoyage sont écrites dans le dépôt, à côté des autres conventions.
+
+## Le résultat
+
+| Étape de tests en CI | Temps médian |
+| --- | --- |
+| Avant | 438 s |
+| Sans isolation | 47 s |
+| Avec trois lots en parallèle | environ 25 s |
+
+Le découpage en trois lots est venu ensuite, et la dernière ligne donne le temps
+du lot le plus lent. Dans cet ordre, il a complété la correction. Fait en
+premier, il aurait seulement réparti le gaspillage sur trois machines.
+
+Le reste de la CI a suivi la même méthode : mesurer, puis changer une chose à la
+fois. Le lint est passé de 214 à 10 secondes en remplaçant ESLint par Oxlint. Les
+règles Tailwind n'ont pas survécu, car à elles seules elles faisaient passer
+Oxlint de 2,8 à 27 secondes en local. La vérification des types utilise
+TypeScript 7, et l'installation passe par Bun.
+
+## Ce que ça coûte
+
+Sans isolation, chaque test doit nettoyer derrière lui. Un développeur qui
+écrit `window.x = ...` peut casser un fichier qu'il n'a jamais ouvert. L'ordre
+aléatoire finit par le révéler, mais pas forcément du premier coup.
+
+Pour une petite suite, je garderais l'isolation. Ici, elle coûtait plus de huit
+fois le temps des tests eux-mêmes, et elle cachait de vrais bugs.
