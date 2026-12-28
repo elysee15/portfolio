@@ -50,7 +50,7 @@
   --color-hover: var(--hover);
   --color-ice: var(--ice);
 
-  /* DESIGN.md: 4px kbd/focus, 6px cards, 8px palette & project preview. */
+  /* 4px kbd/focus, 6px cards, 8px palette & project preview. */
   --radius-sm: 0.25rem;
   /* Below the scale on purpose: the contribution cell is ~9px wide at most,
      and a 4px radius on it reads as a dot. `rounded-xs`, `gap-cell`. */
@@ -90,7 +90,7 @@
 }
 
 /* Duration utilities. Tailwind's `duration-*` reads the `--transition-duration-*`
-   namespace, so the DESIGN.md names are aliased onto it. Deliberately NOT
+   namespace, so our token names are aliased onto it. Deliberately NOT
    `inline`: the utilities must emit `var(…)` so the reduced-motion override of
    `--duration-*` in `:root` below still zeroes them. */
 @theme {
@@ -144,7 +144,7 @@
 }
 
 :root {
-  /* DESIGN.md scale — one warm gray, plus a white-blue for drawn marks. */
+  /* One warm gray, plus a white-blue for drawn marks. */
   --bg: #fafaf9;
   --fg: #171716;
   --muted: #6b6b67;
@@ -175,7 +175,7 @@
 
   --radius: 0.5rem;
 
-  /* DESIGN.md motion tokens. */
+  /* Motion tokens. */
   --duration-fast: 150ms;
   --duration-base: 200ms;
   --duration-slow: 300ms;
@@ -218,7 +218,7 @@
     color: var(--bg);
   }
 
-  /* DESIGN.md: focus is :focus-visible only. */
+  /* Focus is :focus-visible only. */
   :focus-visible {
     outline: 2px solid var(--fg);
     outline-offset: 3px;

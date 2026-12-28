@@ -7,7 +7,7 @@ interface TextLinkProps extends React.ComponentPropsWithoutRef<"a"> {
 
 /**
  * The one link style on the site: 1px underline in `--subtle` at 3px offset,
- * thickening to `--fg` at 4px on hover (DESIGN.md § Links and focus).
+ * thickening to `--fg` at 4px on hover.
  *
  * Exported on its own for the handful of controls that read as links but are
  * buttons — a `<button>` that opens the game can't be an `<a>`.

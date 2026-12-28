@@ -1,6 +1,6 @@
 /**
  * Where to reach me — the single source for the footer, `/contact` and `/cv`.
- * Editorial data, not configuration: DESIGN.md § Content keeps it in `data/`.
+ * Editorial data, not configuration, so it lives in `data/`.
  */
 
 export interface ContactChannel {

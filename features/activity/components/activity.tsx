@@ -10,7 +10,7 @@ import { formatInteger } from "@/lib/number";
 
 /**
  * Home « Activité » section: the trailing year of GitHub contributions, drawn
- * in `--ice` opacity steps (DESIGN.md § Other features). Server Component —
+ * in `--ice` opacity steps. Server Component —
  * the fetch, the phrasing and the grid maths all happen here, and only
  * `ContributionGrid`, whose readout follows the pointer, is a client island.
  *

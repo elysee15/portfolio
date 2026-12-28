@@ -30,7 +30,7 @@ function previewSrc(slug: string): string {
 /** Rows shown before « Afficher plus ». */
 const SHOWN = 6;
 
-/** The preview card trails the cursor — DESIGN.md § Motion, spring, not easing. */
+/** The preview card trails the cursor on a spring, not an easing. */
 const FOLLOW = { visualDuration: 0.25, bounce: 0 } as const;
 /** Enough to clear the pointer without the card covering the row it describes. */
 const OFFSET_Y = 28;
@@ -309,7 +309,7 @@ function useWarmPreviews(slugs: readonly string[], enabled: boolean): ReadonlySe
 }
 
 /**
- * The cursor preview is for a mouse on a wide screen only (DESIGN.md § Motion):
+ * The cursor preview is for a mouse on a wide screen only:
  * on a touch screen it would follow a tap it cannot track, and under `lg` the
  * card would cover the list it describes. `false` until mounted, so the server
  * HTML and the first client render agree.

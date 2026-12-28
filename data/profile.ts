@@ -1,6 +1,6 @@
 /**
  * Structured content for the home intro. Editorial copy lives here rather than
- * in the components so DESIGN.md § Content holds: data in `data/`. Prose is
+ * in the components. Prose is
  * `Localized`; the components read `[locale]` and pick nothing themselves.
  */
 

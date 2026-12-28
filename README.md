@@ -1,8 +1,7 @@
 # Portfolio — elyseebleu
 
 Monochrome editorial portfolio. Next.js 16 App Router, React 19, Tailwind v4, shadcn on
-Base UI. [DESIGN.md](./DESIGN.md) is the normative design system; [AGENTS.md](./AGENTS.md)
-holds the architecture and working rules.
+Base UI. [AGENTS.md](./AGENTS.md) holds the agent instructions.
 
 ## Getting started
 
@@ -61,8 +60,7 @@ directives — live in `app/[locale]/layout.tsx`.
 
 `/sitemap.xml` and `/robots.txt` are generated from the content loader, so a new `.mdx`
 file is listed the moment it is published. There is one URL per page and no `alternates`:
-under `localePrefix: "never"` a single address serves both languages (see DESIGN.md §
-Routes).
+under `localePrefix: "never"` a single address serves both languages.
 
 Social cards are rendered by `/og.png`, a route handler on `next/og`. It does **not** use
 Next's per-segment `opengraph-image` convention: that would advertise
@@ -134,7 +132,7 @@ record the new licence and source URL here at the same time.
 
 ## Dependencies
 
-Closed list (DESIGN.md § Dependencies); every addition is justified here.
+Every addition is justified here.
 
 | Package | Why |
 |---|---|

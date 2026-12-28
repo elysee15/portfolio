@@ -20,7 +20,7 @@ export interface ExperienceSegment {
 /**
  * One row of the board, resolved to the active language and already formatted.
  * The island receives only this — plain strings, no `Intl` and no locale lookup
- * repeated in the browser (file-organization.md § Component files).
+ * repeated in the browser.
  */
 export interface ExperienceRow {
   id: string;

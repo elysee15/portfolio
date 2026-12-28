@@ -3,7 +3,7 @@ import { matches } from "@/lib/text";
 /**
  * Everything the ⌘K palette can reach, flattened on the server. The island
  * receives plain strings: no locale lookup, no filesystem, nothing to derive in
- * the browser (file-organization.md § Component files).
+ * the browser.
  *
  * Group and route names are translated, so the caller hands in a lookup instead
  * of this module spelling them out. Entry titles come from the content itself
