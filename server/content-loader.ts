@@ -180,9 +180,6 @@ function asFallback<C extends CollectionName>(entry: Entry<C>, requested: Locale
  * Every slug of a collection, across every locale. The union is deliberate:
  * a page must exist in both languages even when only one translation is
  * written, because the untranslated one falls back rather than 404s.
- *
- * Throws rather than returning `[]`: `cacheComponents` rejects an empty
- * `generateStaticParams`, and its own error doesn't say which directory is empty.
  */
 export async function getSlugs(collection: CollectionName): Promise<readonly string[]> {
   "use cache";
@@ -199,13 +196,6 @@ export async function getSlugs(collection: CollectionName): Promise<readonly str
       const seen = bySlug.get(meta.slug);
       if (!seen || seen.locale !== routing.defaultLocale) bySlug.set(meta.slug, meta);
     }
-  }
-
-  if (bySlug.size === 0) {
-    throw new Error(
-      `content/*/${collection}/ ne contient aucun fichier .mdx publié — ` +
-        "generateStaticParams doit renvoyer au moins un paramètre (cacheComponents).",
-    );
   }
 
   return [...bySlug.values()].sort(sortFor(collection)).map((meta) => meta.slug);

@@ -12,7 +12,8 @@ import { ogImage } from "@/features/seo/models/og-url";
 
 export async function generateStaticParams() {
   const slugs = await getSlugs("projets");
-  return slugs.map((slug) => ({ slug }));
+  // `cacheComponents` rejects an empty list. The placeholder is no valid slug, so it 404s.
+  return slugs.length > 0 ? slugs.map((slug) => ({ slug })) : [{ slug: "__placeholder__" }];
 }
 
 export async function generateMetadata({
