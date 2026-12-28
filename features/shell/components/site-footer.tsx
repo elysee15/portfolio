@@ -1,7 +1,9 @@
+import { useTranslations } from "next-intl";
+
 import { AbidjanClock } from "./abidjan-clock";
-import { CopyEmail } from "./copy-email";
 import { MusicPlayer } from "./music-player";
 import { PaletteTrigger } from "./palette-trigger";
+import { CopyEmail } from "@/components/copy-email";
 import { TextLink } from "@/components/ui/text-link";
 import { footerChannels } from "@/data/contact";
 import type { PaletteEntry } from "../models/palette-entries";
@@ -16,6 +18,8 @@ interface SiteFooterProps {
  * Component — only the clock, the copy button and the palette are islands.
  */
 export function SiteFooter({ paletteEntries }: SiteFooterProps) {
+  const t = useTranslations("Footer");
+
   return (
     <div className="container-page">
       <footer
@@ -40,7 +44,7 @@ export function SiteFooter({ paletteEntries }: SiteFooterProps) {
             </li>
           ))}
           <li>
-            <CopyEmail />
+            <CopyEmail label={t("email")} />
           </li>
         </ul>
 

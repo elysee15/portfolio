@@ -56,8 +56,8 @@ const PAGES: readonly { href: string; key: PalettePage }[] = [
   { href: "/", key: "home" },
   { href: "/projets", key: "projets" },
   { href: "/blog", key: "blog" },
-  { href: "/contact", key: "contact" },
   { href: "/cv", key: "cv" },
+  { href: "/contact", key: "contact" },
 ];
 
 const COLLECTIONS: readonly {

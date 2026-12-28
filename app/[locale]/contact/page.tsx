@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { getLocale, getTranslations } from "next-intl/server";
 
-import { ContactForm } from "@/features/contact/components/contact-form";
+import { ContactChannels } from "@/features/contact/components/contact-channels";
 import { buildPageMetadata } from "@/features/seo/models/metadata";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -27,7 +27,7 @@ export default async function ContactPage() {
             <p>{t("description")}</p>
           </header>
 
-          <ContactForm />
+          <ContactChannels />
         </main>
       </div>
     </div>
