@@ -10,9 +10,10 @@ En CI, les tests unitaires de PAYNAH B2C prenaient 438 secondes, en temps
 médian. Ils en prennent 47 depuis que Vitest ne reconstruit plus un
 environnement complet pour chaque fichier, et aucun test n'a été retiré.
 
-[PAYNAH B2C](/projets/paynah-b2c) est une application web grand public pour envoyer, recevoir et
-recharger de l'argent. En novembre 2026, sa suite comptait 428 fichiers et 3 069
-tests. Avant de changer quoi que ce soit, j'ai mesuré où passait le temps.
+[PAYNAH B2C](/projets/paynah-b2c) est une application web grand public pour
+envoyer, recevoir et recharger de l'argent. En novembre 2026, sa suite comptait
+428 fichiers et 3 069 tests. Avant de changer quoi que ce soit, j'ai mesuré où
+passait le temps.
 
 ## Le temps était ailleurs
 
@@ -48,15 +49,14 @@ export default defineConfig({
 
 La suite est tombée à 6,8 secondes. Et 75 tests ont échoué, dans 20 fichiers.
 
-Au deuxième lancement, ce n'étaient plus les mêmes fichiers. C'était l'indice
-utile : ces tests n'étaient pas faux, ils dépendaient de l'ordre d'exécution. Un
-fichier modifiait un état partagé, et un autre en payait le prix plus tard.
+Au deuxième lancement, ce n'étaient plus les mêmes fichiers. Ces tests
+dépendaient donc de l'ordre d'exécution. Un fichier modifiait un état partagé,
+et un autre en payait le prix plus tard.
 
-L'isolation ne corrigeait pas ces fuites, elle les cachait. Pas complètement,
-d'ailleurs : en mélangeant l'ordre avec l'isolation active, deux tests
-échouaient déjà.
+L'isolation cachait ces fuites, et encore, pas complètement : en mélangeant
+l'ordre avec l'isolation active, deux tests échouaient déjà.
 
-## Corriger les fuites, pas les symptômes
+## Corriger les fuites
 
 Je me suis fixé une règle : ni nouvelle tentative automatique, ni délai
 rallongé, ni test ignoré. Un test qui passe au deuxième essai a un bug, et il

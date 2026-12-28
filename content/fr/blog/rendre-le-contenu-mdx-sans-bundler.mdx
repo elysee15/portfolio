@@ -16,7 +16,7 @@ JSON, l'intégration officielle `@next/mdx` n'est plus une option.
 options ne quittent jamais JavaScript, donc `rehype-pretty-code` et
 `rehype-autolink-headings` fonctionnent tels quels. En échange, un fichier
 `.mdx` n'est plus un module : c'est une chaîne lue par le [loader](/blog), et
-l'éditer ne déclenche pas de rebuild — un rafraîchissement suffit.
+l'éditer ne déclenche pas de rebuild : un rafraîchissement suffit.
 
 ```ts title="features/content/models/mdx-options.ts"
 export const mdxOptions = {
@@ -25,8 +25,6 @@ export const mdxOptions = {
   rehypePlugins: [[rehypePrettyCode, prettyCode], rehypeSlug],
 };
 ```
-
-> La contrainte n'est pas le rendu, c'est la frontière entre JavaScript et Rust.
 
 <Callout variant="note">
   Les expressions `{…}` sont retirées silencieusement depuis next-mdx-remote 6,
@@ -37,4 +35,4 @@ export const mdxOptions = {
 
 - Une dépendance de plus, justifiée dans le README.
 - Un cache explicite : chaque lecture de fichier vit dans un scope `use cache`.
-- Aucune typage automatique des fichiers — d'où les schémas de frontmatter.
+- Aucun typage automatique des fichiers, d'où les schémas de frontmatter.
