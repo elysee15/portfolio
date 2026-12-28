@@ -93,7 +93,7 @@ export const projects: readonly ProjectEntry[] = [
     kind: "entreprise",
     company: "VEONE",
     stack: [],
-    desc: { fr: "Évolutions de la plateforme VOD.", en: "Improvements to the VOD platform." },
+    desc: { fr: "Évolutions de la plateforme VOD.", en: "Changes to the VOD platform." },
     href: "https://www.nci.ci/",
   },
   {
@@ -138,7 +138,7 @@ export const projects: readonly ProjectEntry[] = [
     stack: [],
     desc: {
       fr: "Chatbot d’Orange CI, développé avec Smartly pour réduire les passages en agence.",
-      en: "Orange CI’s chatbot, developed with Smartly to reduce in-store visits.",
+      en: "Orange CI’s chatbot, developed with Smartly to reduce store visits.",
     },
   },
   {
@@ -165,7 +165,7 @@ export const projects: readonly ProjectEntry[] = [
     stack: [],
     desc: {
       fr: "Maintenance et fonctionnalités sur l’admin.",
-      en: "Maintenance and features on the admin.",
+      en: "Maintenance and features for the admin platform.",
     },
     href: "https://www.iddataweb.com/",
   },
@@ -212,7 +212,7 @@ export const projects: readonly ProjectEntry[] = [
     stack: [],
     desc: {
       fr: "Galerie d’œuvres, une page par pièce.",
-      en: "Gallery of artworks, one page per piece.",
+      en: "Gallery of artworks, one page per artwork.",
     },
     href: "https://art-gallery-nu-eight.vercel.app/",
   },
