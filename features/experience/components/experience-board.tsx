@@ -15,7 +15,7 @@ interface ExperienceBoardProps {
  * Timeline and disclosure rows in one island: hovering a row fills its segment,
  * so the two halves share a single piece of state. Base UI drives the open
  * state and the ARIA wiring; every animation is a CSS transition on the
- * DESIGN.md tokens, so § Motion keeps this off Motion.
+ * design tokens, so this needs no Motion.
  */
 export function ExperienceBoard({ entries, segments }: ExperienceBoardProps) {
   const [activeId, setActiveId] = useState<string | null>(null);
@@ -53,7 +53,7 @@ export function ExperienceBoard({ entries, segments }: ExperienceBoardProps) {
         {entries.map((entry) => (
           <Accordion.Item key={entry.id} value={entry.id} className="border-border-token border-t">
             <Accordion.Header>
-              {/* DESIGN.md § Motion, Lists: the hovered row keeps its weight,
+              {/* The hovered row keeps its weight,
                   the others drop to 50%. Opacity only — no tinted block.
                   Focus tracks the fill too, so the keyboard path matches. */}
               <Accordion.Trigger

@@ -2,7 +2,7 @@ import type { OxlintConfig } from "oxlint";
 
 type Pattern = { regex: string; message: string };
 
-// Architecture boundaries, explained in .claude/rules/file-organization.md.
+// Architecture boundaries.
 // A later override REPLACES a rule's options, so each group of files carries its
 // full list of restrictions, and the narrower groups come last.
 const NO_APP = {
@@ -53,7 +53,7 @@ const config: OxlintConfig = {
     "react/set-state-in-effect": "error",
     "typescript/no-explicit-any": "error",
     // Deliberate: styled elements carry an ARIA role, and the activity grid and the
-    // snake board are single keyboard tab stops (DESIGN.md).
+    // snake board are single keyboard tab stops.
     "jsx-a11y/prefer-tag-over-role": "off",
     "jsx-a11y/no-noninteractive-tabindex": "off",
     "jsx-a11y/no-noninteractive-element-interactions": "off",

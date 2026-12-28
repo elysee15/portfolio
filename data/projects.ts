@@ -1,7 +1,6 @@
 /**
  * Every project shipped, listed flat for the home « Projets » section.
- * Editorial copy lives here rather than in the components — DESIGN.md § Content:
- * data in `data/`.
+ * Editorial copy lives here rather than in the components.
  *
  * Nothing here is a `Date` or a class: the section renders inside a `use cache`
  * tree and cached values must stay serializable.
@@ -235,7 +234,7 @@ export const projects: readonly ProjectEntry[] = [
   },
 ];
 
-/** Below the list — the rest of the work lives on `/lab` (DESIGN.md § Routes). */
+/** Below the list — the rest of the work lives on `/lab`. */
 export const projectsLink = { href: "/lab" };
 
 // TODO: the stacks of the personal projects, the freelance work and the courses.

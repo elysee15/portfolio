@@ -6,7 +6,7 @@ import { defineConfig } from "vitest/config";
 /**
  * Unit tests for the client islands and the derivations behind them. Server
  * Components, the MDX loader and the routes are covered by Playwright
- * (DESIGN.md § Quality) — jsdom cannot run them.
+ * — jsdom cannot run them.
  */
 export default defineConfig({
   plugins: [react()],

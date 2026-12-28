@@ -10,7 +10,7 @@ interface GridMonthsProps {
 /**
  * The month row above the contribution grid — shared by the graph and the
  * game, which draw the same 53 columns. Hidden below `sm`, where a 6px column
- * runs « sept » into « oct » (DESIGN.md § Other features).
+ * runs « sept » into « oct ».
  */
 export function GridMonths({ months, ids }: GridMonthsProps) {
   return (

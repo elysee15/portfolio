@@ -1,7 +1,6 @@
 /**
  * Professional history for the home « Expérience » section. Editorial copy
- * lives here rather than in the components — DESIGN.md § Content: data in
- * `data/`.
+ * lives here rather than in the components.
  *
  * Months are `YYYY-MM` strings, not `Date`: the section renders inside a
  * `use cache` tree and cached values must stay serializable. Prose is

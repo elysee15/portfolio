@@ -10,7 +10,7 @@ interface BioTabsProps {
   variants: readonly BioVariantRow[];
 }
 
-/** DESIGN.md § Motion, spring for heights. */
+/** Heights animate with a spring. */
 const HEIGHT = { type: "spring", visualDuration: 0.25, bounce: 0 } as const;
 
 export function BioTabs({ variants }: BioTabsProps) {

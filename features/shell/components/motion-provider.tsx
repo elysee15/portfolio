@@ -8,7 +8,7 @@ interface MotionProviderProps {
 }
 
 /**
- * DESIGN.md § Motion: reduced motion is handled once, for the whole tree.
+ * Reduced motion is handled once, for the whole tree.
  * Components never re-implement it.
  */
 export function MotionProvider({ children }: MotionProviderProps) {

@@ -13,7 +13,7 @@ interface PostListProps {
 
 /**
  * Chronological list of entries. Server Component, zero JS: the "focus the
- * hovered row" effect of DESIGN.md § Motion is `:has(:hover)` in CSS.
+ * hovered row" effect is `:has(:hover)` in CSS.
  */
 export async function PostList({ posts, basePath }: PostListProps) {
   const t = await getTranslations("Content");

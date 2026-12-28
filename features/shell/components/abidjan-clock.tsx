@@ -7,7 +7,7 @@ import { contact } from "@/data/contact";
 
 /**
  * The hour in Abidjan, refreshed on the minute boundary rather than every
- * second — DESIGN.md § Motion: the clock does not animate, it just changes.
+ * second: the clock does not animate, it just changes.
  *
  * Renders empty on the server: the visitor's clock is not the server's, and a
  * mismatch would be a hydration error for a decorative line.

@@ -1,23 +1,6 @@
 # AGENTS.md — Portfolio elyseebleu
 
 Next.js 16 (App Router, React 19, strict TS, Tailwind 4, shadcn on Base UI). Monochrome editorial portfolio, FR / EN.
-Single source of agent instructions; the why: `docs/decisions/`. **Before any UI work, read `DESIGN.md`** (normative).
-
-```
-app/                 routes only: page, layout, metadata, route handlers; they compose features
-features/<f>/        components/ models/ server/ (create a layer when needed) — one feature = one folder
-  activity/          GitHub graph and the snake game     content/   article, lists, MDX elements
-  contact/ cv/       contact form · print button         experience/ profile/ projects/   home sections
-  seo/               metadata, JSON-LD, social cards     shell/     header, footer, palette, player, providers
-components/ui/       context-free primitives (shadcn lands here)
-models/content/      content entity shared by 2+ features: types, schemas, collections, format
-server/              shared server-only code: the MDX loader
-data/                editorial data the author edits, typed `Localized`
-content/<locale>/    MDX entries: blog, notes, projets
-i18n/                locale config and message files
-lib/                 entity-free utilities (date, number, text, sound, fonts, cn)
-tests/               Vitest unit tests
-```
 
 ## Commands
 
@@ -33,32 +16,48 @@ Bun is the package manager and script runner; Next.js serves the app, never `Bun
   pre-push runs typecheck and tests. Never bypass them with `--no-verify`.
 - Bun loads `.env` automatically: don't add `dotenv`. E2E is Playwright.
 
-## Core rules (details on demand)
+## Rules
 
-- A feature never imports another; nothing imports from `app/`. Relative paths inside a feature, `@/` elsewhere.
-  Layers, where code goes, new feature, promotion: `.claude/rules/file-organization.md`. **Read before creating a file.**
-- Styling, typography, shadcn, content, languages: `docs/agents/conventions.md`. **Read before writing UI or copy.**
-- Server Components by default; client islands only where `DESIGN.md` lists one, fed plain serialized props.
-- Never hardcode a color, radius or duration: tokens live in `app/globals.css`. `--destructive` and `--ice` are the only non-grays.
-- UI labels are keys in `i18n/messages/<locale>.json`, never a string in a component. Add every key to both locales.
-- `server/content-loader.ts` is the only module touching the filesystem; every read sits in a `use cache` scope
-  (except `entryExists`, called by `proxy.ts`, where it is unavailable).
-- Language: **English** for code, comments, commits and `docs/agents/`; **French** for `docs/decisions/`.
+A rule is written here only when neither the code nor the lint can show it.
 
-## Security
+Content
 
-- Validate every input at its boundary (URL params, frontmatter, remote responses). Secrets stay in `server/` layers,
-  which start with `import "server-only"`.
+1. Invent nothing: every published fact, figure or result comes from the author.
+2. Use the terms of `GLOSSARY.md`.
+3. Every UI label, project and career entry exists in French and English. Only writings and case studies may wait for
+   their translation.
+4. Never document a feature that does not exist.
 
-## Dependencies
+Design
 
-Closed list (`DESIGN.md` § Dependencies). Never add or remove one without an explicit human request; justify it in
-`README.md`. Prefer a token or a few lines of CSS over a package.
+5. Grays only. `--ice` is for charts, `--destructive` for errors.
+6. Colors, sizes, radii and durations come from `app/globals.css`.
+7. No shadow, no gradient, no decorative icon.
+8. Animate in CSS first; use Motion only for what CSS cannot do. Always respect `prefers-reduced-motion`.
+9. Everything works from the keyboard, with a visible focus and accessible labels.
 
-## Definition of Done
+Code
 
-Layers respected · non-trivial logic in models/ with a test · accessible (roles, labels, keyboard, reduced motion) ·
-both locales filled · `DESIGN.md` followed · `bun run check` green · `bun run build` OK.
+10. Server Components by default. A client component receives only plain, already translated data.
+11. Code is born in its feature and is shared only once a second feature needs it.
+12. Validate all external data. Secrets stay in `server-only` code.
+13. Never add or remove a dependency without an explicit request from the author.
+
+Code, comments, commits and agent docs are in English; `GLOSSARY.md` and `docs/adr/` are in French.
+
+## Agent skills
+
+### Issue tracker
+
+Issues and specs live in GitHub Issues (`gh` CLI). See `docs/agents/issue-tracker.md`.
+
+### Triage labels
+
+The five default triage labels. See `docs/agents/triage-labels.md`.
+
+### Domain docs
+
+Single-context: `GLOSSARY.md` and `docs/adr/` at the repo root. See `docs/agents/domain.md`.
 
 <!-- BEGIN:nextjs-agent-rules -->
 
