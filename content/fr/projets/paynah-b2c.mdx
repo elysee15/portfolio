@@ -1,0 +1,115 @@
+---
+title: "PAYNAH B2C"
+description: "Une seule règle pour l'issue des paiements et un seul contrôleur pour les parcours à étapes, dans une application web grand public."
+date: 2026-12-28
+role: "Développeur Frontend senior"
+year: 2026
+stack: ["Next.js", "React", "TypeScript", "TanStack Query", "Motion", "Vitest", "Playwright"]
+tags: ["paiement", "architecture"]
+draft: false
+---
+
+PAYNAH B2C est une application web grand public pour envoyer, recevoir et
+recharger de l'argent. Cette étude raconte deux décisions : à quel moment
+annoncer qu'un paiement est terminé, et comment faire se comporter de la même
+façon tous les parcours à étapes.
+
+## Contexte
+
+J'ai rejoint une application existante en février 2026 et j'en suis le principal
+contributeur frontend. Connexion, cartes, bénéficiaires et transferts avaient
+déjà leurs écrans.
+
+Au fil des mois, chaque parcours avait reçu sa propre logique : son suivi de
+paiement, ses fenêtres de résultat, sa gestion des étapes. Pris un par un, ils
+fonctionnaient. Mis côte à côte, ils ne répondaient pas la même chose à la même
+situation.
+
+## Quand un paiement est-il terminé ?
+
+Quand on paie un service, le serveur ne connaît pas toujours l'issue tout de
+suite. L'application reçoit un premier statut, puis attend la suite. Que
+montrer entre les deux ?
+
+Les parcours d'achat avaient chacun leur réponse. Celui du péage, par exemple,
+affichait « en attente » même quand le paiement venait d'être approuvé ou rejeté.
+
+J'ai fixé une règle unique :
+
+| Ce que dit le serveur | Ce que voit l'utilisateur |
+| --- | --- |
+| Approuvé | Paiement réussi |
+| Rejeté ou remboursé | Paiement échoué, fonds remboursés |
+| Tout le reste, y compris un statut inconnu | Paiement en attente |
+
+La dernière ligne est la plus importante. Annoncer un échec alors que l'argent
+peut encore partir pousse à payer une deuxième fois. Dans le doute, l'application
+dit donc qu'elle ne sait pas encore.
+
+Ce choix a un prix : quand le serveur tarde, l'utilisateur reste devant une
+fenêtre d'attente. Au bout de cinq minutes, elle cesse de s'animer et annonce
+qu'une notification suivra. J'ai préféré cette attente à une réponse fausse.
+
+La même prudence vaut pour les messages. L'application n'écrit « votre compte n'a
+pas été débité » que si le paiement a été refusé d'emblée. Après une coupure
+réseau, elle dit que le paiement n'est pas confirmé.
+
+### Un seul endroit pour la règle
+
+La règle vit dans un hook partagé, qui envoie le paiement, suit son issue et
+bloque le double envoi. Ce dernier point demande un verrou immédiat : un bouton
+désactivé ne l'est qu'au rendu suivant, et un double clic peut passer avant.
+
+Les cartes cadeaux, le péage, le crédit téléphonique et les forfaits l'utilisent.
+Chaque parcours ne garde que ce qui lui est propre : ses champs, ses textes et ses
+paramètres de paiement.
+
+La migration a aussi révélé un défaut dans les forfaits. Changer d'opérateur ne
+vidait pas l'option déjà choisie, et le paiement pouvait partir avec celle de
+l'opérateur précédent. Désormais, l'option est effacée.
+
+## Un seul contrôleur pour les étapes
+
+Se connecter, s'inscrire et changer de code personnel sont trois parcours à
+étapes. Chacun gérait à sa manière l'étape affichée, l'URL et le bouton Retour.
+
+La connexion passait par trois routes. Elle tient maintenant sur une seule : on
+change d'étape sans aller-retour avec le serveur, et le bouton Retour du
+navigateur remonte d'une étape. J'ai ensuite extrait ce comportement dans un
+contrôleur commun, que les trois parcours utilisent.
+
+La question difficile était celle-ci : que veut dire une URL qui n'indique aucune
+étape ? Il y a deux façons d'y arriver, et elles n'appellent pas la même réponse.
+
+- **On arrive de l'extérieur**, par un favori ou un onglet rouvert. On veut
+  reprendre là où on s'était arrêté.
+- **On a fait Retour** jusqu'au début. On veut voir la première étape.
+
+L'URL seule ne permet pas de trancher. J'ai donc séparé les rôles : le serveur
+sait jusqu'où l'utilisateur est allé, et l'URL ne fait que refléter l'étape
+affichée. À l'arrivée, l'application reprend l'étape atteinte et complète
+l'adresse. Une fois dans le parcours, une adresse sans étape désigne la première.
+
+Au passage, un code à usage unique expiré ne fait plus perdre le numéro de
+téléphone déjà saisi.
+
+## Des composants animés communs
+
+Ces parcours reposent sur une bibliothèque de composants animés que j'ai
+construite en grande partie : champs, saisie de code, panneaux, étapes, cartes.
+Les durées et les ressorts sont définis dans un seul fichier. Quand le système
+demande de réduire les animations, le composant arrive directement à son état
+final.
+
+## Résultat
+
+- Quatre parcours d'achat suivent la même règle de paiement.
+- Trois parcours à étapes partagent le même contrôleur.
+- Les deux décisions sont écrites dans le dépôt, avec leurs raisons et leurs
+  conséquences.
+
+L'effet sur les utilisateurs n'a pas été mesuré : je n'ai pas de chiffre sur les
+paiements en double évités ni sur les connexions abandonnées.
+
+J'ai aussi refait la CI du projet. Cette partie a son propre texte :
+[Nos tests n'étaient pas lents](/blog/nos-tests-n-etaient-pas-lents).

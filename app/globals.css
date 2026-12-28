@@ -1,6 +1,7 @@
 @import "tailwindcss";
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
+@plugin "@tailwindcss/typography";
 @plugin "../lib/iconify.ts";
 
 @custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
@@ -141,6 +142,25 @@
   font-size: 0.875rem;
   line-height: 1.4;
   font-variant-numeric: tabular-nums;
+}
+
+/* Typography plugin colors, for MDX bodies. The tokens switch with the theme: no `prose-invert`. */
+@utility prose-tokens {
+  --tw-prose-body: var(--fg);
+  --tw-prose-headings: var(--fg);
+  --tw-prose-lead: var(--muted);
+  --tw-prose-links: var(--fg);
+  --tw-prose-bold: var(--fg);
+  --tw-prose-counters: var(--subtle);
+  --tw-prose-bullets: var(--subtle);
+  --tw-prose-hr: var(--border-token);
+  --tw-prose-quotes: var(--muted);
+  --tw-prose-quote-borders: var(--border-token);
+  --tw-prose-captions: var(--muted);
+  --tw-prose-kbd: var(--fg);
+  --tw-prose-code: var(--fg);
+  --tw-prose-th-borders: var(--border-token);
+  --tw-prose-td-borders: var(--border-token);
 }
 
 :root {

@@ -1,0 +1,168 @@
+---
+title: "Passer aux outils Rust pour accélérer ma DX et ma CI"
+description: "Oxlint, Bun, hk et TypeScript 7 mesurés face aux outils qu'ils remplacent : ce que j'ai gagné sur ma machine et en CI, et ce qui a coincé."
+date: 2026-12-28
+tags: ["outillage", "rust", "ci", "benchmark"]
+draft: true
+---
+
+Sur une grosse application Next.js, ESLint prenait 214 secondes en CI, en temps
+médian. Oxlint en prend une dizaine. En novembre 2026, j'y ai remplacé cinq outils
+de développement en une semaine, pour attendre moins, sur ma machine comme en CI.
+
+| Rôle | Avant | Après | Écrit en |
+| --- | --- | --- | --- |
+| Lint | ESLint | Oxlint | Rust |
+| Formatage | Prettier | `bun fmt` | Rust |
+| Installation et scripts | pnpm | Bun | Rust |
+| Hooks Git | Lefthook et lint-staged | hk | Rust |
+| Types | TypeScript 5.9 | TypeScript 7 | Go |
+
+TypeScript 7 est l'exception : Microsoft l'a porté en Go. Je le garde dans la
+liste, car il répond au même besoin.
+
+## Le benchmark
+
+Pour comparer les outils sur du code que chacun peut télécharger, j'ai refait les
+mesures sur deux dépôts publics : ce portfolio (133 fichiers TypeScript,
+9 000 lignes) et [Excalidraw](https://github.com/excalidraw/excalidraw)
+(822 fichiers, 272 000 lignes).
+
+| Excalidraw | Avant | Après | Rapport |
+| --- | --- | --- | --- |
+| Lint | 4,15 s | 0,08 s | × 50 |
+| Formatage | 4,44 s | 0,10 s | × 46 |
+| Types | 6,08 s | 0,72 s | × 8 |
+
+| Ce portfolio | Avant | Après | Rapport |
+| --- | --- | --- | --- |
+| Lint | 0,56 s | 0,06 s | × 9 |
+| Formatage | 0,44 s | 0,02 s | × 18 |
+| Types | 1,54 s | 0,21 s | × 8 |
+| Installation | 3,31 s | 0,39 s | × 8 |
+| Hook sur un fichier | 0,37 s | 0,10 s | × 4 |
+
+Ce sont des temps médians, sur 4 à 10 lancements après un tour de chauffe, avec
+un MacBook à puce M5 (10 cœurs). Pour que la comparaison soit juste :
+
+- **Lint** : les 54 mêmes règles des deux côtés, sans règle qui utilise les types.
+  Sur Excalidraw, ESLint signale 1 042 problèmes et Oxlint 1 028.
+- **Formatage** : une vérification sans écriture. Prettier et `bun fmt` signalent
+  exactement les mêmes fichiers.
+- **Types** : mode incrémental coupé. Sinon, TypeScript 7 réutilise le cache
+  présent sur le disque et annonce une vérification en deux millisecondes.
+- **Installation** : `node_modules` supprimé, paquets déjà en cache, mêmes
+  versions, scripts d'installation désactivés.
+- **Hook** : les mêmes commandes lancées par les deux outils. On mesure ce que
+  coûte l'orchestrateur, pas le lint.
+
+ESLint sait aussi répartir son travail avec `--concurrency=auto`. Il descend alors
+à 2,82 secondes sur Excalidraw, mais monte à 0,78 seconde sur le portfolio, où
+démarrer les workers coûte plus que ce qu'ils rapportent.
+
+<Callout>
+Versions : ESLint 10.17, Oxlint 1.100, Prettier 3.10, Bun 1.4.4, pnpm 11.28,
+TypeScript 5.9.3 et 7.1.2, Lefthook 2.3, lint-staged 17.7, hk 2.13, Node 25.4.
+</Callout>
+
+## Oxlint : reprendre les règles une par une
+
+Installer Oxlint prend quelques minutes. Il fallait surtout retrouver ce
+qu'ESLint vérifiait, et décider quoi faire du reste.
+
+Oxlint fournit en natif une bonne partie des règles courantes. J'ai repris les
+autres une par une, dans un fichier à part. Quand il n'existait pas d'équivalent,
+Oxlint charge le plugin ESLint d'origine : TanStack Query, Storybook et quelques
+autres.
+
+J'en ai profité pour activer des catégories plus strictes. Une règle que le code
+enfreignait déjà passait en avertissement, ou était désactivée avec sa raison et
+le nombre de violations :
+
+```ts title="oxlint.config.ts"
+"require-await": "off", // les Server Actions doivent être async (180)
+"no-await-in-loop": "warn", // 15
+```
+
+Ce nombre dit ce qu'il reste à corriger, et si une règle désactivée vaut la peine
+d'être reprise.
+
+J'ai abandonné les règles Tailwind. Leur plugin JavaScript faisait passer le lint
+de 2,8 à 27 secondes à lui seul. Le formateur trie maintenant les classes, ce qui
+en remplace une partie seulement.
+
+## TypeScript 7 : deux versions côte à côte
+
+Je n'ai pas pu retirer TypeScript 5.9 : `next build`, Vitest et les éditeurs
+utilisaient son API JavaScript. Les deux versions sont donc installées, la 7 sous
+un autre nom :
+
+```json title="package.json"
+"typescript": "^5.9.3",
+"typescript-7": "npm:typescript@7.0.2"
+```
+
+Les deux paquets fournissent une commande `tsc`, et rien ne garantit laquelle
+répond. Le script appelle donc le fichier de TypeScript 7 par son chemin complet.
+
+## Bun installe, Node exécute
+
+Bun installe les dépendances et lance les scripts. Next.js, Vitest et Storybook
+tournent toujours sur Node, donc le moteur de production n'a pas changé. Trois
+points demandaient de l'attention.
+
+- **Les scripts d'installation.** Bun n'exécute que ceux des paquets autorisés.
+  Celui de Sentry était bloqué, et il a fallu dresser la liste explicitement.
+- **L'image Docker.** La version de Bun est écrite à deux endroits, dans le
+  `Dockerfile` et dans le projet. Les miennes avaient déjà divergé.
+- **Les noms de commandes.** `bun test` lance les tests de Bun, pas Vitest. Il faut
+  écrire `bun run test`.
+
+En CI, je n'ai pas de gain à annoncer pour l'installation. La mise en cache de
+`node_modules` a changé pendant la même période, et je ne peux pas séparer les
+deux effets.
+
+## `bun fmt` : le prix du premier passage
+
+Avant, personne ne vérifiait le formatage en CI, et environ 2 100 fichiers ne
+respectaient pas Prettier. Depuis, la CI contrôle tout le dépôt en une seconde.
+
+Il a fallu retirer les règles de lint qui contredisaient le formateur, puis
+reformater tout le code. Ce premier passage brouille `git blame`. Git sait ignorer
+un commit listé dans `.git-blame-ignore-revs`, mais si la pull request est
+fusionnée en squash, l'identifiant change et la liste ne sert plus à rien. Il faut
+donc l'ajouter après la fusion.
+
+## hk remplace Lefthook et lint-staged
+
+Lefthook lançait lint-staged, qui lançait le formateur puis le lint. hk fait les
+deux : il met de côté les modifications non indexées, formate, lance le lint, puis
+réindexe les fichiers corrigés. L'ordre est écrit dans la configuration :
+
+```pkl title="hk.pkl"
+["lint"] {
+  depends = "format"
+  fix = "bun x --no-install oxlint --fix {{files}}"
+}
+```
+
+En échange, hk n'est pas un paquet npm. Chaque développeur doit installer le
+programme, puis lancer `hk install`. S'il l'oublie, ses hooks ne tournent pas, et
+c'est la CI qui rattrape l'erreur.
+
+hk fait gagner un quart de seconde par commit. Le vrai gain sur les hooks est venu
+avant lui, sous Lefthook : le `pre-push` est passé de 72 à 2,3 secondes pour un
+fichier modifié, parce que j'ai confié les tests et le build à la CI.
+
+## Ce que j'en retiens
+
+En CI, le lint est le seul remplacement qui a vraiment raccourci l'attente. Sur ma
+machine, formater et vérifier un fichier au moment du commit prend un dixième de
+seconde.
+
+Le gain dépend surtout de la taille du dépôt. Sur ce portfolio, le lint gagne une
+demi-seconde : ce n'est pas une raison suffisante pour migrer.
+
+Tout n'est pas stable non plus. Les plugins JavaScript d'Oxlint sont encore en
+alpha, et deux versions de TypeScript peuvent un jour ne pas être d'accord. J'ai
+fait une pull request par outil, ce qui a rendu chaque changement lisible.

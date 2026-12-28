@@ -139,6 +139,7 @@ Every addition is justified here.
 |---|---|
 | `next-mdx-remote` | Compiles MDX in RSC at render time. `@next/mdx` can't be used: Turbopack passes plugin options to Rust, and neither the autolink `content` node nor the pretty-code theme object survives that crossing. |
 | `shiki`, `rehype-pretty-code` | Build-time syntax highlighting, dual light/dark theme, zero client JS. |
+| `@tailwindcss/typography` | Vertical rhythm of MDX bodies (`prose` in `mdx-content.tsx`), on the project's own colors and type scale. Dev only. |
 | `remark-gfm` | Tables, footnotes, strikethrough, task lists. |
 | `rehype-slug`, `rehype-autolink-headings` | Heading ids and deep links into articles. |
 | `zod` | Frontmatter validation — a typo fails the build, not the page. |

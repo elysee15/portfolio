@@ -13,5 +13,5 @@ Un texte long consacré à un seul projet : contexte, décisions, résultat. Un 
 _Avoid_: Projet, article
 
 **Écrit**:
-Un texte daté de l'auteur, court ou long, qui ne porte pas sur un projet précis.
+Un texte daté de l'auteur, court ou long, qui traite un sujet. Il peut tirer son exemple d'un projet, sans en raconter le contexte ni le résultat d'ensemble.
 _Avoid_: Article, note, post, billet

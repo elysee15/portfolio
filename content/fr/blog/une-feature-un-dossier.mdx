@@ -1,0 +1,160 @@
+---
+title: "Une feature, un dossier : mon architecture front"
+description: "Des dossiers par domaine plutôt que par type de fichier, trois règles d'import et un lint qui les vérifie : comment j'organise mes projets front, et ce que ça coûte."
+date: 2026-12-28
+tags: ["architecture", "next.js", "react"]
+draft: false
+---
+
+Une application de paiement, une application mobile et ce portfolio n'ont presque
+rien en commun, sauf leurs dossiers. J'y range le code par domaine, avec les mêmes
+règles d'import. Le nom savant est *Vertical Slice Architecture*. En pratique, une
+feature tient dans un dossier.
+
+## Ranger par domaine
+
+Le rangement habituel sépare les fichiers par type : tous les composants d'un
+côté, tous les hooks de l'autre. Pour modifier une feature, il faut alors ouvrir
+quatre ou cinq dossiers, et rien n'indique quels fichiers vont ensemble.
+
+Je fais l'inverse. Voici la section « Activité » de ce site, celle qui dessine mes
+contributions GitHub et cache un jeu de snake :
+
+```txt title="features/activity"
+components/   la grille, sa légende, le plateau de jeu
+models/       le calcul de la grille, le moteur du jeu
+server/       l'appel à l'API GitHub
+```
+
+Tout ce qui ne sert qu'à cette section est là. Autour, il reste deux sortes de
+code : les routes, qui assemblent les features, et le code commun, dont plusieurs
+features ont besoin. En simplifiant :
+
+```txt
+app/          les routes : elles assemblent les features
+features/     un dossier par domaine
+components/   l'interface commune
+lib/          les fonctions génériques
+```
+
+## Trois règles d'import
+
+Les dossiers ne suffisent pas. Si tout peut importer tout, on obtient les mêmes
+dépendances emmêlées, mieux rangées. Les règles tiennent en trois lignes :
+
+1. Une route peut importer une feature. Personne n'importe une route.
+2. Une feature n'entre pas dans les fichiers d'une autre.
+3. Le code commun n'importe jamais une feature.
+
+Quand une page a besoin de deux features, c'est la route qui les réunit. Sur ce
+site, la page d'un écrit prend le texte dans `content` et les métadonnées dans
+`seo`. Aucune des deux ne connaît l'autre.
+
+## Le code commun se mérite
+
+Du code naît dans sa feature. Il n'en sort que le jour où une deuxième feature en
+a besoin.
+
+Le bouton qui copie mon adresse e-mail sert à la page de contact et au pied de
+page, donc à deux features. Il vit dans `components/`. Le moteur du snake ne sert
+qu'à « Activité », et il y reste.
+
+Cette règle évite de deviner. Un composant rendu générique trop tôt reçoit des
+options pour des besoins qui n'existent pas encore. À la deuxième utilisation, on
+sait ce qui change vraiment d'un cas à l'autre.
+
+## Dans une feature : afficher, décider, calculer
+
+À l'intérieur d'un dossier, je sépare trois rôles :
+
+- **Les composants affichent.** Ils reçoivent des données et rendent du JSX.
+- **Les hooks décident.** Requêtes, mutations, formulaires et navigation y vivent.
+- **Les models calculent.** Types, règles et conversions, sans React ni appel
+  réseau.
+
+La troisième séparation est celle qui rapporte le plus. Le moteur du snake est une
+suite de fonctions pures : ses tests avancent la partie coup par coup, sans rendre
+un seul composant.
+
+Je ne crée que les dossiers utiles. Ce portfolio n'a aucun dossier `hooks/` : ses
+rares hooks sont écrits à côté du composant qui les utilise. Sur Life, une application mobile, presque
+chaque feature en a un, et un dossier `screens/` en plus.
+
+## Le lint fait respecter les règles
+
+Une règle d'architecture écrite dans un document finit par être oubliée. Je la
+confie donc au lint. Aucun plugin n'est nécessaire, `no-restricted-imports`
+suffit. Voici la règle de ce site, simplifiée :
+
+```ts title="oxlint.config.ts"
+{
+  files: ["features/**/*.{ts,tsx}"],
+  rules: {
+    "no-restricted-imports": ["error", {
+      patterns: [
+        {
+          regex: "^@/features(/|$)",
+          message: "Une feature n'en importe jamais une autre.",
+        },
+        {
+          regex: "^\\.\\./\\.\\./",
+          message: "Cet import relatif sort de la feature.",
+        },
+      ],
+    }],
+  },
+}
+```
+
+Dans une feature, les imports sont relatifs. Le moindre `@/features/` y est donc
+une erreur, et le deuxième motif bloque ceux qui voudraient sortir par `../../`.
+
+<Callout>
+Quand deux blocs visent le même fichier, le dernier remplace les options du
+premier au lieu de les compléter. Chaque bloc doit donc répéter toutes ses
+interdictions, sinon une règle disparaît sans prévenir.
+</Callout>
+
+Cette erreur sert aussi de signal. Quand elle apparaît, soit le code doit remonter
+dans le commun, soit la route doit faire l'assemblage.
+
+## Ce qui change d'un projet à l'autre
+
+La règle 2 a deux versions, et je n'ai pas toujours choisi la même.
+
+| Projet | Une feature en importe une autre | Vérification |
+| --- | --- | --- |
+| Ce portfolio | Jamais | Lint, erreur |
+| Life | Jamais | Convention écrite |
+| PAYNAH Hub | Par son `index.ts` | Lint, erreur |
+| PAYNAH B2C | Par son `index.ts` | Lint, avertissement |
+
+Avec un `index.ts`, chaque feature déclare ce qu'elle expose. C'est plus souple,
+et plus réaliste quand les domaines se croisent : dans une application de
+paiement, un transfert a besoin des bénéficiaires. Mais chaque export autorisé
+crée un lien de plus entre deux features.
+
+Pour un nouveau projet, je pars de l'interdiction complète. C'est le choix de mon
+starter Next.js.
+
+## Migrer une feature à la fois
+
+PAYNAH B2C existait avant que j'y pose ces règles. Je n'ai pas tout déplacé d'un
+coup : en juin 2026, j'ai migré les paiements sortants, puis l'inscription, et les
+bénéficiaires en août. Chaque migration avait sa pull request.
+
+C'est pour cela que le lint y reste en avertissement. Il reste des imports qui
+entrent dans les fichiers d'une autre feature, et l'ancien code voisine avec le
+nouveau. Ce portfolio, bien plus petit, a été réorganisé en une seule fois.
+
+## Ce que ça coûte
+
+- **Il faut trouver les frontières.** Le lint sait qu'un import est interdit, pas
+  que deux features n'auraient dû en faire qu'une.
+- **Le code commun peut grossir.** Tout ce qui sert deux fois y monte, et rien ne
+  l'en fait redescendre.
+- **On cherche avant d'écrire.** Une fonction enfermée dans une feature est moins
+  visible, et on peut la réécrire ailleurs sans le savoir.
+
+Pour un site de quelques pages, des dossiers par type suffisent. Je passe aux
+features quand je ne peux plus dire, en ouvrant un fichier, à quoi il sert.

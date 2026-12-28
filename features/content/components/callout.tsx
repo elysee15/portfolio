@@ -14,8 +14,8 @@ export async function Callout({ variant = "note", children }: CalloutProps) {
       role="note"
       className="bg-hover border-border-token my-8 flex flex-col gap-2 rounded-md border p-4"
     >
-      <p className="text-meta text-muted-foreground">{t(variant)}</p>
-      <div className="[&>p:last-child]:mb-0">{children}</div>
+      <p className="not-prose text-meta text-muted-foreground">{t(variant)}</p>
+      <div className="[&>p:first-child]:mt-0 [&>p:last-child]:mb-0">{children}</div>
     </aside>
   );
 }
