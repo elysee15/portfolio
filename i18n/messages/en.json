@@ -10,7 +10,6 @@
     "projets": "Projects",
     "blog": "Blog",
     "notes": "Notes",
-    "lab": "Lab",
     "contact": "Contact",
     "cv": "Résumé"
   },
@@ -113,7 +112,7 @@
     "showMore": "Show more",
     "showLess": "Show less",
     "filterLabel": "Filter projects",
-    "labLink": "Personal and freelance projects"
+    "allLink": "All projects"
   },
   "Blog": {
     "title": "Blog",
@@ -125,16 +124,13 @@
   },
   "Projets": {
     "title": "Projects",
-    "description": "Case studies: context, decisions, and what changed."
-  },
-  "Lab": {
-    "title": "Lab",
-    "toc": "Lab contents"
+    "description": "All my projects, at work or on my own."
   },
   "Cv": {
     "title": "Résumé",
     "experience": "Experience",
     "education": "Education",
+    "courses": "Courses",
     "stack": "Stack",
     "download": "Download PDF (in French)",
     "print": "Print"

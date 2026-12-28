@@ -2,9 +2,9 @@ import type { Metadata } from "next";
 import { getLocale, getTranslations } from "next-intl/server";
 
 import { PrintButton } from "@/features/cv/components/print-button";
-import { UNDERLINE } from "@/components/ui/text-link";
+import { TextLink, UNDERLINE } from "@/components/ui/text-link";
 import { contact } from "@/data/contact";
-import { cvPdf, cvRole, education, stackGroups } from "@/data/cv";
+import { courses, cvPdf, cvRole, education, stackGroups } from "@/data/cv";
 import { experience } from "@/data/experience";
 import { profile } from "@/data/profile";
 import { formatPeriod } from "@/features/experience/models/timeline";
@@ -95,6 +95,22 @@ export default async function CvPage() {
                 {degree.years ? (
                   <span className="text-meta text-muted-foreground">{degree.years}</span>
                 ) : null}
+              </div>
+            ))}
+          </section>
+
+          <section className="flex flex-col gap-3">
+            <SectionTitle>{t("courses")}</SectionTitle>
+
+            {courses.map((course) => (
+              <div key={course.id} className="flex flex-col gap-0.5 break-inside-avoid">
+                <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-0.5">
+                  <TextLink href={course.href} target="_blank" className="font-medium">
+                    {course.title}
+                  </TextLink>
+                  <span className="text-meta text-muted-foreground">{course.year}</span>
+                </div>
+                <p>{course.desc[locale]}</p>
               </div>
             ))}
           </section>

@@ -87,6 +87,9 @@ in TypeScript under `data/`. There is no backoffice: edit the file, push, redepl
 | `notes` | `/notes`, `/notes/[slug]` | same, `description` optional |
 | `projets` | `/projets`, `/projets/[slug]` | same + `role`, `stack`, `year`, `cover`, `url`, `repo` |
 
+`/projets` itself lists every project from `data/projects.ts`; the collection holds only the
+case studies some of them link to.
+
 Frontmatter is validated with zod at build time: a bad field fails `next build` with the
 file path and the field name. Available in MDX bodies: `<Callout>`, `<Figure>`, `<TextLink>`.
 

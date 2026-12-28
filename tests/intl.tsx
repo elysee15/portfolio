@@ -40,7 +40,7 @@ export function projectWords(locale: Locale): ProjectsDictionary {
     company: Projects.company,
     personal: Projects.personal,
     filterLabel: Projects.filterLabel,
-    labLink: Projects.labLink,
+    allLink: Projects.allLink,
   };
 }
 
@@ -55,7 +55,6 @@ export function paletteLabels(locale: Locale): PaletteLabels {
       projets: Nav.projets,
       blog: Nav.blog,
       notes: Nav.notes,
-      lab: Nav.lab,
       contact: Nav.contact,
       cv: Nav.cv,
     },

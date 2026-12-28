@@ -127,4 +127,12 @@ describe("the shipped data", () => {
 
     expect(missing).toEqual([]);
   });
+
+  it("lists BRVM Trader as a personal project without a link", () => {
+    const personal = buildProjectGroups(projects, options).find(({ id }) => id === "personnel");
+    const row = personal?.entries.find(({ slug }) => slug === "brvm-trader");
+
+    expect(row).toMatchObject({ name: "BRVM Trader", meta: "2026" });
+    expect(row?.href).toBeUndefined();
+  });
 });

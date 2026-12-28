@@ -65,7 +65,7 @@ function renderBoard(entries = ENTRIES) {
       groups={groups}
       withPreview={["un"]}
       words={words}
-      link={{ href: "/lab", label: words.labLink }}
+      link={{ href: "/projets", label: words.allLink }}
     />
   );
 

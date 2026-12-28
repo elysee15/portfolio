@@ -9,7 +9,6 @@ const NAV_ITEMS = [
   { href: "/projets", key: "projets" },
   { href: "/blog", key: "blog" },
   { href: "/notes", key: "notes" },
-  { href: "/lab", key: "lab" },
   { href: "/contact", key: "contact" },
   // « Jeux » and « Todo » come back with their routes — a nav item that 404s
   // is worse than one that is missing.

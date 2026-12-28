@@ -26,7 +26,7 @@ export type PaletteGroup = "sections" | "pages" | "projets" | "notes" | "blog";
 export type PaletteSection = "bio" | "experience" | "activite" | "projets";
 
 /** Routes with a page behind them. A palette must never offer a 404. */
-export type PalettePage = "home" | "projets" | "blog" | "notes" | "lab" | "contact" | "cv";
+export type PalettePage = "home" | "projets" | "blog" | "notes" | "contact" | "cv";
 
 /**
  * Every name the palette prints that is not an entry title, resolved to the
@@ -58,7 +58,6 @@ const PAGES: readonly { href: string; key: PalettePage }[] = [
   { href: "/projets", key: "projets" },
   { href: "/blog", key: "blog" },
   { href: "/notes", key: "notes" },
-  { href: "/lab", key: "lab" },
   { href: "/contact", key: "contact" },
   { href: "/cv", key: "cv" },
 ];

@@ -1,5 +1,5 @@
 /**
- * Every project shipped, listed flat for the home « Projets » section.
+ * Every project shipped, listed flat for the home « Projets » section and `/projets`.
  * Editorial copy lives here rather than in the components.
  *
  * Nothing here is a `Date` or a class: the section renders inside a `use cache`
@@ -229,6 +229,17 @@ export const projects: readonly ProjectEntry[] = [
     href: "https://babi-music.vercel.app/",
   },
   {
+    slug: "brvm-trader",
+    name: "BRVM Trader",
+    kind: "personnel",
+    year: "2026",
+    stack: [],
+    desc: {
+      fr: "Plugin Claude Code pour analyser les actions de la BRVM et se former à la bourse.",
+      en: "Claude Code plugin for analysing stocks on the BRVM, West Africa’s regional exchange, and learning to invest.",
+    },
+  },
+  {
     slug: "spotify-clone",
     name: "Spotify Clone",
     kind: "personnel",
@@ -242,7 +253,4 @@ export const projects: readonly ProjectEntry[] = [
   },
 ];
 
-/** Below the list — the rest of the work lives on `/lab`. */
-export const projectsLink = { href: "/lab" };
-
-// TODO: the stacks of the personal projects, the freelance work and the courses.
+// TODO: the stacks of the personal projects.

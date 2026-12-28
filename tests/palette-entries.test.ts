@@ -40,7 +40,7 @@ describe("buildPaletteEntries", () => {
   it("lists only the pages that exist", () => {
     const pages = entries.filter((entry) => entry.group === "pages").map((entry) => entry.href);
 
-    expect(pages).toEqual(["/", "/projets", "/blog", "/notes", "/lab", "/contact", "/cv"]);
+    expect(pages).toEqual(["/", "/projets", "/blog", "/notes", "/contact", "/cv"]);
   });
 
   it("translates the group headings", () => {
@@ -75,7 +75,7 @@ describe("filterEntries", () => {
       label: "Activité",
       href: "/#activite",
     },
-    { id: "b", group: "pages", groupLabel: "Pages", label: "Lab", href: "/lab" },
+    { id: "b", group: "pages", groupLabel: "Pages", label: "Contact", href: "/contact" },
   ];
 
   it("ignores accents and case", () => {

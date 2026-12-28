@@ -32,6 +32,28 @@ export const education: readonly Degree[] = [
   },
 ];
 
+export interface Course {
+  id: string;
+  title: string;
+  desc: Localized;
+  year: string;
+  href: string;
+}
+
+// TODO: add the other courses (title, provider, year, link).
+export const courses: readonly Course[] = [
+  {
+    id: "hello-github-actions",
+    title: "Hello GitHub Actions",
+    desc: {
+      fr: "Exercice GitHub Skills : un workflow qui commente chaque nouvelle pull request.",
+      en: "GitHub Skills exercise: a workflow that comments on every new pull request.",
+    },
+    year: "2026",
+    href: "https://github.com/elysee15/skills-hello-github-actions",
+  },
+];
+
 export interface StackGroup {
   label: Localized;
   items: string;

@@ -3,7 +3,7 @@ import { Suspense } from "react";
 
 import { ProjectBoard } from "./project-board";
 import type { Locale } from "@/i18n/routing";
-import { projects, projectsLink } from "@/data/projects";
+import { projects } from "@/data/projects";
 import { getSlugs } from "@/server/content-loader";
 import { buildProjectGroups, type ProjectsDictionary } from "../models/groups";
 import { getProjectsWithPreview } from "../server/preview";
@@ -18,7 +18,7 @@ export async function Projects() {
     company: t("company"),
     personal: t("personal"),
     filterLabel: t("filterLabel"),
-    labLink: t("labLink"),
+    allLink: t("allLink"),
   };
 
   const groups = buildProjectGroups(projects, {
@@ -34,7 +34,7 @@ export async function Projects() {
           groups={groups}
           withPreview={getProjectsWithPreview(projects)}
           words={words}
-          link={{ href: projectsLink.href, label: words.labLink }}
+          link={{ href: "/projets", label: words.allLink }}
         />
       </Suspense>
     </section>
