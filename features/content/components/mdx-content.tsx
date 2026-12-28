@@ -15,6 +15,15 @@ import { MDXRemote } from "next-mdx-remote/rsc";
 import { mdxOptions } from "../models/mdx-options";
 import { mdxComponents } from "./mdx-components";
 
+/** The typography plugin sets the rhythm; the modifiers put it back on the project's type scale. */
+const PROSE = [
+  "prose prose-tokens max-w-none",
+  "prose-headings:scroll-mt-24 prose-h2:text-heading prose-h3:text-subheading prose-h4:text-meta",
+  "prose-table:text-meta prose-table:my-0 prose-th:font-medium prose-figcaption:mt-0",
+  "prose-img:border-border-token prose-img:rounded-md prose-img:border",
+  "prose-kbd:text-kbd prose-kbd:rounded-sm prose-kbd:px-1 prose-kbd:py-0.5 prose-kbd:font-normal prose-kbd:shadow-none",
+].join(" ");
+
 interface MdxContentProps {
   /** MDX body, frontmatter already stripped by the loader. */
   source: string;
@@ -25,12 +34,14 @@ export async function MdxContent({ source }: MdxContentProps) {
   cacheLife("max");
 
   return (
-    <MDXRemote
-      source={source}
-      components={mdxComponents}
-      // The loader already split the frontmatter; parsing it again would
-      // reintroduce a yaml / vfile-matter divergence.
-      options={{ mdxOptions, parseFrontmatter: false }}
-    />
+    <div className={PROSE}>
+      <MDXRemote
+        source={source}
+        components={mdxComponents}
+        // The loader already split the frontmatter; parsing it again would
+        // reintroduce a yaml / vfile-matter divergence.
+        options={{ mdxOptions, parseFrontmatter: false }}
+      />
+    </div>
   );
 }
