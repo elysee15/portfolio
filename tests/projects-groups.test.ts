@@ -1,8 +1,8 @@
 import { describe, expect, it } from "vitest";
 
 import type { ProjectEntry } from "@/data/projects";
-import { projects } from "@/data/projects";
-import { buildProjectGroups, metaOf } from "@/features/projects/models/groups";
+import { homeSelection, projects } from "@/data/projects";
+import { buildProjectGroups, metaOf, selectProjects } from "@/features/projects/models/groups";
 import { projectWords } from "./intl";
 
 const SAMPLE: readonly ProjectEntry[] = [
@@ -49,13 +49,13 @@ describe("buildProjectGroups", () => {
     ]);
   });
 
-  it("drops a kind nobody has shipped rather than showing an empty tab", () => {
+  it("drops a kind nobody has shipped rather than showing an empty section", () => {
     const groups = buildProjectGroups(SAMPLE.slice(0, 2), options);
 
     expect(groups.map((group) => group.id)).toEqual(["entreprise"]);
   });
 
-  it("labels the tabs from the dictionary of the locale", () => {
+  it("labels the groups from the dictionary of the locale", () => {
     const labels = (locale: "fr" | "en") =>
       buildProjectGroups(SAMPLE, {
         ...options,
@@ -96,6 +96,18 @@ describe("buildProjectGroups", () => {
   });
 });
 
+describe("selectProjects", () => {
+  it("follows the order of the selection, not the order of the data", () => {
+    const names = selectProjects(SAMPLE, ["trois", "un"]).map(({ name }) => name);
+
+    expect(names).toEqual(["Trois", "Un"]);
+  });
+
+  it("refuses a selected project missing from the data", () => {
+    expect(() => selectProjects(SAMPLE, ["un", "absent"])).toThrow(/absent/);
+  });
+});
+
 describe("metaOf", () => {
   it("shows the company of a company project and the year of a personal one", () => {
     expect(metaOf(SAMPLE[0])).toBe("VEONE");
@@ -108,6 +120,18 @@ describe("metaOf", () => {
 });
 
 describe("the shipped data", () => {
+  it("selects five projects for the home page, strongest first", () => {
+    const names = selectProjects(projects, homeSelection).map(({ name }) => name);
+
+    expect(names).toEqual([
+      "Ovation",
+      "RTIPlay",
+      "GMS Adtrack",
+      "Orange Boutique",
+      "Console PAYNAH",
+    ]);
+  });
+
   it("gives every project a unique slug", () => {
     const slugs = projects.map((project) => project.slug);
 

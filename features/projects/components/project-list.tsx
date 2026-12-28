@@ -9,7 +9,7 @@ import type { ProjectRowData } from "../models/groups";
 
 interface ProjectListProps {
   entries: readonly ProjectRowData[];
-  /** Slugs to decode ahead of the hover, rows not shown yet included. Keep it stable. */
+  /** Slugs to decode ahead of the hover. Keep it stable. */
   withPreview: readonly string[];
 }
 
@@ -23,7 +23,7 @@ const FOLLOW = { visualDuration: 0.25, bounce: 0 } as const;
 /** Enough to clear the pointer without the card covering the row it describes. */
 const OFFSET_Y = 28;
 
-/** The rows of one group, on the home page and on `/projets`. */
+/** A list of project rows, on the home page and on `/projets`. */
 export function ProjectList({ entries, withPreview }: ProjectListProps) {
   const [preview, setPreview] = useState<ProjectRowData | null>(null);
   const finePointer = useFinePointer();

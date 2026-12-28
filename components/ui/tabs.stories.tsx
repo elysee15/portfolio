@@ -24,17 +24,3 @@ export const Underline: Story = {
     </Tabs>
   ),
 };
-
-/** No rail: for a list that sits in a header drawing its own border. */
-export const Bare: Story = {
-  render: (args) => (
-    <Tabs {...args}>
-      <TabsList variant="bare" aria-label="Biography">
-        <TabsTrigger value="short">Short</TabsTrigger>
-        <TabsTrigger value="long">Long</TabsTrigger>
-      </TabsList>
-      <TabsContent value="short">Frontend developer in Abidjan.</TabsContent>
-      <TabsContent value="long">Frontend developer in Abidjan, by the Ébrié lagoon.</TabsContent>
-    </Tabs>
-  ),
-};
