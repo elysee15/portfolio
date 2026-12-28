@@ -201,6 +201,15 @@ export async function getSlugs(collection: CollectionName): Promise<readonly str
   return [...bySlug.values()].sort(sortFor(collection)).map((meta) => meta.slug);
 }
 
+/**
+ * `getSlugs` as `generateStaticParams` wants it. `cacheComponents` rejects an empty
+ * list; the placeholder is no valid slug, so it 404s.
+ */
+export async function getSlugParams(collection: CollectionName): Promise<{ slug: string }[]> {
+  const slugs = await getSlugs(collection);
+  return slugs.length > 0 ? slugs.map((slug) => ({ slug })) : [{ slug: "__placeholder__" }];
+}
+
 async function readLocales(collection: CollectionName, slug: string): Promise<readonly Locale[]> {
   const entries = await Promise.all(
     routing.locales.map((locale) => readEntry(locale, collection, slug)),

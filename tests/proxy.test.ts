@@ -91,15 +91,12 @@ describe("language cookie", () => {
 });
 
 describe("unknown content", () => {
-  it.each([
-    "/blog/unknown",
-    "/projets/Bad%20Slug",
-    "/en/blog/unknown",
-    "/en/notes/unknown",
-    "/en/projets/unknown",
-  ])("sends %s to the not-found page", async (path) => {
-    expect((await visit(path)).page).toBe("/_missing/entry");
-  });
+  it.each(["/blog/unknown", "/projets/Bad%20Slug", "/en/blog/unknown", "/en/projets/unknown"])(
+    "sends %s to the not-found page",
+    async (path) => {
+      expect((await visit(path)).page).toBe("/_missing/entry");
+    },
+  );
 
   it("leaves other paths to the routes", async () => {
     expect((await visit("/other/unknown")).page).toBe("/fr/other/unknown");

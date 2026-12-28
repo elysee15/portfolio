@@ -23,7 +23,6 @@ const staticRoutes: readonly { path: string; priority: number }[] = [
   { path: "/", priority: 1 },
   { path: "/projets", priority: 0.9 },
   { path: "/blog", priority: 0.8 },
-  { path: "/notes", priority: 0.7 },
   { path: "/cv", priority: 0.6 },
   { path: "/contact", priority: 0.5 },
 ];

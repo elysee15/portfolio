@@ -6,7 +6,7 @@
 
 import type { ZodType } from "zod";
 
-import { blogFrontmatter, noteFrontmatter, projetFrontmatter } from "./schemas";
+import { blogFrontmatter, projetFrontmatter } from "./schemas";
 import type { CollectionName } from "./types";
 
 export interface CollectionConfig {
@@ -17,7 +17,6 @@ export interface CollectionConfig {
 
 export const collections: Readonly<Record<CollectionName, CollectionConfig>> = {
   blog: { dir: "blog", schema: blogFrontmatter },
-  notes: { dir: "notes", schema: noteFrontmatter },
   projets: { dir: "projets", schema: projetFrontmatter },
 };
 

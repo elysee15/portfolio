@@ -6,7 +6,7 @@
 
 import type { Locale } from "@/i18n/routing";
 
-export type CollectionName = "blog" | "notes" | "projets";
+export type CollectionName = "blog" | "projets";
 
 /** Validated frontmatter, plus everything derived from the file itself. */
 export interface EntryMetaBase {
@@ -22,7 +22,7 @@ export interface EntryMetaBase {
   /** Repo-relative, so build errors name a file you can open. */
   filePath: string;
   title: string;
-  description: string;
+  description?: string;
   /** ISO `YYYY-MM-DD`. Sorting key — never render it raw, use `formatDate`. */
   date: string;
   tags: readonly string[];
@@ -34,10 +34,6 @@ export interface BlogMeta extends EntryMetaBase {
   collection: "blog";
 }
 
-export interface NoteMeta extends EntryMetaBase {
-  collection: "notes";
-}
-
 export interface ProjetCover {
   src: string;
   alt: string;
@@ -47,6 +43,7 @@ export interface ProjetCover {
 
 export interface ProjetMeta extends EntryMetaBase {
   collection: "projets";
+  description: string;
   role: string;
   stack: readonly string[];
   year: number;
@@ -57,7 +54,6 @@ export interface ProjetMeta extends EntryMetaBase {
 
 export interface MetaByCollection {
   blog: BlogMeta;
-  notes: NoteMeta;
   projets: ProjetMeta;
 }
 

@@ -9,13 +9,6 @@ import type { CollectionName } from "@/models/content/types";
 
 import { renderOgCard } from "./og-card";
 
-/** The `Nav` key whose label becomes the card's section. */
-const navKey: Readonly<Record<CollectionName, "blog" | "notes" | "projets">> = {
-  blog: "blog",
-  notes: "notes",
-  projets: "projets",
-};
-
 /**
  * The site-wide card: the one served when no entry is named.
  *
@@ -50,7 +43,7 @@ export async function renderEntryOgImage(
   const { title, description, date } = entry.meta;
 
   return renderOgCard({
-    section: nav(navKey[collection]),
+    section: nav(collection),
     title,
     footer: description || formatDate(date, locale),
   });

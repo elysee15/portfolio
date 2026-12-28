@@ -236,16 +236,20 @@ describe("buildSitemap", () => {
     }
   });
 
+  it("no longer lists the Notes page", () => {
+    expect(sitemap.filter(({ url }) => url.includes("/notes"))).toEqual([]);
+  });
+
   it("dates an index page from its newest entry", () => {
     expect(find("/en/blog")?.lastModified).toBe(meta.date);
   });
 });
 
 describe("json-ld", () => {
-  it("makes a blog entry a BlogPosting and anything else an Article", () => {
+  it("makes an écrit a BlogPosting and a case study an Article", () => {
     expect(buildArticle(meta, "/blog/mon-article", "fr")["@type"]).toBe("BlogPosting");
     expect(
-      buildArticle({ ...meta, collection: "notes" } as EntryMeta, "/notes/x", "fr")["@type"],
+      buildArticle({ ...meta, collection: "projets" } as EntryMeta, "/projets/x", "fr")["@type"],
     ).toBe("Article");
   });
 
@@ -259,7 +263,7 @@ describe("json-ld", () => {
     const crumbs = buildBreadcrumbs(
       [
         { name: "Accueil", path: "/" },
-        { name: "Blog", path: "/blog" },
+        { name: "Écrits", path: "/blog" },
       ],
       "fr",
     );
@@ -288,8 +292,11 @@ describe("json-ld", () => {
   });
 
   it("drops undefined members when serialized", () => {
-    const graph = buildGraph([buildArticle({ ...meta, tags: [] }, "/blog/x", "fr")]);
+    const graph = buildGraph([
+      buildArticle({ ...meta, description: undefined, tags: [] }, "/blog/x", "fr"),
+    ]);
     expect(JSON.stringify(graph)).not.toContain("keywords");
+    expect(JSON.stringify(graph)).not.toContain("description");
     expect(JSON.parse(JSON.stringify(graph))["@context"]).toBe("https://schema.org");
   });
 });

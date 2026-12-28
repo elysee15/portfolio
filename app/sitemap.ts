@@ -14,7 +14,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const collections = await Promise.all([
     getEntries("projets", locale),
     getEntries("blog", locale),
-    getEntries("notes", locale),
   ]);
 
   return buildSitemap(

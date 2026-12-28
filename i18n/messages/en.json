@@ -8,8 +8,7 @@
     "skipLink": "Skip to content",
     "home": "Home",
     "projets": "Projects",
-    "blog": "Blog",
-    "notes": "Notes",
+    "blog": "Writing",
     "contact": "Contact",
     "cv": "Résumé"
   },
@@ -36,7 +35,6 @@
       "sections": "Sections",
       "pages": "Pages",
       "projets": "Projects",
-      "notes": "Notes",
       "blog": "Writing"
     },
     "section": {
@@ -112,12 +110,8 @@
     "allLink": "All projects"
   },
   "Blog": {
-    "title": "Blog",
-    "description": "Long-form notes on frontend, server rendering and tooling."
-  },
-  "Notes": {
-    "title": "Notes",
-    "description": "Short notes: interface details, shortcuts, decisions."
+    "title": "Writing",
+    "description": "Short and long pieces: frontend, server rendering, tooling, interface details."
   },
   "Projets": {
     "title": "Projects",

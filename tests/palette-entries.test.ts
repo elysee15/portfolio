@@ -8,8 +8,7 @@ import {
 import { paletteLabels } from "./intl";
 
 const CONTENT = {
-  blog: [{ slug: "un-article", title: "Un article" }],
-  notes: [{ slug: "raccourcis", title: "Raccourcis clavier" }],
+  blog: [{ slug: "raccourcis", title: "Raccourcis clavier" }],
   projets: [{ slug: "paynah-console", title: "PAYNAH Console" }],
 };
 
@@ -31,25 +30,26 @@ describe("buildPaletteEntries", () => {
   });
 
   it("links a content entry to its route, under its own group", () => {
-    const note = entries.find((entry) => entry.label === "Raccourcis clavier");
+    const ecrit = entries.find((entry) => entry.label === "Raccourcis clavier");
 
-    expect(note?.href).toBe("/notes/raccourcis");
-    expect(note?.group).toBe("notes");
+    expect(ecrit?.href).toBe("/blog/raccourcis");
+    expect(ecrit?.group).toBe("blog");
   });
 
   it("lists only the pages that exist", () => {
     const pages = entries.filter((entry) => entry.group === "pages").map((entry) => entry.href);
 
-    expect(pages).toEqual(["/", "/projets", "/blog", "/notes", "/contact", "/cv"]);
+    expect(pages).toEqual(["/", "/projets", "/blog", "/contact", "/cv"]);
   });
 
-  it("translates the group headings", () => {
-    const english = buildPaletteEntries(CONTENT, paletteLabels("en"));
-    const note = english.find((entry) => entry.group === "notes");
-    const post = english.find((entry) => entry.group === "blog");
+  it.each([
+    ["fr", "Écrits"],
+    ["en", "Writing"],
+  ] as const)("names the écrits in %s, page and group alike", (locale, label) => {
+    const translated = buildPaletteEntries(CONTENT, paletteLabels(locale));
 
-    expect(note?.groupLabel).toBe("Notes");
-    expect(post?.groupLabel).toBe("Writing");
+    expect(translated.find((entry) => entry.href === "/blog")?.label).toBe(label);
+    expect(translated.find((entry) => entry.group === "blog")?.groupLabel).toBe(label);
   });
 
   it("gives every entry a unique id", () => {

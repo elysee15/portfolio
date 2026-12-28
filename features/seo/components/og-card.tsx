@@ -31,8 +31,9 @@ export interface OgCardInput {
 
 /**
  * The shared social card: the title in medium weight, a rule and a
- * footer, then the site name and the section. Every route renders this one layout so a link to a note and a link
- * to a case study are recognisably the same site.
+ * footer, then the site name and the section.
+ * Every route renders this one layout so a link to an écrit and a link to a
+ * case study are recognisably the same site.
  */
 export async function renderOgCard({
   section,
